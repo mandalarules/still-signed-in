@@ -1,47 +1,23 @@
-# Listing drafts (not submitted)
+# Listing status
 
-Status: draft only. Do not submit, post, or publish these until Anthony says yes to that exact listing.
+Checked Wednesday, December 2, 2026, around 11:46 AM ET (America/New_York). Claims are limited to what ran or what official docs said. No X posts, no purchases, no paid steps, and no browser sign-in as Anthony.
 
-The installable skill already lives at `skills/still-signed-in/SKILL.md`. Official MCP Registry notes and a draft `server.json` are in `REGISTRY-NOTES.md` and `server.json.example`. This file is the rest of the day-one listing prep.
+| Target | Status | Link or next step |
+| --- | --- | --- |
+| skills.sh repo page | Live (HTTP 200). Shows 1 skill, 0 installs at check time. | https://www.skills.sh/mandalarules/still-signed-in |
+| skills.sh search API | Not indexed yet (`/api/search?q=still-signed-in` and `q=mandalarules` both returned `skills: []`). Docs and [vercel-labs/skills#765](https://github.com/vercel-labs/skills/issues/765) report leaderboard/search lag of about 2 hours after installs; a maintainer said to comment on that repo if it is still missing a few days after a real install. There is no submit form. | Pending search indexing |
+| `npx skills add mandalarules/still-signed-in --list` | Found 1 skill (`still-signed-in`). | Local CLI discovery works |
+| Throwaway install | Ran on a Mac with Node 26.12.1 into `/tmp/ssi-skills-throwaway` using `--skill still-signed-in -a claude-code -y`. Skill landed at `./.claude/skills/still-signed-in/SKILL.md`. The CLI printed `cursor-cli Agent detected — installing non-interactively`. Install count on the skills.sh page was still 0 after that run, so telemetry may not have counted the agent install. | See skills.sh page |
+| Claude Code self-hosted marketplace | Manifests added at `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`. Users can run `/plugin marketplace add mandalarules/still-signed-in` and install `still-signed-in@still-signed-in`. Official Anthropic directory is a separate signed-in portal (not a monitored GitHub PR). | Repo manifests; directory needs Anthony |
+| Cursor Marketplace | Manifest added at `.cursor-plugin/plugin.json`. Official submit path is a signed-in web form, not a PR. | Needs Anthony at https://cursor.com/marketplace/publish |
+| cursor.directory | Separate signed-in form. | Needs Anthony at https://cursor.directory/plugins/new |
+| Official MCP Registry | Not submitted. The test kit itself is not a registry server. | See `REGISTRY-NOTES.md` |
+| ClawHub | Free CLI, but `clawhub login` is required. Stopped. | Needs Anthony sign-in |
+| PulseMCP | Skipped (paused). | — |
+| Smithery hosted | Skipped (shut down). | — |
+| karanb192/awesome-claude-skills | PR opened or in progress from the mandalarules account (Testing & Quality, alphabetized after `sim`). | See this table after the PR lands |
+| Other awesome lists with star, age, or "already adopted" gates | Skipped (new repo). | heilcheng/awesome-agent-skills, travisvn lists, VoltAgent/awesome-claude-skills |
+| hesreallyhim/awesome-claude-code | Skipped (issue form only; PRs auto-closed). | — |
+| cursor/community-plugins (grok-build.directory) | Not a PR path. Data is submitted on a signed-in site. | Needs Anthony if we want it |
 
-## skills.sh and the Vercel skills installer
-
-There is no submission form and no publish API. A public GitHub repository with `skills/still-signed-in/SKILL.md` is enough for:
-
-```
-npx skills add <github-owner>/still-signed-in
-```
-
-A listing on skills.sh is expected to follow from install telemetry after that repo is public, not from a form. Confirm with `npx skills add <owner>/still-signed-in --list` once the repo exists (this only lists skills; it does not submit anything). Requires Node.js 22.20 or later.
-
-Draft one-line description (also in the skill frontmatter):
-
-> Run the Still Signed In test kit against its reference OAuth MCP server to check whether Claude Code or Codex stay signed in after restart, refresh, revoke, or early token expiry.
-
-Do not claim the skill tests anyone else's server.
-
-## Claude Code plugin marketplace
-
-Not submitted. After the repo is public, a later pass can add a Claude Code marketplace entry (a `marketplace.json` plus plugin manifest in the repo, then a listing in a marketplace directory). This is a later gated step, after skills.sh.
-
-Draft marketplace blurb:
-
-> Still Signed In is a local test kit for MCP client sign-in. It runs Claude Code against a reference OAuth server and checks restart, refresh, revoke, and early expiry. Results cover that reference server only.
-
-## Cursor Marketplace
-
-Not submitted. Plugin-marketplace submission is a later gated step, after skills.sh. The Vercel skills installer already targets Cursor once the skill is installable from the public repo (`npx skills add ... -a cursor` or the installer's Cursor option). That is the day-one Cursor path. A Cursor Marketplace listing, if we want one, needs its own Anthony yes.
-
-## Official MCP Registry
-
-Not submitted, and not a fit for the test kit itself. If we later publish the reference OAuth server as an npm package or a public remote, use `server.json.example` and the steps in `REGISTRY-NOTES.md`. Namespace is either `io.github.<owner>/oauth-reference` (GitHub login) or `com.stillsignedin/oauth-reference` (DNS, only after stillsignedin.com is purchased and a TXT record is set).
-
-## Install command placeholder
-
-Until the GitHub owner and repo URL are real:
-
-```
-{INSTALL_COMMAND}
-```
-
-Expected shape once public: `npx skills add <github-owner>/still-signed-in`
+Exact form answers for the signed-in portals are in [`SUBMISSIONS.md`](SUBMISSIONS.md).

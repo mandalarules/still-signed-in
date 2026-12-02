@@ -1,0 +1,15 @@
+{
+  "name": "still-signed-in",
+  "description": "Marketplace for the Still Signed In test kit. The plugin runs against a bundled reference OAuth MCP server only. It does not test anyone else's server.",
+  "owner": {
+    "name": "Anthony Mandala",
+    "url": "https://mandalarules.com"
+  },
+  "plugins": [
+    {
+      "name": "still-signed-in",
+      "source": "./",
+      "description": "Local test kit that checks whether Claude Code or Codex stay signed in after a restart, refresh, revoke, or early expiry. Covers the bundled reference server only."
+    }
+  ]
+}

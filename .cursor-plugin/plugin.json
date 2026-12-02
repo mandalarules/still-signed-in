@@ -1,0 +1,13 @@
+{
+  "name": "still-signed-in",
+  "description": "Local test kit that checks whether Claude Code or Codex stay signed in after a restart, a token refresh, a revoke, or a server that cuts a login short. Results cover the bundled reference OAuth server only.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Anthony Mandala"
+  },
+  "homepage": "https://stillsignedin.netlify.app",
+  "repository": "https://github.com/mandalarules/still-signed-in",
+  "license": "MIT",
+  "keywords": ["mcp", "oauth", "claude-code", "codex"],
+  "skills": ["skills/still-signed-in"]
+}

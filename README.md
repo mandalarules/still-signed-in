@@ -56,7 +56,7 @@ To install the skill into a coding agent (Claude Code, Codex, or Cursor):
 npx skills add mandalarules/still-signed-in
 ```
 
-That command works for this public repo. A listing on skills.sh is not live yet.
+That command works for this public repo. The skills.sh repo page is at https://www.skills.sh/mandalarules/still-signed-in (search indexing can lag).
 
 The original passing runs were on macOS, with Claude Code, Codex, and `tmux` already installed, using the operator's existing logins. The harness is still aimed at that setup.
 
@@ -129,6 +129,12 @@ The Horizons tool implementation under `horizons-test/src/` comes from the `musi
 The honest registry listing is the **reference OAuth test server**, not this harness. Notes on `server.json`, namespaces, and whether a test kit qualifies are in [`REGISTRY-NOTES.md`](REGISTRY-NOTES.md). A draft skill for the Vercel skills installer and skills.sh is in [`skills/still-signed-in/SKILL.md`](skills/still-signed-in/SKILL.md).
 
 Submitting a registry listing or publishing an npm package still needs Anthony's yes. Those have not been done. The skill is already installable from this public repo with `npx skills add mandalarules/still-signed-in`.
+
+Claude Code can add this repository as a plugin marketplace with `/plugin marketplace add mandalarules/still-signed-in`, then install `still-signed-in@still-signed-in`. On Claude Code 2.1.275 or later, this one-step command also works:
+
+```
+/plugin install still-signed-in --marketplace mandalarules/still-signed-in
+```
 
 ## Cost of this public-ready draft
 
