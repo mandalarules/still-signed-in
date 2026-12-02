@@ -24,4 +24,4 @@ Two tool strings in the Horizons copy still mention "Anthony" (`quick_rate` in `
 
 ## What this kit is not
 
-This tree is a local, unpublished draft. It has no Git history from the private working copy, no remotes, and no permission to be pushed, deployed, or listed until Anthony says yes.
+This public repository was started from a fresh git history with no commits from the private working copy. Buying stillsignedin.com, submitting a directory listing, and posting still need Anthony's yes.

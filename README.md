@@ -2,9 +2,9 @@
 
 A local test kit that checks whether MCP clients stay signed in after a restart, a token refresh, a revoke, or a server that cuts a login short.
 
-This repository is a **public-ready draft**. It is not public. Do not add a git remote, push, publish a package, deploy a site, buy a domain, or submit a listing until Anthony Mandala says yes to that exact step.
+Public repository: [https://github.com/mandalarules/still-signed-in](https://github.com/mandalarules/still-signed-in).
 
-The intended site is [stillsignedin.com](https://stillsignedin.com) (domain not purchased yet), linked from [mandalarules.com](https://mandalarules.com).
+The intended site is [stillsignedin.com](https://stillsignedin.com) (domain not purchased yet), linked from [mandalarules.com](https://mandalarules.com). Buying the domain, submitting a directory listing, and posting still need Anthony Mandala's yes.
 
 ## What it is
 
@@ -43,7 +43,23 @@ The dated report is in [`report.md`](report.md). The badge is in [`badge.svg`](b
 
 ## How to run it
 
+Clone the repo:
+
+```bash
+git clone https://github.com/mandalarules/still-signed-in.git
+cd still-signed-in
+```
+
+To install the skill into a coding agent (Claude Code, Codex, or Cursor):
+
+```bash
+npx skills add mandalarules/still-signed-in
+```
+
+That command works for this public repo. A listing on skills.sh is not live yet.
+
 The original passing runs were on macOS, with Claude Code, Codex, and `tmux` already installed, using the operator's existing logins. The harness is still aimed at that setup.
+
 
 1. Start the reference server (never a live Horizons server):
 
@@ -112,7 +128,7 @@ The Horizons tool implementation under `horizons-test/src/` comes from the `musi
 
 The honest registry listing is the **reference OAuth test server**, not this harness. Notes on `server.json`, namespaces, and whether a test kit qualifies are in [`REGISTRY-NOTES.md`](REGISTRY-NOTES.md). A draft skill for the Vercel skills installer and skills.sh is in [`skills/still-signed-in/SKILL.md`](skills/still-signed-in/SKILL.md).
 
-Submitting a registry listing, publishing an npm package, or installing from a public GitHub repo are all gated. None of that has been done.
+Submitting a registry listing or publishing an npm package still needs Anthony's yes. Those have not been done. The skill is already installable from this public repo with `npx skills add mandalarules/still-signed-in`.
 
 ## Cost of this public-ready draft
 
