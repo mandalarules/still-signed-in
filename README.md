@@ -4,7 +4,7 @@ A local test kit that checks whether MCP clients stay signed in after a restart,
 
 Public repository: [https://github.com/mandalarules/still-signed-in](https://github.com/mandalarules/still-signed-in).
 
-The intended site is [stillsignedin.com](https://stillsignedin.com) (domain not purchased yet), linked from [mandalarules.com](https://mandalarules.com). Buying the domain, submitting a directory listing, and posting still need Anthony Mandala's yes.
+The site is live at [https://stillsignedin.com](https://stillsignedin.com), linked from [mandalarules.com](https://mandalarules.com). Submitting a directory listing and posting still need Anthony Mandala's yes.
 
 ## What it is
 

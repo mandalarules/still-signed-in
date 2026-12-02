@@ -14,7 +14,7 @@ Honest claim to use everywhere: this kit tests Claude Code and Codex against the
 - Branch: `main` (or leave default)
 - Name: Still Signed In
 - Short description (for the directory): Local test kit that checks whether Claude Code or Codex stay signed in after a restart, a token refresh, a revoke, or a server that cuts a login short. Results cover the bundled reference OAuth server only.
-- Homepage: `https://stillsignedin.netlify.app`
+- Homepage: `https://stillsignedin.com`
 - License: MIT (draft license in the repo; confirm before calling it final)
 
 - Icon: Added at `.claude-plugin/icon.png` (1024×1024 PNG). Anthropic may use this as the listing icon only the first time the plugin is saved or submitted in the developer portal. Do not replace it with SVG or WebP.
@@ -28,7 +28,7 @@ This step needs Anthony signed into claude.ai. It was not started.
 - Manifest already in the repo: `.cursor-plugin/plugin.json`
 - Name: Still Signed In
 - Description: Local test kit that checks whether Claude Code or Codex stay signed in after a restart, a token refresh, a revoke, or a server that cuts a login short. Results cover the bundled reference OAuth server only.
-- Homepage: `https://stillsignedin.netlify.app`
+- Homepage: `https://stillsignedin.com`
 - License: MIT (draft, as above)
 
 This step needs Anthony signed into Cursor. It was not started.

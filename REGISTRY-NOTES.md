@@ -56,7 +56,7 @@ Which login you use decides the name:
 
 **GitHub.** `mcp-publisher login github` starts a device-code flow. A personal login grants `io.github.<user>/*`. An organization namespace requires you to be an Owner of that org. The interactive GitHub App device flow currently cannot read org memberships (tracking issue [#1468](https://github.com/modelcontextprotocol/registry/issues/1468)); org publishing today needs GitHub Actions (OIDC) or a PAT with `read:org` (classic) or Members: Read-only (fine-grained). Anthony still needs to choose a GitHub user or org before this name can be filled in.
 
-**DNS, for `com.stillsignedin/...`.** This needs the domain `stillsignedin.com` (not purchased; buying it is gated). Then:
+**DNS, for `com.stillsignedin/...`.** This needs the domain `stillsignedin.com` (registered December 2, 2026, and pointed at the site). Then:
 
 1. Place an `MCPv1` TXT record on the **apex** of the domain (`stillsignedin.com`), not under a selector such as `_mcp-auth.stillsignedin.com`. Format looks like `v=MCPv1; k=ed25519; p=<public-key>`.
 2. Run `mcp-publisher login dns --domain stillsignedin.com --private-key ...` (algorithm must match the `k=` field; default is ed25519).
