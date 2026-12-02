@@ -17,7 +17,7 @@ Honest claim to use everywhere: this kit tests Claude Code and Codex against the
 - Homepage: `https://stillsignedin.netlify.app`
 - License: MIT (draft license in the repo; confirm before calling it final)
 
-- Icon: `claude plugin validate` passed, with an official-directory warning `ICON_MISSING`. Anthropic says a square PNG (512–2048 px, under 2 MB) at `.claude-plugin/icon.png` may become the listing icon only the first time the plugin is saved or submitted in the developer portal. Add that icon before Anthony submits. Do not use SVG or WebP.
+- Icon: Added at `.claude-plugin/icon.png` (1024×1024 PNG). Anthropic may use this as the listing icon only the first time the plugin is saved or submitted in the developer portal. Do not replace it with SVG or WebP.
 
 This step needs Anthony signed into claude.ai. It was not started.
 

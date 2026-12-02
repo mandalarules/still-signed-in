@@ -10,5 +10,6 @@
   "homepage": "https://stillsignedin.netlify.app",
   "repository": "https://github.com/mandalarules/still-signed-in",
   "license": "MIT",
-  "keywords": ["mcp", "oauth", "claude-code", "codex"]
+  "keywords": ["mcp", "oauth", "claude-code", "codex"],
+  "icon": "./.claude-plugin/icon.png"
 }

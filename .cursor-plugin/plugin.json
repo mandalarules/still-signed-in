@@ -9,5 +9,6 @@
   "repository": "https://github.com/mandalarules/still-signed-in",
   "license": "MIT",
   "keywords": ["mcp", "oauth", "claude-code", "codex"],
-  "skills": ["skills/still-signed-in"]
+  "skills": ["skills/still-signed-in"],
+  "logo": ".claude-plugin/icon.png"
 }
