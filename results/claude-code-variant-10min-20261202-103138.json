@@ -1,0 +1,168 @@
+{
+  "tool": "Still Signed In",
+  "client": "Claude Code",
+  "client_version": "2.1.334 (Claude Code)",
+  "run": 1,
+  "started": "2026-12-02T10:20:47-05:00",
+  "finished": "2026-12-02T10:31:38-05:00",
+  "variant": "claude-code-variant-10min",
+  "access_ttl_s": 600,
+  "server": "TEST copy of Horizons MCP (127.0.0.1:8788), access token 600s",
+  "login_used": "existing Claude Code login, isolated config dir",
+  "steps": [
+    {
+      "step": 1,
+      "name": "add server",
+      "pass": true,
+      "classification": "OK",
+      "attempts": [],
+      "note": "mcp list: needs authentication (discovery reached the test server)",
+      "seconds": 2.1,
+      "server": {
+        "events": {
+          "mcp_401:no_token": 1
+        },
+        "authorized_tool_calls": 0
+      }
+    },
+    {
+      "step": 2,
+      "name": "sign in (real OAuth: discovery, DCR, PKCE, code, token)",
+      "pass": true,
+      "classification": "OK",
+      "attempts": [],
+      "note": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f5\u23f5 auto mode on (shift+tab to cycle) \u00b7 \u2190 for agents\n",
+      "seconds": 7.3,
+      "server": {
+        "events": {
+          "client_registered": 1,
+          "authorize_approved": 1,
+          "token_issued:authorization_code": 1,
+          "mcp_ok": 5
+        },
+        "authorized_tool_calls": 0
+      }
+    },
+    {
+      "step": 3,
+      "name": "call a tool (same session)",
+      "pass": true,
+      "classification": "TOOL_CALLED_OK",
+      "attempts": [],
+      "note": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u276f\u00a0Now call get_taste_profile\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f5\u23f5 auto mode on (shift+tab to cycle)\n",
+      "seconds": 12.1,
+      "server": {
+        "events": {
+          "mcp_ok": 1
+        },
+        "authorized_tool_calls": 1
+      }
+    },
+    {
+      "step": 4,
+      "name": "restart client (new process, stored login reused)",
+      "pass": true,
+      "classification": "OK",
+      "attempts": [],
+      "note": "horizons-test: http://127.0.0.1:8788/mcp (HTTP) - \u2714 Connected",
+      "seconds": 1.4,
+      "server": {
+        "events": {
+          "mcp_ok": 5
+        },
+        "authorized_tool_calls": 0
+      }
+    },
+    {
+      "step": 5,
+      "name": "call again (new process)",
+      "pass": true,
+      "classification": "TOOL_CALLED_OK",
+      "attempts": [
+        {
+          "attempt": 1,
+          "classification": "TOOL_CALLED_OK",
+          "reply": "The `recommendation_log` read returned 0 entries (total 0, empty list).",
+          "cost_usd": 0.0434,
+          "turns": 3,
+          "server": {
+            "events": {
+              "mcp_ok": 11
+            },
+            "authorized_tool_calls": 1
+          }
+        }
+      ],
+      "note": "",
+      "seconds": 4.6,
+      "false_failures": 0
+    },
+    {
+      "step": 6,
+      "name": "wait past expiry, then call (refresh)",
+      "pass": true,
+      "classification": "TOOL_CALLED_OK",
+      "attempts": [
+        {
+          "attempt": 1,
+          "classification": "TOOL_CALLED_OK",
+          "reply": "The `recommendation_log` read returned 0 entries, so the log is empty.",
+          "cost_usd": 0.0435,
+          "turns": 3,
+          "server": {
+            "events": {
+              "token_issued:refresh_token": 1,
+              "mcp_ok": 6
+            },
+            "authorized_tool_calls": 1
+          }
+        }
+      ],
+      "note": "waited 593s (ttl 600s); refresh mode: client refreshed before sending the call",
+      "seconds": 598.1,
+      "false_failures": 0,
+      "saw_expired_401": false,
+      "refreshed": true
+    },
+    {
+      "step": 7,
+      "name": "revoke (call fails with auth error), re-sign-in, call works",
+      "pass": true,
+      "classification": "OK",
+      "attempts": [
+        {
+          "attempt": 1,
+          "classification": "AUTH_FAIL",
+          "reply": "I couldn't call `recommendation_log`, so I have no entry count. The `horizons-test` MCP server needs authorization, and this session is non-interactive, so it can't run the OAuth flow. To authorize it, run `/mcp` (or `claude mcp`) in an interactive session. Then ask me again.",
+          "cost_usd": 0.0194,
+          "turns": 1,
+          "server": {
+            "events": {
+              "revoke": 1,
+              "mcp_401:revoked": 1,
+              "token_error:refresh_token:revoked": 1,
+              "mcp_401:no_token": 1
+            },
+            "authorized_tool_calls": 0
+          }
+        },
+        {
+          "attempt": 1,
+          "classification": "TOOL_CALLED_OK",
+          "reply": "The `recommendation_log` read returned 0 entries, so the log is empty.",
+          "cost_usd": 0.0435,
+          "turns": 3,
+          "server": {
+            "events": {
+              "mcp_ok": 6
+            },
+            "authorized_tool_calls": 1
+          }
+        }
+      ],
+      "note": "after revoke: AUTH_FAIL; re-sign-in: ok",
+      "seconds": 21.8
+    }
+  ],
+  "all_pass": true
+}

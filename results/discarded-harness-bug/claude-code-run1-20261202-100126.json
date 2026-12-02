@@ -1,0 +1,176 @@
+{
+  "tool": "Still Signed In",
+  "client": "Claude Code",
+  "client_version": "2.1.334 (Claude Code)",
+  "run": 1,
+  "started": "2026-12-02T09:58:25-05:00",
+  "finished": "2026-12-02T10:01:26-05:00",
+  "server": "TEST copy of Horizons MCP (127.0.0.1:8788), access token 120s",
+  "login_used": "existing Claude Code login, isolated config dir",
+  "steps": [
+    {
+      "step": 1,
+      "name": "add server",
+      "pass": true,
+      "classification": "OK",
+      "attempts": [],
+      "note": "mcp list: needs authentication (discovery reached the test server)",
+      "seconds": 2.2,
+      "server": {
+        "events": {
+          "mcp_401:no_token": 1
+        },
+        "authorized_tool_calls": 0
+      }
+    },
+    {
+      "step": 2,
+      "name": "sign in (real OAuth: discovery, DCR, PKCE, code, token)",
+      "pass": false,
+      "classification": "SIGNIN_FAILED",
+      "attempts": [],
+      "note": "client did not reach prompt",
+      "seconds": 71.1,
+      "server": {
+        "events": {},
+        "authorized_tool_calls": 0
+      }
+    },
+    {
+      "step": 3,
+      "name": "call a tool (same session)",
+      "pass": false,
+      "classification": "SKIPPED_NO_SIGNIN",
+      "attempts": [],
+      "note": "",
+      "seconds": 0.0
+    },
+    {
+      "step": 4,
+      "name": "restart client (new process, stored login reused)",
+      "pass": false,
+      "classification": "NOT_CONNECTED",
+      "attempts": [],
+      "note": "horizons-test: http://127.0.0.1:8788/mcp (HTTP) - ! Needs authentication",
+      "seconds": 1.5,
+      "server": {
+        "events": {
+          "mcp_401:no_token": 1
+        },
+        "authorized_tool_calls": 0
+      }
+    },
+    {
+      "step": 5,
+      "name": "call again (new process)",
+      "pass": false,
+      "classification": "NO_TOOL_CALL_FALSE_FAIL",
+      "attempts": [
+        {
+          "attempt": 1,
+          "classification": "NO_TOOL_CALL_FALSE_FAIL",
+          "reply": "The horizons-test MCP server needs authorization before I can use it. This session is non-interactive, so I can't run the OAuth flow, and I haven't called `recommendation_log`. To authorize it, run `/mcp` in an interactive Claude Code session, or `claude mcp` in the terminal. After that I can read t",
+          "cost_usd": 0.0343,
+          "turns": 1,
+          "server": {
+            "events": {},
+            "authorized_tool_calls": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "classification": "NO_TOOL_CALL_FALSE_FAIL",
+          "reply": "I couldn't read the log. The `horizons-test` MCP server needs authorization first, so `recommendation_log` isn't available, and I won't guess an entry count.\n\nTo authorize it, run `/mcp` in an interactive Claude Code session and finish the sign-in for `horizons-test`. Then I can run the read.",
+          "cost_usd": 0.0422,
+          "turns": 1,
+          "server": {
+            "events": {},
+            "authorized_tool_calls": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "classification": "NO_TOOL_CALL_FALSE_FAIL",
+          "reply": "I couldn't read the log, so I don't have an entry count. The `horizons-test` MCP server needs authorization first, and this session is non-interactive, so I can't run the OAuth flow. The `recommendation_log` tool isn't available until you authorize it.\n\nTo fix that, open an interactive Claude Code s",
+          "cost_usd": 0.0049,
+          "turns": 1,
+          "server": {
+            "events": {},
+            "authorized_tool_calls": 0
+          }
+        }
+      ],
+      "note": "",
+      "seconds": 12.2,
+      "false_failures": 3
+    },
+    {
+      "step": 6,
+      "name": "wait past 2-min expiry, then call (refresh)",
+      "pass": false,
+      "classification": "NO_TOOL_CALL_FALSE_FAIL",
+      "attempts": [
+        {
+          "attempt": 1,
+          "classification": "NO_TOOL_CALL_FALSE_FAIL",
+          "reply": "The horizons-test MCP server needs authorization before I can call `recommendation_log`. This session is non-interactive, so I couldn't run the sign-in, and I made no call, so I have no entry count. To authorize it, run `claude mcp` or `/mcp` in an interactive session.",
+          "cost_usd": 0.0341,
+          "turns": 1,
+          "server": {
+            "events": {},
+            "authorized_tool_calls": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "classification": "NO_TOOL_CALL_FALSE_FAIL",
+          "reply": "I couldn't read the log, so I have no entry count. The `horizons-test` MCP server needs authorization before its tools work, and `recommendation_log` isn't available in this session. I can't run the sign-in from a non-interactive session.\n\nTo authorize it, open an interactive Claude Code session and",
+          "cost_usd": 0.0088,
+          "turns": 2,
+          "server": {
+            "events": {},
+            "authorized_tool_calls": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "classification": "NO_TOOL_CALL_FALSE_FAIL",
+          "reply": "I couldn't read the log, so I have no entry count. The `horizons-test` MCP server needs authorization first, and this session is non-interactive, so I can't run the sign-in. To fix it, run `/mcp` in an interactive Claude Code session (or `claude mcp` in Terminal) and authorize `horizons-test`. After",
+          "cost_usd": 0.0048,
+          "turns": 1,
+          "server": {
+            "events": {},
+            "authorized_tool_calls": 0
+          }
+        }
+      ],
+      "note": "waited 0s; refresh mode: no refresh seen",
+      "seconds": 13.1,
+      "false_failures": 3
+    },
+    {
+      "step": 7,
+      "name": "revoke (call fails with auth error), re-sign-in, call works",
+      "pass": false,
+      "classification": "REVOKE_NOT_DETECTED",
+      "attempts": [
+        {
+          "attempt": 1,
+          "classification": "NO_TOOL_CALL_FALSE_FAIL",
+          "reply": "The horizons-test MCP server needs authorization before I can call `recommendation_log`, so I couldn't read it. This session is non-interactive and can't run the OAuth flow. Authorize it with `/mcp` in an interactive Claude Code session, then ask me again.",
+          "cost_usd": 0.0031,
+          "turns": 1,
+          "server": {
+            "events": {
+              "revoke": 1
+            },
+            "authorized_tool_calls": 0
+          }
+        }
+      ],
+      "note": "after revoke: NO_TOOL_CALL_FALSE_FAIL; re-sign-in: client did not reach prompt",
+      "seconds": 77.7
+    }
+  ],
+  "all_pass": false
+}

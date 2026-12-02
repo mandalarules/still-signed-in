@@ -1,0 +1,1 @@
+src/spotify.ts: constructor parameter properties expanded into explicit fields (behavior-preserving) so Node can run the TS without a compiler. Everything else byte-identical to the commit above.

@@ -1,0 +1,20 @@
+# Runtime and client homes (do not commit)
+logs/
+claude-home/
+claude-template/
+work/
+results/raw/
+
+# Secrets and local backups
+.env
+.env.*
+*.pem
+*.key
+control-token.txt
+refresh-store.json
+*.bak-ssi
+*.bak-ssi-*
+
+# Tooling
+node_modules/
+.DS_Store

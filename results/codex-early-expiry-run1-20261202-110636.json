@@ -1,0 +1,37 @@
+{
+  "tool": "Still Signed In",
+  "client": "Codex",
+  "client_version": "codex-cli 0.172.0",
+  "run": 1,
+  "variant": "early-expiry",
+  "step": "6b",
+  "outcome": "a",
+  "outcome_label": "refreshed on the 401 and the call succeeded automatically",
+  "all_pass": true,
+  "saw_stale_401": true,
+  "false_failures": 0,
+  "waited_s": 56,
+  "advertised_ttl_s": 600,
+  "actual_ttl_s": 60,
+  "started": "2026-12-02T11:05:06-05:00",
+  "finished": "2026-12-02T11:06:36-05:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "classification": "TOOL_CALLED_OK",
+      "reply": "The Horizons recommendation log returned 0 entries.",
+      "rc": 0,
+      "server": {
+        "events": {
+          "mcp_401:no_token": 1,
+          "mcp_401:expired": 1,
+          "token_issued:refresh_token": 1,
+          "mcp_ok": 4
+        },
+        "authorized_tool_calls": 1
+      }
+    }
+  ],
+  "login_used": "existing Codex login; temporary test server entry in the Codex config (credentials file never read)",
+  "server": "TEST copy of Horizons MCP, advertised 600s, actual 60s"
+}

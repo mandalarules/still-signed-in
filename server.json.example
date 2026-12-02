@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.stillsignedin/oauth-reference",
+  "title": "Still Signed In OAuth reference",
+  "description": "Local reference MCP server with real OAuth, short-lived tokens, revoke, and early expiry.",
+  "websiteUrl": "https://stillsignedin.com",
+  "repository": {
+    "url": "https://github.com/<github-owner>/still-signed-in",
+    "source": "github",
+    "subfolder": "horizons-test"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@<npm-scope>/still-signed-in-oauth-reference",
+      "version": "0.1.0",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:{SSI_PORT}/mcp"
+      },
+      "environmentVariables": [
+        {
+          "name": "SSI_PORT",
+          "description": "Port the reference server binds on (always 127.0.0.1)",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "SSI_ACCESS_TTL",
+          "description": "Seconds until the server actually rejects an access token",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "SSI_ADVERTISED_TTL",
+          "description": "expires_in value told to the client (can be longer than SSI_ACCESS_TTL)",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

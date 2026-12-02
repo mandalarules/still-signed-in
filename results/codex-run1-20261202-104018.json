@@ -1,0 +1,184 @@
+{
+  "tool": "Still Signed In",
+  "client": "Codex",
+  "client_version": "codex-cli 0.172.0",
+  "run": 1,
+  "started": "2026-12-02T10:37:15-05:00",
+  "finished": "2026-12-02T10:40:18-05:00",
+  "access_ttl_s": 120,
+  "variant": null,
+  "server": "TEST copy of Horizons MCP (127.0.0.1:8788), access token 120s",
+  "login_used": "existing Codex login; temporary test server entry in the Codex config (credentials file never read)",
+  "steps": [
+    {
+      "step": 1,
+      "name": "add server",
+      "pass": true,
+      "classification": "OK",
+      "attempts": [],
+      "note": "auth_status=o_auth",
+      "seconds": 0.7,
+      "server": {
+        "events": {
+          "stats_reset": 1,
+          "mcp_401:no_token": 2,
+          "client_registered": 1,
+          "authorize_approved": 1,
+          "token_issued:authorization_code": 1
+        },
+        "authorized_tool_calls": 0
+      }
+    },
+    {
+      "step": 2,
+      "name": "sign in (real OAuth: discovery, DCR, PKCE, code, token)",
+      "pass": true,
+      "classification": "OK",
+      "attempts": [],
+      "note": " this URL in your browser:\n<authorize-url>\n\nSuccessfully logged in to MCP server 'horizons-test'.\n | auth_status={'name': 'horizons-test', 'auth_status': 'o_auth', 'enabled': True}",
+      "seconds": 0.3,
+      "server": {
+        "events": {
+          "mcp_401:no_token": 2,
+          "client_registered": 1,
+          "authorize_approved": 1,
+          "token_issued:authorization_code": 1
+        },
+        "authorized_tool_calls": 0
+      }
+    },
+    {
+      "step": 3,
+      "name": "call a tool (same session)",
+      "pass": true,
+      "classification": "TOOL_CALLED_OK",
+      "attempts": [
+        {
+          "attempt": 1,
+          "classification": "TOOL_CALLED_OK",
+          "reply": "The recommendation log returned 0 entries.",
+          "rc": 0,
+          "server": {
+            "events": {
+              "authorize_approved": 2,
+              "token_issued:authorization_code": 2,
+              "mcp_401:no_token": 3,
+              "client_registered": 1,
+              "mcp_ok": 4
+            },
+            "authorized_tool_calls": 1
+          }
+        }
+      ],
+      "note": "",
+      "seconds": 17.1,
+      "false_failures": 0
+    },
+    {
+      "step": 4,
+      "name": "restart client (new process, stored login reused)",
+      "pass": true,
+      "classification": "OK",
+      "attempts": [],
+      "note": "auth_status=o_auth",
+      "seconds": 0.1,
+      "server": {
+        "events": {},
+        "authorized_tool_calls": 0
+      }
+    },
+    {
+      "step": 5,
+      "name": "call again (new process)",
+      "pass": true,
+      "classification": "TOOL_CALLED_OK",
+      "attempts": [
+        {
+          "attempt": 1,
+          "classification": "TOOL_CALLED_OK",
+          "reply": "The Horizons recommendation log returned 0 entries.",
+          "rc": 0,
+          "server": {
+            "events": {
+              "mcp_401:no_token": 1,
+              "mcp_ok": 4
+            },
+            "authorized_tool_calls": 1
+          }
+        }
+      ],
+      "note": "",
+      "seconds": 15.2,
+      "false_failures": 0
+    },
+    {
+      "step": 6,
+      "name": "wait past expiry, then call (refresh)",
+      "pass": true,
+      "classification": "TOOL_CALLED_OK",
+      "attempts": [
+        {
+          "attempt": 1,
+          "classification": "TOOL_CALLED_OK",
+          "reply": "The recommendation log returned 0 entries.",
+          "rc": 0,
+          "server": {
+            "events": {
+              "mcp_401:no_token": 2,
+              "token_issued:refresh_token": 1,
+              "mcp_ok": 4
+            },
+            "authorized_tool_calls": 1
+          }
+        }
+      ],
+      "note": "waited 102s (ttl 120s); refresh mode: client refreshed before sending the call",
+      "seconds": 119.6,
+      "false_failures": 0,
+      "saw_expired_401": false,
+      "refreshed": true
+    },
+    {
+      "step": 7,
+      "name": "revoke (call fails with auth error), re-sign-in, call works",
+      "pass": true,
+      "classification": "OK",
+      "attempts": [
+        {
+          "attempt": 1,
+          "classification": "AUTH_FAIL",
+          "reply": "`horizons-test.recommendation_log` is unavailable because it isn\u2019t exposed in this session.",
+          "rc": 0,
+          "server": {
+            "events": {
+              "revoke": 1,
+              "mcp_401:no_token": 2,
+              "mcp_401:revoked": 2,
+              "token_error:refresh_token:revoked": 2
+            },
+            "authorized_tool_calls": 0
+          }
+        },
+        {
+          "attempt": 1,
+          "classification": "TOOL_CALLED_OK",
+          "reply": "The Horizons recommendation log returned 0 entries.",
+          "rc": 0,
+          "server": {
+            "events": {
+              "mcp_401:no_token": 3,
+              "client_registered": 1,
+              "authorize_approved": 1,
+              "token_issued:authorization_code": 1,
+              "mcp_ok": 4
+            },
+            "authorized_tool_calls": 1
+          }
+        }
+      ],
+      "note": "after revoke: AUTH_FAIL; re-sign-in: ok",
+      "seconds": 29.8
+    }
+  ],
+  "all_pass": true
+}
