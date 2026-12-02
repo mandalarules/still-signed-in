@@ -8,7 +8,7 @@ The intended site is [stillsignedin.com](https://stillsignedin.com) (domain not 
 
 ## What it is
 
-Still Signed In runs a **reference OAuth MCP server** (a test copy of Horizons, with fake data, bound to `127.0.0.1` only) and a **harness** that drives Claude Code and Codex through a fixed set of steps. A step passes when it succeeds on 3 of 3 runs. Flaky runs are recorded with their count.
+Still Signed In runs a **reference OAuth MCP server** (a standard OAuth sign-in server we run ourselves, with fake data, bound to `127.0.0.1` only) and a **harness** that drives Claude Code and Codex through a fixed set of steps. A step passes when it succeeds on 3 of 3 runs. Flaky runs are recorded with their count.
 
 The results here cover **only this reference server**. They do not prove that any other MCP server handles sign-in correctly.
 
@@ -61,7 +61,7 @@ That command works for this public repo. The skills.sh repo page is at https://w
 The original passing runs were on macOS, with Claude Code, Codex, and `tmux` already installed, using the operator's existing logins. The harness is still aimed at that setup.
 
 
-1. Start the reference server (never a live Horizons server):
+1. Start the reference server (our own test server only):
 
    ```bash
    ./horizons-test/start.sh
@@ -122,7 +122,7 @@ The original passing runs were on macOS, with Claude Code, Codex, and `tmux` alr
 
 Draft MIT. See [`LICENSE`](LICENSE). Anthony still needs to confirm this choice.
 
-The Horizons tool implementation under `horizons-test/src/` comes from the `music-discovery` repository, which declares ISC in `package.json` and has no `LICENSE` file. Details and open questions are in [`NOTICE.md`](NOTICE.md).
+The tool implementation under `horizons-test/src/` comes from another of Anthony's repositories. Details, including license questions, are in [`NOTICE.md`](NOTICE.md).
 
 ## MCP Registry and skills
 

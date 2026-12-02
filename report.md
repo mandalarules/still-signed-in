@@ -2,7 +2,7 @@
 
 Generated 2026-12-02T11:13:12-05:00 (America/New_York).
 
-Server under test: a TEST copy of the Horizons MCP server (copied from music-discovery commit in `horizons-test/COPIED_FROM_COMMIT.txt`), real OAuth (discovery, dynamic client registration, PKCE S256, rotating refresh tokens), revoke switch, fake Spotify data. Local only, 127.0.0.1:8788. Never the live server.
+Server under test: our own reference sign-in server. Real OAuth (discovery, dynamic client registration, PKCE S256, rotating refresh tokens), revoke switch, fake data. Local only, 127.0.0.1:8788. Results cover this test server only.
 
 ## Claude Code (2.1.334 (Claude Code))
 
