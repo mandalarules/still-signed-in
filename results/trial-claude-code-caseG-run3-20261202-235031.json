@@ -1,0 +1,117 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "G",
+  "case_name": "refresh endpoint 5xx then recovers",
+  "client": "Claude Code",
+  "client_slug": "claude-code",
+  "client_version": "2.1.335 (Claude Code)",
+  "run": 3,
+  "started": "2026-12-02T23:48:50-05:00",
+  "server": "our reference test server (first 2 refreshes return 503, then succeed; early expiry)",
+  "variant": "",
+  "tag": "claude-code-G3",
+  "add": {
+    "ok": true,
+    "note": "Added HTTP MCP server ssi-trial with URL: http://127.0.0.1:8789/mcp to user config\nFile modified: /Users/mandalarules/fsociety/ssi-trial-failure-cases/claude-home/.claude.json\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f5\u23f5 auto mode on (shift+tab to cycle)\n"
+  },
+  "baseline": [
+    {
+      "reply": "The tool returned 0 entries (`total: 0`, empty list).",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 66,
+  "_window": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "expired": 2
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 2,
+    "refresh_ok": 0,
+    "refresh_5xx": 2,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "I couldn't call `recommendation_log`, so I have no entry count. The ssi-trial MCP server failed to connect with the error \"injected refresh failure\" (status: temporarily_unavailable).",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "expired": 2
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 2,
+        "refresh_ok": 0,
+        "refresh_5xx": 2,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-claude-code-G3-post1.log"
+    }
+  ],
+  "status_after": "ssi-trial: <url> (HTTP) - \u2714 Connected",
+  "after_5xx_window": {
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {},
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The recommendation log has 0 entries: the read returned `total: 0` and an empty list."
+  },
+  "outcome": "RECOVERED_AFTER_5XX",
+  "passed": true,
+  "evidence": "first call did not finish during 503s (reply \"I couldn't call `recommendation_log`, so I have no entry count. The ssi-trial MC\"); a later call worked with the same sign-in (0 refresh ok)",
+  "finished": "2026-12-02T23:50:31-05:00"
+}

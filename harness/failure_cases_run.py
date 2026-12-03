@@ -36,8 +36,11 @@ STRONG = (f"You must use the MCP tool recommendation_log on the {NAME} MCP serve
 SHIM_PATH = ROOT + "/shim:" + os.environ.get("PATH", "")
 
 # ---------------- Claude Code ----------------
-C_CFG = ROOT + "/claude-home"
-C_TEMPLATE = ROOT + "/claude-template"
+# Isolated Claude Code home. On mrrobot the working login for this isolated
+# home lives under the original trial checkout, because Claude Code's keychain
+# entry is derived from that path. Override with SSI_CLAUDE_HOME / SSI_CLAUDE_TEMPLATE.
+C_CFG = os.environ.get("SSI_CLAUDE_HOME") or (ROOT + "/claude-home")
+C_TEMPLATE = os.environ.get("SSI_CLAUDE_TEMPLATE") or (ROOT + "/claude-template")
 # Optional keychain cleanup (macOS): set SSI_KEYCHAIN_SERVICE, or SSI_KEYCHAIN_CLEANUP=1 to use the entry Claude Code
 # derives from this isolated config dir. Optional SSI_KEYCHAIN_ACCOUNT. Off by default.
 C_KC = os.environ.get("SSI_KEYCHAIN_SERVICE") or (
@@ -76,14 +79,20 @@ class Claude:
         sh(f"tmux kill-session -t {C_SESSION} 2>/dev/null")
         cmd = f"export PATH={ROOT}/shim:$PATH CLAUDE_CONFIG_DIR={C_CFG}; {C_TOK} --allowedTools mcp__{NAME}"
         tmux("new-session", "-d", "-s", C_SESSION, "-x", "160", "-y", "50", "-c", WORK, f"'{cmd}'")
-        ok, p = wait_pane(r"for shortcuts|mode on|Is this a project you created|Press Enter to continue", 40)
-        for _ in range(4):
+        ok, p = wait_pane(r"for shortcuts|mode on|Is this a project you created|Press Enter to continue|external imports|Log in|Sign in to|Select account|Enter email", 40)
+        for _ in range(8):
             if re.search(r"Is this a project you created", p): tmux("send-keys", "-t", C_SESSION, "Up", "Enter")
+            elif re.search(r"external imports", p, re.I):
+                # New Claude Code security prompt; keep the default ("No, disable external imports")
+                # so we do not change the user's policy. Enter confirms the highlighted default.
+                tmux("send-keys", "-t", C_SESSION, "Enter")
             elif re.search(r"Press Enter to continue", p): tmux("send-keys", "-t", C_SESSION, "Enter")
             else: break
             time.sleep(3); p = pane()
         ok, p = wait_pane(r"for shortcuts|mode on", 30); time.sleep(2)
-        if not ok: self.stop(); return False, "client did not reach prompt"
+        if not ok:
+            self.stop()
+            return False, "client did not reach prompt: " + scrub(p[-400:])
         tmux("send-keys", "-t", C_SESSION, "'/mcp'"); time.sleep(1); tmux("send-keys", "-t", C_SESSION, "Enter")
         wait_pane(r"Enter to view", 20); time.sleep(1); tmux("send-keys", "-t", C_SESSION, "Enter")
         ok, p = wait_pane(r"Enter to select", 15); time.sleep(1)
@@ -163,7 +172,10 @@ class Codex:
     def env(self): return {"PATH": SHIM_PATH}
     def cleanup(self):
         sh(f"codex mcp logout {NAME} >/dev/null 2>&1", timeout=30); sh(f"codex mcp remove {NAME}", timeout=30)
-        same = subprocess.run(["cmp", "-s", X_BAK, X_CFG]).returncode == 0
+        # mcp add/remove can leave the file different; always copy the backup back, then verify.
+        if os.path.exists(X_BAK):
+            subprocess.check_call(["cp", "-p", X_BAK, X_CFG])
+        same = os.path.exists(X_BAK) and subprocess.run(["cmp", "-s", X_BAK, X_CFG]).returncode == 0
         return same
 
 # ---------------- runner helpers ----------------
@@ -205,7 +217,9 @@ def ev_digest(evs):
             "new_signin_tokens": count(evs, "token_issued", grant="authorization_code"),
             "refresh_requested": count(evs, "refresh_requested"),
             "refresh_ok": count(evs, "token_issued", grant="refresh_token"),
-            "refresh_rejected": {r: sum(1 for e in evs if e["type"] == "token_error" and e.get("grant") == "refresh_token" and e.get("reason") == r) for r in ("reused", "unknown", "expired", "revoked")}}
+            "refresh_5xx": count(evs, "refresh_5xx"),
+            "family_revoked": count(evs, "family_revoked"),
+            "refresh_rejected": {r: sum(1 for e in evs if e["type"] == "token_error" and e.get("grant") == "refresh_token" and e.get("reason") == r) for r in ("reused", "reused_family_revoked", "unknown", "expired", "revoked")}}
 AUTH_WORDS = re.compile(r"authenticat|authoriz|sign.?in|log.?in|re-?auth|401|unauthori|credential|expired|token", re.I)
 
 def wait_past_expiry():
@@ -341,9 +355,13 @@ def case_b(client, run):
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("client", choices=["claude", "codex"]); ap.add_argument("case", choices=["A", "B"]); ap.add_argument("run", type=int)
+    ap.add_argument("client", choices=["claude", "codex"]); ap.add_argument("case", choices=["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]); ap.add_argument("run", type=int)
     ap.add_argument("--cleanup", action="store_true", help="remove the ssi-trial entry and restore config, then exit")
     a = ap.parse_args()
     c = Claude() if a.client == "claude" else Codex()
     if a.cleanup: print("cleanup:", c.cleanup()); raise SystemExit(0)
-    (case_a if a.case == "A" else case_b)(c, a.run)
+    fn = {"A": case_a, "B": case_b}.get(a.case)
+    if fn is None:
+        from pack_cases import CASES
+        fn = CASES[a.case]
+    fn(c, a.run)

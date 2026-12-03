@@ -6,6 +6,11 @@ Public repository: [https://github.com/mandalarules/still-signed-in](https://git
 
 The site is live at [https://stillsignedin.com](https://stillsignedin.com), linked from [mandalarules.com](https://mandalarules.com). Submitting a directory listing and posting still need Anthony Mandala's yes.
 
+
+## Failure-case pack
+
+After the first sign-in, we also run a pack of real-world failure cases (no refresh token, two windows refreshing at once, early expiry, revoke, server restart, refresh-token family revocation, a slow or failing refresh endpoint, and a few server quirks). Each case is a switch on our own test server. Details are in [`docs/failure-cases.md`](docs/failure-cases.md). The client scoreboard is generated in [`results/scoreboard.md`](results/scoreboard.md). A case passes only at 3/3 runs, and the badge only shows what ran.
+
 ## What it is
 
 Still Signed In runs a **reference OAuth MCP server** (a standard OAuth sign-in server we run ourselves, with fake data, bound to `127.0.0.1` only) and a **harness** that drives Claude Code and Codex through a fixed set of steps. A step passes when it succeeds on 3 of 3 runs. Flaky runs are recorded with their count.

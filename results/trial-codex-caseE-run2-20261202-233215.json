@@ -1,0 +1,104 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "E",
+  "case_name": "server restart",
+  "client": "Codex",
+  "client_slug": "codex",
+  "client_version": "codex-cli 0.172.0",
+  "run": 2,
+  "started": "2026-12-02T23:31:43-05:00",
+  "server": "our reference test server restarted mid-session; access tokens dropped, refresh hashes reloaded",
+  "variant": "",
+  "tag": "codex-E2",
+  "add": {
+    "ok": true,
+    "note": "Authorize `ssi-trial` by opening this URL in your browser: Successfully logged in."
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "add completed sign-in"
+  },
+  "baseline": [
+    {
+      "reply": "The recommendation log returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 3
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "restart_pid": 97984,
+  "_window": {
+    "tool_calls_ok": 1,
+    "mcp_401": {
+      "unknown_token": 1,
+      "no_token": 1
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 1,
+    "refresh_ok": 1,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_restart": [
+    {
+      "attempt": 1,
+      "reply": "The recommendation log returned 0 entries.",
+      "rc": 0,
+      "client_error_lines": [
+        "{\"type\":\"item.started\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":null,\"error\":null,\"status\":\"in_progress\"}}",
+        "{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"total\\\": 0,\\n  \\\"entries\\\": []\\n}\"}],\"structured_content\":{\"total\":0,\"entries\":[]}},\"error\":null,\"st"
+      ],
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "unknown_token": 1,
+          "no_token": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-codex-E2-post-restart1.log"
+    }
+  ],
+  "status_after": "auth_status=o_auth",
+  "outcome": "REFRESHED_AFTER_RESTART",
+  "passed": true,
+  "evidence": "tool worked after restart (1 refresh ok, 401s {'unknown_token': 1, 'no_token': 1}, no new sign-in)",
+  "finished": "2026-12-02T23:32:15-05:00"
+}

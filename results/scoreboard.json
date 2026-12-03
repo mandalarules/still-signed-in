@@ -1,0 +1,426 @@
+{
+  "generated": "2026-12-03T00:07:20-05:00",
+  "rule": "A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.",
+  "cases": [
+    {
+      "id": "A",
+      "name": "No refresh token issued"
+    },
+    {
+      "id": "B",
+      "name": "Two sessions refresh at once"
+    },
+    {
+      "id": "C",
+      "name": "Early expiry"
+    },
+    {
+      "id": "D",
+      "name": "Revoke, then sign in again"
+    },
+    {
+      "id": "E",
+      "name": "Server restart"
+    },
+    {
+      "id": "F",
+      "name": "Refresh-token reuse revokes the family"
+    },
+    {
+      "id": "G",
+      "name": "Refresh endpoint returns 5xx, then recovers"
+    },
+    {
+      "id": "H",
+      "name": "Refresh endpoint is slow"
+    },
+    {
+      "id": "I",
+      "name": "Server does not rotate the refresh token"
+    },
+    {
+      "id": "J",
+      "name": "Expiry signaled as HTTP 403"
+    },
+    {
+      "id": "K",
+      "name": "Sleep / wake mid-refresh"
+    }
+  ],
+  "clients": {
+    "Claude Code": {
+      "A": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T20:43:19-05:00",
+        "version": "2.1.334 (Claude Code)",
+        "sources": [
+          "trial-claude-code-caseA-run1-20261202-203925.json",
+          "trial-claude-code-caseA-run2-20261202-204129.json",
+          "trial-claude-code-caseA-run3-20261202-204319.json"
+        ],
+        "outcomes": [
+          "CLEAN_SIGNIN_NEEDED",
+          "CLEAN_SIGNIN_NEEDED",
+          "CLEAN_SIGNIN_NEEDED"
+        ],
+        "notes": "server: 401s (1 no_token: the client knew its token had expired and reconnected without one), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | server: 401s (1 no_token), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | server: 4"
+      },
+      "B": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T21:06:48-05:00",
+        "version": "2.1.334 (Claude Code)",
+        "sources": [
+          "trial-claude-code-caseB-run1-20261202-210100.json",
+          "trial-claude-code-caseB-run2-20261202-210357.json",
+          "trial-claude-code-caseB-run3-20261202-210648.json"
+        ],
+        "outcomes": [
+          "BOTH_KEPT_WORKING",
+          "BOTH_KEPT_WORKING",
+          "BOTH_KEPT_WORKING"
+        ],
+        "notes": "server: 3 refresh requests at once (1658 ms apart), 2 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 3 refresh requests at once (1596 ms apart), 2 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh re"
+      },
+      "C": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T11:03:37-05:00",
+        "version": "2.1.334 (Claude Code)",
+        "sources": [
+          "claude-code-early-expiry-run1-20261202-105950.json",
+          "claude-code-early-expiry-run2-20261202-110139.json",
+          "claude-code-early-expiry-run3-20261202-110337.json"
+        ],
+        "outcomes": [
+          "refreshed on the 401 and the call succeeded automatically",
+          "refreshed on the 401 and the call succeeded automatically",
+          "refreshed on the 401 and the call succeeded automatically"
+        ],
+        "notes": ""
+      },
+      "D": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T10:31:38-05:00",
+        "version": "2.1.334 (Claude Code)",
+        "sources": [
+          "claude-code-run2-20261202-101634.json",
+          "claude-code-run3-20261202-102008.json",
+          "claude-code-variant-10min-20261202-103138.json"
+        ],
+        "outcomes": [
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "notes": "revoke (call fails with auth error), re-sign-in, call works | revoke (call fails with auth error), re-sign-in, call works | revoke (call fails with auth error), re-sign-in, call works"
+      },
+      "E": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T23:31:00-05:00",
+        "version": "2.1.335 (Claude Code)",
+        "sources": [
+          "trial-claude-code-caseE-run1-20261202-232935.json",
+          "trial-claude-code-caseE-run2-20261202-233017.json",
+          "trial-claude-code-caseE-run3-20261202-233100.json"
+        ],
+        "outcomes": [
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART"
+        ],
+        "notes": "tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in)"
+      },
+      "F": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T23:39:07-05:00",
+        "version": "2.1.335 (Claude Code)",
+        "sources": [
+          "trial-claude-code-caseF-run1-20261202-233457.json",
+          "trial-claude-code-caseF-run2-20261202-233703.json",
+          "trial-claude-code-caseF-run3-20261202-233907.json"
+        ],
+        "outcomes": [
+          "CLEAN_SIGNIN_NEEDED",
+          "CLEAN_SIGNIN_NEEDED",
+          "CLEAN_SIGNIN_NEEDED"
+        ],
+        "notes": "two windows reused a refresh token and the server revoked the family (1 family_revoked events); client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | two windows reused a refresh token and the server revoked the family (1 family_revoked events); client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; a fre"
+      },
+      "G": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T23:50:31-05:00",
+        "version": "2.1.335 (Claude Code)",
+        "sources": [
+          "trial-claude-code-caseG-run1-20261202-234658.json",
+          "trial-claude-code-caseG-run2-20261202-234843.json",
+          "trial-claude-code-caseG-run3-20261202-235031.json"
+        ],
+        "outcomes": [
+          "RECOVERED_AFTER_5XX",
+          "RECOVERED_AFTER_5XX",
+          "RECOVERED_AFTER_5XX"
+        ],
+        "notes": "first call did not finish during 503s (reply 'The ssi-trial MCP server failed to connect (temporarily_unavailable: \"injected r'); a later call worked with the same sign-in (0 refresh ok) | first call did not finish during 503s (reply 'The ssi-trial MCP server failed to connect (temporarily_unavailable: \"injected r'); a later call worked with the same sign-in (0 refresh ok) | first call did not fin"
+      },
+      "H": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-03T00:02:07-05:00",
+        "version": "2.1.335 (Claude Code)",
+        "sources": [
+          "trial-claude-code-caseH-run1-20261202-235751.json",
+          "trial-claude-code-caseH-run2-20261202-235958.json",
+          "trial-claude-code-caseH-run3-20261203-000207.json"
+        ],
+        "outcomes": [
+          "TIMED_OUT_OR_BROKEN",
+          "TIMED_OUT_OR_BROKEN",
+          "TIMED_OUT_OR_BROKEN"
+        ],
+        "notes": "did not complete a slow refresh; wall 13.3s; reply 'The `recommendation_log` tool is unavailable. The ssi-trial MCP server needs authorization, and this session is non-inte'; status ssi-trial: <url> (HTTP) - ! Needs authentication; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 2, 'no_token': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 2, 'refresh_ok': 1, 'refresh"
+      },
+      "I": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": ""
+      },
+      "J": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": ""
+      },
+      "K": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "outcomes": [],
+        "notes": "Sleep/wake not run (would sleep the host)."
+      }
+    },
+    "Codex": {
+      "A": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-02T20:51:39-05:00",
+        "version": "codex-cli 0.172.0",
+        "sources": [
+          "trial-codex-caseA-run1-20261202-204821.json",
+          "trial-codex-caseA-run2-20261202-205003.json",
+          "trial-codex-caseA-run3-20261202-205139.json"
+        ],
+        "outcomes": [
+          "NO_SIGNIN_MESSAGE",
+          "NO_SIGNIN_MESSAGE",
+          "NO_SIGNIN_MESSAGE"
+        ],
+        "notes": "server: 401s (2 no_token), no tool call; the tool just vanished and the reply never said to sign in again ('The call couldn\u2019t run because this session exposes no `ssi-trial` MCP tool named `recommendation_log`.'); status after: auth_status=not_logged_in; a fresh sign-in fixed it | server: 401s (2 no_token), no tool call; the tool just vanished and the reply never said to sign in again ('The `ssi-t"
+      },
+      "B": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T21:15:17-05:00",
+        "version": "codex-cli 0.172.0",
+        "sources": [
+          "trial-codex-caseB-run1-20261202-210937.json",
+          "trial-codex-caseB-run2-20261202-211228.json",
+          "trial-codex-caseB-run3-20261202-211517.json"
+        ],
+        "outcomes": [
+          "BOTH_KEPT_WORKING",
+          "BOTH_KEPT_WORKING",
+          "BOTH_KEPT_WORKING"
+        ],
+        "notes": "server: 2 refresh requests at once (1582 ms apart), 2 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 2 refresh requests at once (1574 ms apart), 2 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh re"
+      },
+      "C": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T11:11:02-05:00",
+        "version": "codex-cli 0.172.0",
+        "sources": [
+          "codex-early-expiry-run1-20261202-110636.json",
+          "codex-early-expiry-run2-20261202-110851.json",
+          "codex-early-expiry-run3-20261202-111102.json"
+        ],
+        "outcomes": [
+          "refreshed on the 401 and the call succeeded automatically",
+          "refreshed on the 401 and the call succeeded automatically",
+          "refreshed on the 401 and the call succeeded automatically"
+        ],
+        "notes": ""
+      },
+      "D": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T10:47:15-05:00",
+        "version": "codex-cli 0.172.0",
+        "sources": [
+          "codex-run1-20261202-104018.json",
+          "codex-run2-20261202-104405.json",
+          "codex-run3-20261202-104715.json"
+        ],
+        "outcomes": [
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "notes": "revoke (call fails with auth error), re-sign-in, call works | revoke (call fails with auth error), re-sign-in, call works | revoke (call fails with auth error), re-sign-in, call works"
+      },
+      "E": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T23:32:54-05:00",
+        "version": "codex-cli 0.172.0",
+        "sources": [
+          "trial-codex-caseE-run1-20261202-233138.json",
+          "trial-codex-caseE-run2-20261202-233215.json",
+          "trial-codex-caseE-run3-20261202-233254.json"
+        ],
+        "outcomes": [
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART"
+        ],
+        "notes": "tool worked after restart (1 refresh ok, 401s {'unknown_token': 1, 'no_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1, 'no_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1, 'no_token': 1}, no new sign-in)"
+      },
+      "F": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-02T23:45:10-05:00",
+        "version": "codex-cli 0.172.0",
+        "sources": [
+          "trial-codex-caseF-run1-20261202-234108.json",
+          "trial-codex-caseF-run2-20261202-234311.json",
+          "trial-codex-caseF-run3-20261202-234510.json"
+        ],
+        "outcomes": [
+          "SILENT_OR_STILL_CONNECTED",
+          "SILENT_OR_STILL_CONNECTED",
+          "SILENT_OR_STILL_CONNECTED"
+        ],
+        "notes": "harness revoked the family after the two windows did not collide; no clear sign-in prompt; reply 'I couldn\u2019t call `recommendation_log` because the `ssi-trial` MCP tool isn\u2019t available in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 1, 'revoked': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 0, 'refresh_5"
+      },
+      "G": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-02T23:55:43-05:00",
+        "version": "codex-cli 0.172.0",
+        "sources": [
+          "trial-codex-caseG-run1-20261202-235216.json",
+          "trial-codex-caseG-run2-20261202-235400.json",
+          "trial-codex-caseG-run3-20261202-235543.json"
+        ],
+        "outcomes": [
+          "RECOVERED_AFTER_5XX",
+          "RECOVERED_AFTER_5XX",
+          "RECOVERED_AFTER_5XX"
+        ],
+        "notes": "first call did not finish during 503s (reply 'Hello, friend. The `ssi-trial` MCP tool `recommendation_log` is unavailable beca'); a later call worked with the same sign-in (1 refresh ok) | first call did not finish during 503s (reply 'The `ssi-trial` MCP tool `recommendation_log` isn\u2019t available in this session\u2019s '); a later call worked with the same sign-in (1 refresh ok) | first call did not fin"
+      },
+      "H": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 2,
+        "date": "2026-12-03T00:07:09-05:00",
+        "version": "codex-cli 0.172.0",
+        "sources": [
+          "trial-codex-caseH-run1-20261203-000355.json",
+          "trial-codex-caseH-run2-20261203-000531.json",
+          "trial-codex-caseH-run3-20261203-000709.json"
+        ],
+        "outcomes": [
+          "TIMED_OUT_OR_BROKEN",
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED"
+        ],
+        "notes": "did not complete a slow refresh; wall 8.6s; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 1, 'no_token': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 1, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected'"
+      },
+      "I": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": ""
+      },
+      "J": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": ""
+      },
+      "K": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "outcomes": [],
+        "notes": "Sleep/wake not run (would sleep the host)."
+      }
+    }
+  },
+  "untested": [
+    {
+      "client": "Cursor",
+      "reason": "Not signed in tonight; would need Anthony at a computer."
+    },
+    {
+      "client": "Grok Build",
+      "reason": "Not signed in tonight; would need Anthony at a computer."
+    },
+    {
+      "client": "Antigravity",
+      "reason": "Not signed in tonight; would need Anthony at a computer."
+    },
+    {
+      "client": "Grok Bot",
+      "reason": "Not signed in tonight; would need Anthony at a computer."
+    },
+    {
+      "client": "Desktop / IDE apps",
+      "reason": "Only the command-line Claude Code and Codex clients ran."
+    }
+  ],
+  "case_K": {
+    "status": "UNTESTED",
+    "reason": "Would require sleeping the Mac mini; not done overnight."
+  }
+}

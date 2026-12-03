@@ -1,0 +1,109 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "F",
+  "case_name": "refresh-token reuse revokes the family",
+  "client": "Claude Code",
+  "client_slug": "claude-code",
+  "client_version": "2.1.335 (Claude Code)",
+  "run": 3,
+  "started": "2026-12-02T23:37:09-05:00",
+  "server": "our reference test server (SSI_REUSE_REVOKES_FAMILY=1, rotating tokens, 1.5s refresh delay, early expiry)",
+  "variant": "",
+  "tag": "claude-code-F3",
+  "add": {
+    "ok": true,
+    "note": "Added HTTP MCP server ssi-trial with URL: http://127.0.0.1:8789/mcp to user config\nFile modified: /Users/mandalarules/fsociety/ssi-trial-failure-cases/claude-home/.claude.json\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f5\u23f5 auto mode on (shift+tab to cycle)\n"
+  },
+  "baseline": [
+    {
+      "reply": "The tool returned 0 entries, so the recommendation log is empty.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 67,
+  "concurrent": {
+    "server": {
+      "tool_calls_ok": 0,
+      "mcp_401": {
+        "expired": 2,
+        "no_token": 2,
+        "revoked": 2
+      },
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 5,
+      "refresh_ok": 1,
+      "refresh_5xx": 0,
+      "family_revoked": 1,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 1,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 3
+      }
+    },
+    "replies": [
+      "I couldn't read the log, so I have no entry count. The `recommendation_log` tool on the `ssi-trial` MCP server isn't available because that server needs authorization first. This session is non-intera",
+      "I couldn't get the entry count because the `recommendation_log` call failed with: `MCP server \"ssi-trial\" needs you to sign in again (run /mcp to re-authenticate)`.\n\nThis session is non-interactive, s"
+    ],
+    "refresh_request_gap_ms": 83
+  },
+  "race_triggered": true,
+  "after_family_revoke": [
+    {
+      "reply": "I couldn't read the log, so I have no entry count. The `recommendation_log` tool on the `ssi-trial` MCP server isn't available because that server needs authorization first. This session is non-intera"
+    },
+    {
+      "reply": "I couldn't get the entry count because the `recommendation_log` call failed with: `MCP server \"ssi-trial\" needs you to sign in again (run /mcp to re-authenticate)`.\n\nThis session is non-interactive, s"
+    }
+  ],
+  "status_after": "ssi-trial: <url> (HTTP) - ! Needs authentication",
+  "recovery": {
+    "sign_in_ok": true,
+    "note": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f5\u23f5 auto mode on (shift+tab to cycle) \u00b7 \u2190 for agents\n",
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {},
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The `recommendation_log` read returned 0 entries."
+  },
+  "outcome": "CLEAN_SIGNIN_NEEDED",
+  "passed": true,
+  "evidence": "two windows reused a refresh token and the server revoked the family (1 family_revoked events); client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it",
+  "finished": "2026-12-02T23:39:07-05:00"
+}
