@@ -1,0 +1,126 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "I",
+  "case_name": "server does not rotate the refresh token",
+  "client": "Claude Code",
+  "client_slug": "claude-code",
+  "client_version": "2.1.335 (Claude Code)",
+  "run": 1,
+  "started": "2026-12-03T00:07:15-05:00",
+  "server": "our reference test server (SSI_ROTATE_REFRESH=0, early expiry)",
+  "variant": "",
+  "tag": "claude-code-I1",
+  "add": {
+    "ok": true,
+    "note": "Added HTTP MCP server ssi-trial with URL: http://127.0.0.1:8789/mcp to user config\nFile modified: /Users/mandalarules/fsociety/ssi-trial-failure-cases/claude-home/.claude.json\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f5\u23f5 auto mode on (shift+tab to cycle)\n"
+  },
+  "baseline": [
+    {
+      "reply": "The tool returned 0 entries, so the recommendation log is empty.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 66,
+  "_window": {
+    "tool_calls_ok": 1,
+    "mcp_401": {
+      "expired": 1
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 1,
+    "refresh_ok": 1,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_first_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The `recommendation_log` read returned 0 entries, so the log is empty.",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-claude-code-I1-first-expiry1.log"
+    }
+  ],
+  "waited2_s": 71,
+  "after_second_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The tool returned 0 entries, so the recommendation log is empty.",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-claude-code-I1-second-expiry1.log"
+    }
+  ],
+  "status_after": "ssi-trial: <url> (HTTP) - \u2714 Connected",
+  "outcome": "KEPT_UNROTATED_TOKEN",
+  "passed": true,
+  "evidence": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked",
+  "finished": "2026-12-03T00:10:06-05:00"
+}

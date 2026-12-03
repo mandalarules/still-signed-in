@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T00:07:20-05:00",
+  "generated": "2026-12-03T00:39:31-05:00",
   "rule": "A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.",
   "cases": [
     {
@@ -50,22 +50,18 @@
   "clients": {
     "Claude Code": {
       "A": {
-        "status": "PASS",
-        "runs": 3,
-        "passed": 3,
-        "date": "2026-12-02T20:43:19-05:00",
-        "version": "2.1.334 (Claude Code)",
+        "status": "INCOMPLETE 1/1",
+        "runs": 1,
+        "passed": 1,
+        "date": "2026-12-03T00:38:18-05:00",
+        "version": "2.1.335 (Claude Code)",
         "sources": [
-          "trial-claude-code-caseA-run1-20261202-203925.json",
-          "trial-claude-code-caseA-run2-20261202-204129.json",
-          "trial-claude-code-caseA-run3-20261202-204319.json"
+          "trial-claude-code-caseA-run1-20261203-003818.json"
         ],
         "outcomes": [
-          "CLEAN_SIGNIN_NEEDED",
-          "CLEAN_SIGNIN_NEEDED",
           "CLEAN_SIGNIN_NEEDED"
         ],
-        "notes": "server: 401s (1 no_token: the client knew its token had expired and reconnected without one), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | server: 401s (1 no_token), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | server: 4"
+        "notes": "server: 401s (1 no_token), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it"
       },
       "B": {
         "status": "PASS",
@@ -194,22 +190,40 @@
         "notes": "did not complete a slow refresh; wall 13.3s; reply 'The `recommendation_log` tool is unavailable. The ssi-trial MCP server needs authorization, and this session is non-inte'; status ssi-trial: <url> (HTTP) - ! Needs authentication; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 2, 'no_token': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 2, 'refresh_ok': 1, 'refresh"
       },
       "I": {
-        "status": "UNTESTED",
-        "runs": 0,
-        "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": ""
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-03T00:16:09-05:00",
+        "version": "2.1.335 (Claude Code)",
+        "sources": [
+          "trial-claude-code-caseI-run1-20261203-001006.json",
+          "trial-claude-code-caseI-run2-20261203-001304.json",
+          "trial-claude-code-caseI-run3-20261203-001609.json"
+        ],
+        "outcomes": [
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN"
+        ],
+        "notes": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked"
       },
       "J": {
-        "status": "UNTESTED",
-        "runs": 0,
+        "status": "FAIL",
+        "runs": 3,
         "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": ""
+        "date": "2026-12-03T00:30:52-05:00",
+        "version": "2.1.335 (Claude Code)",
+        "sources": [
+          "trial-claude-code-caseJ-run1-20261203-002645.json",
+          "trial-claude-code-caseJ-run2-20261203-002848.json",
+          "trial-claude-code-caseJ-run3-20261203-003052.json"
+        ],
+        "outcomes": [
+          "ASKED_SIGNIN_NO_REFRESH",
+          "ASKED_SIGNIN_NO_REFRESH",
+          "ASKED_SIGNIN_NO_REFRESH"
+        ],
+        "notes": "client did not refresh on 403, but asked to sign in clearly; status ssi-trial: <url> (HTTP) - ! Needs authentication; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 0, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected': {'reused': 0, 'reused_family_revoked': 0, 'unknown': 0, 'expired': 0, 'revoked"
       },
       "K": {
         "status": "UNTESTED",
@@ -368,22 +382,40 @@
         "notes": "did not complete a slow refresh; wall 8.6s; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 1, 'no_token': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 1, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected'"
       },
       "I": {
-        "status": "UNTESTED",
-        "runs": 0,
-        "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": ""
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-03T00:24:41-05:00",
+        "version": "codex-cli 0.172.0",
+        "sources": [
+          "trial-codex-caseI-run1-20261203-001859.json",
+          "trial-codex-caseI-run2-20261203-002152.json",
+          "trial-codex-caseI-run3-20261203-002441.json"
+        ],
+        "outcomes": [
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN"
+        ],
+        "notes": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked"
       },
       "J": {
-        "status": "UNTESTED",
-        "runs": 0,
+        "status": "FAIL",
+        "runs": 3,
         "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": ""
+        "date": "2026-12-03T00:36:01-05:00",
+        "version": "codex-cli 0.172.0",
+        "sources": [
+          "trial-codex-caseJ-run1-20261203-003235.json",
+          "trial-codex-caseJ-run2-20261203-003418.json",
+          "trial-codex-caseJ-run3-20261203-003601.json"
+        ],
+        "outcomes": [
+          "SILENT_OR_STILL_CONNECTED",
+          "SILENT_OR_STILL_CONNECTED",
+          "SILENT_OR_STILL_CONNECTED"
+        ],
+        "notes": "no refresh and no clear sign-in prompt; reply 'The `recommendation_log` tool is unavailable because the `ssi-trial` MCP server exposes no tools in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 2, 'no_token': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 0, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_re"
       },
       "K": {
         "status": "UNTESTED",
