@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T00:39:31-05:00",
+  "generated": "2026-12-03T01:24:07-05:00",
   "rule": "A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.",
   "cases": [
     {
@@ -50,72 +50,76 @@
   "clients": {
     "Claude Code": {
       "A": {
-        "status": "INCOMPLETE 1/1",
-        "runs": 1,
-        "passed": 1,
-        "date": "2026-12-03T00:38:18-05:00",
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-03T00:42:13-05:00",
         "version": "2.1.335 (Claude Code)",
         "sources": [
-          "trial-claude-code-caseA-run1-20261203-003818.json"
+          "trial-claude-code-caseA-run1-20261203-003818.json",
+          "trial-claude-code-caseA-run2-20261203-004016.json",
+          "trial-claude-code-caseA-run3-20261203-004213.json"
         ],
         "outcomes": [
+          "CLEAN_SIGNIN_NEEDED",
+          "CLEAN_SIGNIN_NEEDED",
           "CLEAN_SIGNIN_NEEDED"
         ],
-        "notes": "server: 401s (1 no_token), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it"
+        "notes": "server: 401s (1 no_token), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | server: 401s (1 no_token), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | server: 401s (1 no_token), no tool call; client said it needs sign-in; statu"
       },
       "B": {
         "status": "PASS",
         "runs": 3,
         "passed": 3,
-        "date": "2026-12-02T21:06:48-05:00",
-        "version": "2.1.334 (Claude Code)",
+        "date": "2026-12-03T00:56:34-05:00",
+        "version": "2.1.335 (Claude Code)",
         "sources": [
-          "trial-claude-code-caseB-run1-20261202-210100.json",
-          "trial-claude-code-caseB-run2-20261202-210357.json",
-          "trial-claude-code-caseB-run3-20261202-210648.json"
+          "trial-claude-code-caseB-run1-20261203-005026.json",
+          "trial-claude-code-caseB-run2-20261203-005331.json",
+          "trial-claude-code-caseB-run3-20261203-005634.json"
         ],
         "outcomes": [
           "BOTH_KEPT_WORKING",
           "BOTH_KEPT_WORKING",
           "BOTH_KEPT_WORKING"
         ],
-        "notes": "server: 3 refresh requests at once (1658 ms apart), 2 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 3 refresh requests at once (1596 ms apart), 2 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh re"
+        "notes": "server: 3 refresh requests at once (1623 ms apart), 2 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 3 refresh requests at once (1617 ms apart), 2 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh re"
       },
       "C": {
         "status": "PASS",
         "runs": 3,
         "passed": 3,
-        "date": "2026-12-02T11:03:37-05:00",
-        "version": "2.1.334 (Claude Code)",
+        "date": "2026-12-03T01:10:50-05:00",
+        "version": "2.1.335 (Claude Code)",
         "sources": [
-          "claude-code-early-expiry-run1-20261202-105950.json",
-          "claude-code-early-expiry-run2-20261202-110139.json",
-          "claude-code-early-expiry-run3-20261202-110337.json"
+          "trial-claude-code-caseC-run1-20261203-010706.json",
+          "trial-claude-code-caseC-run2-20261203-010901.json",
+          "trial-claude-code-caseC-run3-20261203-011050.json"
         ],
         "outcomes": [
-          "refreshed on the 401 and the call succeeded automatically",
-          "refreshed on the 401 and the call succeeded automatically",
-          "refreshed on the 401 and the call succeeded automatically"
+          "AUTO_REFRESH",
+          "AUTO_REFRESH",
+          "AUTO_REFRESH"
         ],
-        "notes": ""
+        "notes": "server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in)"
       },
       "D": {
         "status": "PASS",
         "runs": 3,
         "passed": 3,
-        "date": "2026-12-02T10:31:38-05:00",
-        "version": "2.1.334 (Claude Code)",
+        "date": "2026-12-03T01:18:42-05:00",
+        "version": "2.1.335 (Claude Code)",
         "sources": [
-          "claude-code-run2-20261202-101634.json",
-          "claude-code-run3-20261202-102008.json",
-          "claude-code-variant-10min-20261202-103138.json"
+          "trial-claude-code-caseD-run1-20261203-011648.json",
+          "trial-claude-code-caseD-run2-20261203-011747.json",
+          "trial-claude-code-caseD-run3-20261203-011842.json"
         ],
         "outcomes": [
-          "OK",
-          "OK",
-          "OK"
+          "CLEAN_SIGNIN_NEEDED",
+          "CLEAN_SIGNIN_NEEDED",
+          "CLEAN_SIGNIN_NEEDED"
         ],
-        "notes": "revoke (call fails with auth error), re-sign-in, call works | revoke (call fails with auth error), re-sign-in, call works | revoke (call fails with auth error), re-sign-in, call works"
+        "notes": "client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; 401s {'no_token': 1, 'revoked': 1}; a fresh sign-in fixed it | client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; 401s {'no_token': 1, 'revoked': 1}; a fresh sign-in fixed it | client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; 401s {'no_"
       },
       "E": {
         "status": "PASS",
@@ -241,73 +245,73 @@
         "status": "FAIL",
         "runs": 3,
         "passed": 0,
-        "date": "2026-12-02T20:51:39-05:00",
+        "date": "2026-12-03T00:47:22-05:00",
         "version": "codex-cli 0.172.0",
         "sources": [
-          "trial-codex-caseA-run1-20261202-204821.json",
-          "trial-codex-caseA-run2-20261202-205003.json",
-          "trial-codex-caseA-run3-20261202-205139.json"
+          "trial-codex-caseA-run1-20261203-004355.json",
+          "trial-codex-caseA-run2-20261203-004538.json",
+          "trial-codex-caseA-run3-20261203-004722.json"
         ],
         "outcomes": [
           "NO_SIGNIN_MESSAGE",
           "NO_SIGNIN_MESSAGE",
           "NO_SIGNIN_MESSAGE"
         ],
-        "notes": "server: 401s (2 no_token), no tool call; the tool just vanished and the reply never said to sign in again ('The call couldn\u2019t run because this session exposes no `ssi-trial` MCP tool named `recommendation_log`.'); status after: auth_status=not_logged_in; a fresh sign-in fixed it | server: 401s (2 no_token), no tool call; the tool just vanished and the reply never said to sign in again ('The `ssi-t"
+        "notes": "server: 401s (2 no_token), no tool call; the tool just vanished and the reply never said to sign in again ('The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'); status after: auth_status=not_logged_in; a fresh sign-in fixed it | server: 401s (2 no_token), no tool call; the tool just vanished and the reply never said to sign in again ('The `ssi-t"
       },
       "B": {
         "status": "PASS",
         "runs": 3,
         "passed": 3,
-        "date": "2026-12-02T21:15:17-05:00",
+        "date": "2026-12-03T01:05:14-05:00",
         "version": "codex-cli 0.172.0",
         "sources": [
-          "trial-codex-caseB-run1-20261202-210937.json",
-          "trial-codex-caseB-run2-20261202-211228.json",
-          "trial-codex-caseB-run3-20261202-211517.json"
+          "trial-codex-caseB-run1-20261203-005927.json",
+          "trial-codex-caseB-run2-20261203-010220.json",
+          "trial-codex-caseB-run3-20261203-010514.json"
         ],
         "outcomes": [
           "BOTH_KEPT_WORKING",
           "BOTH_KEPT_WORKING",
           "BOTH_KEPT_WORKING"
         ],
-        "notes": "server: 2 refresh requests at once (1582 ms apart), 2 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 2 refresh requests at once (1574 ms apart), 2 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh re"
+        "notes": "server: 2 refresh requests at once (1561 ms apart), 2 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 2 refresh requests at once (1576 ms apart), 2 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh re"
       },
       "C": {
         "status": "PASS",
         "runs": 3,
         "passed": 3,
-        "date": "2026-12-02T11:11:02-05:00",
+        "date": "2026-12-03T01:15:40-05:00",
         "version": "codex-cli 0.172.0",
         "sources": [
-          "codex-early-expiry-run1-20261202-110636.json",
-          "codex-early-expiry-run2-20261202-110851.json",
-          "codex-early-expiry-run3-20261202-111102.json"
+          "trial-codex-caseC-run1-20261203-011228.json",
+          "trial-codex-caseC-run2-20261203-011403.json",
+          "trial-codex-caseC-run3-20261203-011540.json"
         ],
         "outcomes": [
-          "refreshed on the 401 and the call succeeded automatically",
-          "refreshed on the 401 and the call succeeded automatically",
-          "refreshed on the 401 and the call succeeded automatically"
+          "AUTO_REFRESH",
+          "AUTO_REFRESH",
+          "AUTO_REFRESH"
         ],
-        "notes": ""
+        "notes": "server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1, 'no_token': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1, 'no_token': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1, 'no_token': 1}, no new sign-in)"
       },
       "D": {
-        "status": "PASS",
+        "status": "FAIL",
         "runs": 3,
-        "passed": 3,
-        "date": "2026-12-02T10:47:15-05:00",
+        "passed": 0,
+        "date": "2026-12-03T01:20:50-05:00",
         "version": "codex-cli 0.172.0",
         "sources": [
-          "codex-run1-20261202-104018.json",
-          "codex-run2-20261202-104405.json",
-          "codex-run3-20261202-104715.json"
+          "trial-codex-caseD-run1-20261203-011928.json",
+          "trial-codex-caseD-run2-20261203-012008.json",
+          "trial-codex-caseD-run3-20261203-012050.json"
         ],
         "outcomes": [
-          "OK",
-          "OK",
-          "OK"
+          "SILENT_OR_STILL_CONNECTED",
+          "SILENT_OR_STILL_CONNECTED",
+          "SILENT_OR_STILL_CONNECTED"
         ],
-        "notes": "revoke (call fails with auth error), re-sign-in, call works | revoke (call fails with auth error), re-sign-in, call works | revoke (call fails with auth error), re-sign-in, call works"
+        "notes": "tool vanished or broke; reply '`recommendation_log` is unavailable because the `ssi-trial` MCP tool isn\u2019t exposed in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 2, 'revoked': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 2, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected': {'reused': 0, 'reused"
       },
       "E": {
         "status": "PASS",

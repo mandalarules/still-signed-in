@@ -1,12 +1,12 @@
 # Still Signed In client scoreboard
 
-Generated 2026-12-03T00:39:31-05:00 (America/New_York).
+Generated 2026-12-03T01:24:07-05:00 (America/New_York).
 Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This table is for our own test server only.
 
 | Client | A. No refresh token issued | B. Two sessions refresh at once | C. Early expiry | D. Revoke, then sign in again | E. Server restart | F. Refresh-token reuse revokes the family | G. Refresh endpoint returns 5xx, then recovers | H. Refresh endpoint is slow | I. Server does not rotate the refresh token | J. Expiry signaled as HTTP 403 | K. Sleep / wake mid-refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Claude Code | INCOMPLETE 1/1, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.334 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.334 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.334 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | UNTESTED |
-| Codex | FAIL 0/3, codex-cli 0.172.0, 2026-12-02 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 0/3, codex-cli 0.172.0, 2026-12-02 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 2/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | UNTESTED |
+| Claude Code | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | UNTESTED |
+| Codex | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 0/3, codex-cli 0.172.0, 2026-12-02 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 2/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | UNTESTED |
 | Cursor | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
 | Grok Build | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
 | Antigravity | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
@@ -19,23 +19,26 @@ Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This t
 - Cursor, Grok Build, Antigravity, Grok Bot, and desktop apps were not signed in.
 - Case K (sleep/wake mid-refresh) was not run because it would sleep the computer.
 - Case details and what a correct client should do: `docs/failure-cases.md`.
+- Case D here scores whether the client *says* sign-in is needed (or starts one) after a global revoke. The earlier v1 step 7 only scored whether one explicit re-sign-in recovered it, which both clients passed, so the two are different tests.
+- Case J (403 instead of 401) breaks the spec, so a clear "sign in again" message without refreshing is a soft fail; a vanished tool with status still logged in is the worse kind.
+- Claude Code updated from 2.1.334 to 2.1.335 on Dec 2 at 11:28 PM ET; the table shows the newest version's runs.
 
 ## Run details
 ### A. No refresh token issued
-- **Claude Code** 2.1.335 (Claude Code): **INCOMPLETE 1/1** (1/1), last run 2026-12-03T00:38:18-05:00. Outcomes: CLEAN_SIGNIN_NEEDED.
-- **Codex** codex-cli 0.172.0: **FAIL** (0/3), last run 2026-12-02T20:51:39-05:00. Outcomes: NO_SIGNIN_MESSAGE, NO_SIGNIN_MESSAGE, NO_SIGNIN_MESSAGE.
+- **Claude Code** 2.1.335 (Claude Code): **PASS** (3/3), last run 2026-12-03T00:42:13-05:00. Outcomes: CLEAN_SIGNIN_NEEDED, CLEAN_SIGNIN_NEEDED, CLEAN_SIGNIN_NEEDED.
+- **Codex** codex-cli 0.172.0: **FAIL** (0/3), last run 2026-12-03T00:47:22-05:00. Outcomes: NO_SIGNIN_MESSAGE, NO_SIGNIN_MESSAGE, NO_SIGNIN_MESSAGE.
 
 ### B. Two sessions refresh at once
-- **Claude Code** 2.1.334 (Claude Code): **PASS** (3/3), last run 2026-12-02T21:06:48-05:00. Outcomes: BOTH_KEPT_WORKING, BOTH_KEPT_WORKING, BOTH_KEPT_WORKING.
-- **Codex** codex-cli 0.172.0: **PASS** (3/3), last run 2026-12-02T21:15:17-05:00. Outcomes: BOTH_KEPT_WORKING, BOTH_KEPT_WORKING, BOTH_KEPT_WORKING.
+- **Claude Code** 2.1.335 (Claude Code): **PASS** (3/3), last run 2026-12-03T00:56:34-05:00. Outcomes: BOTH_KEPT_WORKING, BOTH_KEPT_WORKING, BOTH_KEPT_WORKING.
+- **Codex** codex-cli 0.172.0: **PASS** (3/3), last run 2026-12-03T01:05:14-05:00. Outcomes: BOTH_KEPT_WORKING, BOTH_KEPT_WORKING, BOTH_KEPT_WORKING.
 
 ### C. Early expiry
-- **Claude Code** 2.1.334 (Claude Code): **PASS** (3/3), last run 2026-12-02T11:03:37-05:00. Outcomes: refreshed on the 401 and the call succeeded automatically, refreshed on the 401 and the call succeeded automatically, refreshed on the 401 and the call succeeded automatically.
-- **Codex** codex-cli 0.172.0: **PASS** (3/3), last run 2026-12-02T11:11:02-05:00. Outcomes: refreshed on the 401 and the call succeeded automatically, refreshed on the 401 and the call succeeded automatically, refreshed on the 401 and the call succeeded automatically.
+- **Claude Code** 2.1.335 (Claude Code): **PASS** (3/3), last run 2026-12-03T01:10:50-05:00. Outcomes: AUTO_REFRESH, AUTO_REFRESH, AUTO_REFRESH.
+- **Codex** codex-cli 0.172.0: **PASS** (3/3), last run 2026-12-03T01:15:40-05:00. Outcomes: AUTO_REFRESH, AUTO_REFRESH, AUTO_REFRESH.
 
 ### D. Revoke, then sign in again
-- **Claude Code** 2.1.334 (Claude Code): **PASS** (3/3), last run 2026-12-02T10:31:38-05:00. Outcomes: OK, OK, OK.
-- **Codex** codex-cli 0.172.0: **PASS** (3/3), last run 2026-12-02T10:47:15-05:00. Outcomes: OK, OK, OK.
+- **Claude Code** 2.1.335 (Claude Code): **PASS** (3/3), last run 2026-12-03T01:18:42-05:00. Outcomes: CLEAN_SIGNIN_NEEDED, CLEAN_SIGNIN_NEEDED, CLEAN_SIGNIN_NEEDED.
+- **Codex** codex-cli 0.172.0: **FAIL** (0/3), last run 2026-12-03T01:20:50-05:00. Outcomes: SILENT_OR_STILL_CONNECTED, SILENT_OR_STILL_CONNECTED, SILENT_OR_STILL_CONNECTED.
 
 ### E. Server restart
 - **Claude Code** 2.1.335 (Claude Code): **PASS** (3/3), last run 2026-12-02T23:31:00-05:00. Outcomes: REFRESHED_AFTER_RESTART, REFRESHED_AFTER_RESTART, REFRESHED_AFTER_RESTART.

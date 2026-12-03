@@ -177,6 +177,9 @@ def build():
     lines.append("- Cursor, Grok Build, Antigravity, Grok Bot, and desktop apps were not signed in.")
     lines.append("- Case K (sleep/wake mid-refresh) was not run because it would sleep the computer.")
     lines.append("- Case details and what a correct client should do: `docs/failure-cases.md`.")
+    lines.append("- Case D here scores whether the client *says* sign-in is needed (or starts one) after a global revoke. The earlier v1 step 7 only scored whether one explicit re-sign-in recovered it, which both clients passed, so the two are different tests.")
+    lines.append("- Case J (403 instead of 401) breaks the spec, so a clear \"sign in again\" message without refreshing is a soft fail; a vanished tool with status still logged in is the worse kind.")
+    lines.append("- Claude Code updated from 2.1.334 to 2.1.335 on Dec 2 at 11:28 PM ET; the table shows the newest version's runs.")
     # per-case evidence for tested clients
     lines.append("")
     lines.append("## Run details")

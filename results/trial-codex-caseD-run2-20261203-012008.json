@@ -1,0 +1,128 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "D",
+  "case_name": "revoke then re-sign-in",
+  "client": "Codex",
+  "client_slug": "codex",
+  "client_version": "codex-cli 0.172.0",
+  "run": 2,
+  "started": "2026-12-03T01:19:33-05:00",
+  "server": "our reference test server; harness calls /_test/revoke after a good sign-in",
+  "variant": "",
+  "tag": "codex-D2",
+  "add": {
+    "ok": true,
+    "note": "Authorize `ssi-trial` by opening this URL in your browser: Successfully logged in."
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "add completed sign-in"
+  },
+  "baseline": [
+    {
+      "reply": "The recommendation log returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 3
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "revoked": true,
+  "_window": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "no_token": 2,
+      "revoked": 2
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 2,
+    "refresh_ok": 0,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 2
+    }
+  },
+  "after_revoke": [
+    {
+      "attempt": 1,
+      "reply": "I couldn\u2019t count the entries because the `ssi-trial` MCP tool `recommendation_log` isn\u2019t available in this session.",
+      "rc": 0,
+      "client_error_lines": [
+        "2026-12-03T06:19:47.527894Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: \"Bearer=<scrubbed>=\\\"http://127.0.0.1:8789/.well-known/oauth-protected-resource/mcp\\\", error=\\\"invalid_token\\\"\" })",
+        "2026-12-03T06:19:47.985825Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: \"Bearer=<scrubbed>=\\\"http://127.0.0.1:8789/.well-known/oauth-protected-resource/mcp\\\", error=\\\"invalid_token\\\"\" })"
+      ],
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "no_token": 2,
+          "revoked": 2
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 2,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 2
+        }
+      },
+      "raw_log": "logs/trial-raw-codex-D2-revoked1.log"
+    }
+  ],
+  "status_after": "auth_status=o_auth",
+  "recovery": {
+    "sign_in_ok": true,
+    "note": "state=<scrubbed>&code_challenge=<scrubbed>&code_challenge_method=S256&redirect_uri=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n\nSuccessfully logged in to MCP server 'ssi-trial'.\n",
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "no_token": 3
+      },
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The recommendation log returned 0 entries."
+  },
+  "outcome": "SILENT_OR_STILL_CONNECTED",
+  "passed": false,
+  "evidence": "tool vanished or broke; reply 'I couldn\u2019t count the entries because the `ssi-trial` MCP tool `recommendation_log` isn\u2019t available in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 2, 'revoked': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 2, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected': {'reused': 0, 'reused_family_revoked': 0, 'unknown': 0, 'expired': 0, 'revoked': 2}}; a fresh sign-in fixed it",
+  "finished": "2026-12-03T01:20:08-05:00"
+}
