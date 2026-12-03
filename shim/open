@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
 # Stand-in for macOS `open` during Still Signed In runs: the "user" approving sign-in is the test harness.
-# Only follows URLs for the local test server; anything else is refused. Never logs the URL
+# Only follows authorize URLs for a local test server on an allowed port; anything else is refused. Never logs the URL
 # (it carries a code challenge, not a secret, but keep logs clean).
+# Allowed ports: SSI_SHIM_PORTS (space-separated), default "8788 8789".
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LOG="$ROOT/logs/shim-open.log"
 mkdir -p "$ROOT/logs"
-url="${@: -1}"
-if [[ "$url" == http://127.0.0.1:8788/authorize* ]]; then
-  echo "$(date -u +%FT%TZ) shim-open: following authorize URL" >> "$LOG"
-  curl -s -o /dev/null -L --max-time 15 "$url"
-  exit 0
-fi
+url="${!#}"
+for port in ${SSI_SHIM_PORTS:-8788 8789}; do
+  if [[ "$port" =~ ^[0-9]+$ && "$url" == "http://127.0.0.1:${port}/authorize"* ]]; then
+    echo "$(date -u +%FT%TZ) shim-open: following authorize URL (port $port)" >> "$LOG"
+    curl -s -o /dev/null -L --max-time 15 "$url"
+    exit 0
+  fi
+done
 echo "$(date -u +%FT%TZ) shim-open: REFUSED non-test URL" >> "$LOG"
 exit 1

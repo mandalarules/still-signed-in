@@ -2,7 +2,8 @@
 import json, os, re, subprocess, time, urllib.request, datetime
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 EVENTS = ROOT + "/logs/server-events.jsonl"
-BASE = "http://127.0.0.1:8788"
+PORT = int(os.environ.get("SSI_PORT", "8788"))   # trial runs use 8789 so they never collide with a server on 8788
+BASE = f"http://127.0.0.1:{PORT}"
 HOME = os.path.expanduser("~")
 
 def scrub(s):

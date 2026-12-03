@@ -17,6 +17,14 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const ACCESS_TTL = Number(process.env.SSI_ACCESS_TTL || 120);       // seconds until the server actually rejects the access token
 const ADVERTISED_TTL = Number(process.env.SSI_ADVERTISED_TTL || ACCESS_TTL); // expires_in told to the client (may be longer: early-expiry test)
 const REFRESH_TTL = Number(process.env.SSI_REFRESH_TTL || 3600);
+// Failure-case modes (trial/failure-cases):
+// SSI_NO_REFRESH=1      Case A: the token endpoint issues a short-lived access token and NO refresh_token
+//                       (refresh_token also dropped from grant_types_supported), like servers that never issue one.
+// SSI_REFRESH_DELAY_MS  optional delay before answering a refresh_token grant (default 0), to mimic a slow server.
+// Refresh tokens are always one-time-use (rotating): reusing an already-used refresh token fails with invalid_grant
+// (event reason "reused"). Case B relies on this.
+const NO_REFRESH = process.env.SSI_NO_REFRESH === "1";
+const REFRESH_DELAY_MS = Number(process.env.SSI_REFRESH_DELAY_MS || 0);
 const EVENT_LOG = process.env.SSI_EVENT_LOG || new URL("../logs/server-events.jsonl", import.meta.url).pathname;
 const CONTROL_FILE = process.env.SSI_CONTROL_FILE || new URL("../logs/control-token.txt", import.meta.url).pathname;
 const REFRESH_STORE = process.env.SSI_REFRESH_STORE || new URL("../logs/refresh-store.json", import.meta.url).pathname;
@@ -84,13 +92,14 @@ const form = (buf) => Object.fromEntries(new URLSearchParams(buf.toString()));
 const rm = `${BASE}/.well-known/oauth-protected-resource/mcp`;
 
 function mintTokens(client_id) {
-  const a = rnd(), r = rnd();
+  const a = rnd(), r = NO_REFRESH ? null : rnd();
   access.set(sha(a), { client_id, exp: now() + ACCESS_TTL, gen });
-  refresh.set(sha(r), { client_id, exp: now() + REFRESH_TTL, gen, used: false });
+  if (r) refresh.set(sha(r), { client_id, exp: now() + REFRESH_TTL, gen, used: false });
   stats.access_issued++;
   saveRefreshStore();
   return { a, r };
 }
+const tokenBody = (a, r) => ({ access_token: a, token_type: "Bearer", expires_in: ADVERTISED_TTL, ...(r ? { refresh_token: r } : {}), scope: "mcp" });
 
 async function token(req, res) {
   const b = form(await readBody(req));
@@ -101,10 +110,12 @@ async function token(req, res) {
     if (rec.client_id !== b.client_id || rec.redirect_uri !== b.redirect_uri) return send(res, 400, { error: "invalid_grant", error_description: "client/redirect mismatch" });
     if (!b.code_verifier || createHash("sha256").update(b.code_verifier).digest("base64url") !== rec.challenge) { ev("token_error", { grant: "code", error: "pkce_failed" }); return send(res, 400, { error: "invalid_grant", error_description: "pkce" }); }
     const { a, r } = mintTokens(rec.client_id);
-    ev("token_issued", { grant: "authorization_code", access_fp: fp(a), refresh_fp: fp(r), expires_in: ADVERTISED_TTL });
-    return send(res, 200, { access_token: a, token_type: "Bearer", expires_in: ADVERTISED_TTL, refresh_token: r, scope: "mcp" });
+    ev("token_issued", { grant: "authorization_code", client_id: rec.client_id, access_fp: fp(a), refresh_fp: r ? fp(r) : null, refresh_issued: !!r, expires_in: ADVERTISED_TTL });
+    return send(res, 200, tokenBody(a, r));
   }
   if (b.grant_type === "refresh_token") {
+    ev("refresh_requested", { refresh_fp: fp(b.refresh_token || "") });
+    if (REFRESH_DELAY_MS > 0) await new Promise((r) => setTimeout(r, REFRESH_DELAY_MS));
     const h = sha(b.refresh_token || ""), rec = refresh.get(h);
     if (!rec || rec.gen !== gen || rec.exp < now() || rec.used) {
       stats.refresh_rejected++;
@@ -113,8 +124,8 @@ async function token(req, res) {
     }
     rec.used = true; stats.refresh_used++; saveRefreshStore();
     const { a, r } = mintTokens(rec.client_id);
-    ev("token_issued", { grant: "refresh_token", access_fp: fp(a), refresh_fp: fp(r), from_refresh_fp: fp(b.refresh_token), expires_in: ADVERTISED_TTL });
-    return send(res, 200, { access_token: a, token_type: "Bearer", expires_in: ADVERTISED_TTL, refresh_token: r, scope: "mcp" });
+    ev("token_issued", { grant: "refresh_token", client_id: rec.client_id, access_fp: fp(a), refresh_fp: r ? fp(r) : null, from_refresh_fp: fp(b.refresh_token), expires_in: ADVERTISED_TTL });
+    return send(res, 200, tokenBody(a, r));
   }
   send(res, 400, { error: "unsupported_grant_type" });
 }
@@ -145,7 +156,7 @@ async function mcp(req, res, url) {
 
 function control(req, res, url) {
   if (req.headers["x-control"] !== CONTROL) return send(res, 403, { error: "forbidden" });
-  if (url.pathname === "/_test/state") return send(res, 200, { gen, autoApprove, denySignIn, access_ttl: ACCESS_TTL, advertised_ttl: ADVERTISED_TTL, access_tokens: access.size, refresh_tokens: refresh.size, stats, clients: clients.size, now: new Date().toISOString() });
+  if (url.pathname === "/_test/state") return send(res, 200, { gen, autoApprove, denySignIn, access_ttl: ACCESS_TTL, advertised_ttl: ADVERTISED_TTL, no_refresh: NO_REFRESH, refresh_delay_ms: REFRESH_DELAY_MS, access_tokens: access.size, refresh_tokens: refresh.size, stats, clients: clients.size, now: new Date().toISOString() });
   if (url.pathname === "/_test/revoke") { gen++; stats.revokes++; saveRefreshStore(); ev("revoke", { gen }); return send(res, 200, { revoked: true, gen }); }
   if (url.pathname === "/_test/forget-access") { const n = access.size; access.clear(); ev("forget_access", { cleared: n }); return send(res, 200, { forgotten: n }); }
   if (url.pathname === "/_test/deny-signin") { denySignIn = url.searchParams.get("on") === "1"; ev("deny_signin", { on: denySignIn }); return send(res, 200, { denySignIn }); }
@@ -162,14 +173,14 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith("/.well-known/oauth-protected-resource")) return send(res, 200, { resource: `${BASE}/mcp`, authorization_servers: [BASE], bearer_methods_supported: ["header"], scopes_supported: ["mcp"] });
     if (p.startsWith("/.well-known/oauth-authorization-server") || p.startsWith("/.well-known/openid-configuration")) return send(res, 200, {
       issuer: BASE, authorization_endpoint: `${BASE}/authorize`, token_endpoint: `${BASE}/token`, registration_endpoint: `${BASE}/register`,
-      response_types_supported: ["code"], grant_types_supported: ["authorization_code", "refresh_token"], code_challenge_methods_supported: ["S256"],
+      response_types_supported: ["code"], grant_types_supported: NO_REFRESH ? ["authorization_code"] : ["authorization_code", "refresh_token"], code_challenge_methods_supported: ["S256"],
       token_endpoint_auth_methods_supported: ["none"], scopes_supported: ["mcp"] });
     if (p === "/register" && req.method === "POST") {
       const b = JSON.parse((await readBody(req)).toString() || "{}");
       const id = "ssi_" + rnd(9);
       clients.set(id, { redirect_uris: b.redirect_uris || [], name: b.client_name });
       stats.registered++; ev("client_registered", { client_id: id, name: b.client_name, redirect_uris: b.redirect_uris });
-      return send(res, 201, { client_id: id, client_id_issued_at: now(), redirect_uris: b.redirect_uris, token_endpoint_auth_method: "none", grant_types: ["authorization_code", "refresh_token"], response_types: ["code"], client_name: b.client_name });
+      return send(res, 201, { client_id: id, client_id_issued_at: now(), redirect_uris: b.redirect_uris, token_endpoint_auth_method: "none", grant_types: NO_REFRESH ? ["authorization_code"] : ["authorization_code", "refresh_token"], response_types: ["code"], client_name: b.client_name });
     }
     if (p === "/authorize") {
       const q = url.searchParams, c = clients.get(q.get("client_id"));
@@ -191,6 +202,6 @@ const server = http.createServer(async (req, res) => {
 loadRefreshStore();
 server.listen(PORT, "127.0.0.1", () => {
   writeFileSync(PID_FILE, String(process.pid));
-  ev("server_started", { port: PORT, access_ttl: ACCESS_TTL, advertised_ttl: ADVERTISED_TTL, pid: process.pid, refresh_loaded: refresh.size });
+  ev("server_started", { port: PORT, access_ttl: ACCESS_TTL, advertised_ttl: ADVERTISED_TTL, no_refresh: NO_REFRESH, refresh_delay_ms: REFRESH_DELAY_MS, pid: process.pid, refresh_loaded: refresh.size });
   console.log(`still-signed-in test server on ${BASE} (access ttl ${ACCESS_TTL}s, advertised ${ADVERTISED_TTL}s)`);
 });

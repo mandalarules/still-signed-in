@@ -1,0 +1,89 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-cases",
+  "case": "A",
+  "case_name": "no refresh token",
+  "client": "Claude Code",
+  "client_slug": "claude-code",
+  "client_version": "2.1.334 (Claude Code)",
+  "run": 3,
+  "started": "2026-12-02T20:41:30-05:00",
+  "server": "our reference test server http://127.0.0.1:8789 (SSI_NO_REFRESH=1, access token 60s, no refresh_token issued)",
+  "tag": "claude-code-A3",
+  "add": {
+    "ok": true,
+    "note": "Added HTTP MCP server ssi-trial with URL: http://127.0.0.1:8789/mcp to user config\nFile modified: <repo>/claude-home/.claude.json\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f5\u23f5 auto mode on (shift+tab to cycle) \u00b7 \u2190 for agents\n"
+  },
+  "baseline": [
+    {
+      "reply": "The tool worked and returned 0 entries, so the recommendation log is empty.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 64,
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "I couldn't call `recommendation_log`, so I can't give an entry count: the `ssi-trial` MCP server needs authorization first, and this session can't run the OAuth flow. You can authorize it with `/mcp` or `claude mcp` in an interactive session.",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "no_token": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-claude-code-A3-post1.log"
+    }
+  ],
+  "status_after": "ssi-trial: <url> (HTTP) - ! Needs authentication",
+  "recovery": {
+    "sign_in_ok": true,
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {},
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The `recommendation_log` read returned 0 entries, so the log is empty."
+  },
+  "outcome": "CLEAN_SIGNIN_NEEDED",
+  "passed": true,
+  "evidence": "server: 401s (1 no_token), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it",
+  "finished": "2026-12-02T20:43:19-05:00"
+}

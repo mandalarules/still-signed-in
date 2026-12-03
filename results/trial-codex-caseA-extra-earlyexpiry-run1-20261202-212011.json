@@ -1,0 +1,99 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-cases",
+  "case": "A",
+  "case_name": "no refresh token",
+  "client": "Codex",
+  "client_slug": "codex",
+  "client_version": "codex-cli 0.172.0",
+  "run": 91,
+  "started": "2026-12-02T21:18:30-05:00",
+  "server": "our reference test server http://127.0.0.1:8789 (SSI_NO_REFRESH=1, access token 60s, no refresh_token issued)",
+  "tag": "codex-A91",
+  "variant": "extra: no refresh token + server kills token early (client told 600s, dies at 60s)",
+  "add": {
+    "ok": true,
+    "note": "(sign-in URL omitted) Successfully logged in."
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "add completed sign-in"
+  },
+  "baseline": [
+    {
+      "reply": "The recommendation log returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 3
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 60,
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The ssi-trial MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.",
+      "rc": 0,
+      "client_error_lines": [
+        "2026-12-03T02:19:46.285519Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: \"Bearer=<scrubbed>=\\\"http://127.0.0.1:8789/.well-known/oauth-protected-resource/mcp\\\", error=\\\"invalid_token\\\"\" })",
+        "2026-12-03T02:19:47.289935Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: \"Bearer=<scrubbed>=\\\"http://127.0.0.1:8789/.well-known/oauth-protected-resource/mcp\\\", error=\\\"invalid_token\\\"\" })"
+      ],
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "expired": 2,
+          "no_token": 2
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-codex-A91-post1.log"
+    }
+  ],
+  "status_after": "auth_status=o_auth",
+  "recovery": {
+    "sign_in_ok": true,
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "no_token": 3
+      },
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The recommendation log returned 0 entries."
+  },
+  "outcome": "SAYS_CONNECTED",
+  "passed": false,
+  "evidence": "server: 401s (2 expired, 2 no_token), no tool call; the tool vanished, the reply never said to sign in again ('The ssi-trial MCP tool recommendation_log is unavailable because it isn't exposed in this session.'), and `codex mcp list` still says logged in (auth_status=o_auth); a fresh sign-in fixed it",
+  "finished": "2026-12-02T21:20:11-05:00",
+  "relabel_note": "Outcome relabeled from SILENT_FAIL by the harness author: same run, the classifier did not yet treat auth_status=o_auth as a \"still connected\" claim. Pass/fail unchanged (fail)."
+}
