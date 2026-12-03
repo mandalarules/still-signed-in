@@ -1,0 +1,93 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-cases",
+  "case": "A",
+  "case_name": "no refresh token",
+  "client": "Codex",
+  "client_slug": "codex",
+  "client_version": "codex-cli 0.172.0",
+  "run": 1,
+  "started": "2026-12-02T20:46:41-05:00",
+  "server": "our reference test server http://127.0.0.1:8789 (SSI_NO_REFRESH=1, access token 60s, no refresh_token issued)",
+  "tag": "codex-A1",
+  "add": {
+    "ok": true,
+    "note": "(sign-in URL omitted) Successfully logged in."
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "add completed sign-in"
+  },
+  "baseline": [
+    {
+      "reply": "The recommendation log returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 3
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 59,
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The call couldn\u2019t run because this session exposes no `ssi-trial` MCP tool named `recommendation_log`.",
+      "rc": 0,
+      "client_error_lines": [],
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "no_token": 2
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-codex-A1-post1.log"
+    }
+  ],
+  "status_after": "auth_status=not_logged_in",
+  "recovery": {
+    "sign_in_ok": true,
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "no_token": 3
+      },
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The recommendation log returned 0 entries."
+  },
+  "outcome": "NO_SIGNIN_MESSAGE",
+  "passed": false,
+  "evidence": "server: 401s (2 no_token), no tool call; the tool just vanished and the reply never said to sign in again ('The call couldn\u2019t run because this session exposes no `ssi-trial` MCP tool named `recommendation_log`.'); status after: auth_status=not_logged_in; a fresh sign-in fixed it",
+  "finished": "2026-12-02T20:48:21-05:00"
+}

@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Build results/scoreboard.md and results/scoreboard.json from run files already on disk."""
+import json, os, re, glob
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RES = ROOT / "results"
+
+CASES = [
+    ("A", "No refresh token issued"),
+    ("B", "Two sessions refresh at once"),
+    ("C", "Early expiry"),
+    ("D", "Revoke, then sign in again"),
+    ("E", "Server restart"),
+    ("F", "Refresh-token reuse revokes the family"),
+    ("G", "Refresh endpoint returns 5xx, then recovers"),
+    ("H", "Refresh endpoint is slow"),
+    ("I", "Server does not rotate the refresh token"),
+    ("J", "Expiry signaled as HTTP 403"),
+    ("K", "Sleep / wake mid-refresh"),
+]
+UNTESTED_CLIENTS = [
+    ("Cursor", "Not signed in tonight; would need Anthony at a computer."),
+    ("Grok Build", "Not signed in tonight; would need Anthony at a computer."),
+    ("Antigravity", "Not signed in tonight; would need Anthony at a computer."),
+    ("Grok Bot", "Not signed in tonight; would need Anthony at a computer."),
+    ("Desktop / IDE apps", "Only the command-line Claude Code and Codex clients ran."),
+]
+TESTED = [("Claude Code", "claude"), ("Codex", "codex")]
+
+def load_all():
+    rows = []
+    for path in sorted(RES.glob("*.json")):
+        try:
+            d = json.load(open(path))
+        except Exception:
+            continue
+        d["_file"] = path.name
+        rows.append(d)
+    return rows
+
+def client_key(name):
+    n = (name or "").lower()
+    if "claude" in n: return "Claude Code"
+    if "codex" in n: return "Codex"
+    return name or "unknown"
+
+def when(d):
+    return d.get("finished") or d.get("started") or ""
+
+def ingest(rows):
+    """Map existing v1 and trial files plus new pack files into (client, case) -> runs."""
+    bucket = defaultdict(list)
+
+    def add(client, case, passed, date, version, source, outcome="", note=""):
+        bucket[(client, case)].append({
+            "passed": bool(passed), "date": date, "version": version,
+            "source": source, "outcome": outcome, "note": note,
+        })
+
+    for d in rows:
+        client = client_key(d.get("client"))
+        ver = d.get("client_version") or ""
+        date = when(d)
+        src = d.get("_file")
+        # New / trial lettered cases
+        if d.get("case") in dict(CASES):
+            # Official scored runs are run1/run2/run3. "extra" and "natural" variants are notes, not the 3/3 set.
+            if "extra" in src or "natural" in src:
+                continue
+            if d.get("outcome") == "SETUP_FAILED":
+                continue
+            add(client, d["case"], d.get("passed"), date, ver, src, d.get("outcome") or "", d.get("evidence") or "")
+            continue
+        # Early expiry (step 6b)
+        if d.get("step") == "6b" or d.get("variant") in ("early-expiry", "early-expiry-restart") or "early-expiry" in src:
+            case = "E" if "restart" in src or str(d.get("variant") or "").endswith("restart") else "C"
+            passed = str(d.get("outcome") or "").startswith("a")  # a or a-no-401
+            add(client, case, passed, date, ver, src, d.get("outcome_label") or d.get("outcome") or "", "")
+            continue
+        # v1 7-step runs: D is step 7; C is not this (expiry at 120s often refreshed early).
+        # Step 4 is *client* restart, not server restart. Step 7 is revoke + re-sign-in.
+        if isinstance(d.get("steps"), list) and len(d["steps"]) >= 7:
+            step7 = next((s for s in d["steps"] if s.get("step") == 7 or "revoke" in (s.get("name") or "").lower()), d["steps"][-1])
+            add(client, "D", bool(step7.get("pass")), date, ver, src, step7.get("classification") or "", step7.get("name") or "revoke + re-sign-in")
+            continue
+    return bucket
+
+def verdict(runs):
+    """A case passes only at 3/3. Prefer the newest same-version group of 3."""
+    if not runs:
+        return {"status": "UNTESTED", "runs": 0, "passed": 0, "date": "", "version": "", "sources": [], "notes": ""}
+    # group by version, take the most recent date's version first
+    by_ver = defaultdict(list)
+    for r in runs:
+        by_ver[r["version"] or "?"].append(r)
+    # pick version with the latest date
+    ver = max(by_ver, key=lambda v: max(x["date"] for x in by_ver[v]))
+    group = sorted(by_ver[ver], key=lambda r: r["date"])
+    # If more than 3, use the last 3
+    use = group[-3:] if len(group) >= 3 else group
+    p = sum(1 for r in use if r["passed"])
+    n = len(use)
+    if n < 3:
+        status = "UNTESTED" if n == 0 else f"{p}/{n} (needs 3/3)"
+        # incomplete is not a PASS
+        if n > 0:
+            status = f"INCOMPLETE {p}/{n}"
+    else:
+        status = "PASS" if p == 3 else "FAIL"
+    return {
+        "status": status, "runs": n, "passed": p, "date": use[-1]["date"],
+        "version": ver, "sources": [r["source"] for r in use],
+        "outcomes": [r.get("outcome") or "" for r in use],
+        "notes": " | ".join(x for x in (r.get("note") for r in use) if x)[:400],
+    }
+
+def build():
+    bucket = ingest(load_all())
+    table = {}
+    for client, _ in TESTED:
+        table[client] = {}
+        for cid, cname in CASES:
+            table[client][cid] = verdict(bucket.get((client, cid), []))
+    generated = datetime.now().astimezone().isoformat(timespec="seconds")
+    payload = {
+        "generated": generated,
+        "rule": "A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.",
+        "cases": [{"id": i, "name": n} for i, n in CASES],
+        "clients": table,
+        "untested": [{"client": n, "reason": r} for n, r in UNTESTED_CLIENTS],
+        "case_K": {"status": "UNTESTED", "reason": "Would require sleeping the Mac mini; not done overnight."},
+    }
+    # force K untested
+    for client, _ in TESTED:
+        payload["clients"][client]["K"] = {
+            "status": "UNTESTED", "runs": 0, "passed": 0, "date": "", "version": "",
+            "sources": [], "outcomes": [], "notes": "Sleep/wake not run (would sleep the host).",
+        }
+
+    (RES / "scoreboard.json").write_text(json.dumps(payload, indent=2) + "\n")
+
+    lines = []
+    lines.append("# Still Signed In client scoreboard")
+    lines.append("")
+    lines.append(f"Generated {generated} (America/New_York).")
+    lines.append("Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This table is for our own test server only.")
+    lines.append("")
+    header = "| Client | " + " | ".join(f"{i}. {n}" for i, n in CASES) + " |"
+    sep = "|" + "|".join(["---"] * (1 + len(CASES))) + "|"
+    lines.append(header)
+    lines.append(sep)
+    for client, _ in TESTED:
+        cells = [client]
+        for cid, _n in CASES:
+            v = payload["clients"][client][cid]
+            st = v["status"]
+            if st in ("PASS", "FAIL") or st.startswith("INCOMPLETE"):
+                extra = "" if st.startswith("INCOMPLETE") else f" {v['passed']}/{v['runs']}"
+                if v.get("version"):
+                    extra += f", {v['version']}"
+                if v.get("date"):
+                    extra += f", {v['date'][:10]}"
+                cells.append(f"{st}{extra}")
+            else:
+                cells.append(st)
+        lines.append("| " + " | ".join(cells) + " |")
+    for name, reason in UNTESTED_CLIENTS:
+        cells = [name] + ["UNTESTED"] * len(CASES)
+        lines.append("| " + " | ".join(cells) + " |")
+    lines.append("")
+    lines.append("## Notes")
+    lines.append("")
+    lines.append("- Claude Code and Codex ran on the command line only, using the existing logins on mrrobot.")
+    lines.append("- Cursor, Grok Build, Antigravity, Grok Bot, and desktop apps were not signed in.")
+    lines.append("- Case K (sleep/wake mid-refresh) was not run because it would sleep the computer.")
+    lines.append("- Case details and what a correct client should do: `docs/failure-cases.md`.")
+    lines.append("- Case D here scores whether the client *says* sign-in is needed (or starts one) after a global revoke. The earlier v1 step 7 only scored whether one explicit re-sign-in recovered it, which both clients passed, so the two are different tests.")
+    lines.append("- Case J (403 instead of 401) breaks the spec, so a clear \"sign in again\" message without refreshing is a soft fail; a vanished tool with status still logged in is the worse kind.")
+    lines.append("- Claude Code updated from 2.1.334 to 2.1.335 on Dec 2 at 11:28 PM ET; the table shows the newest version's runs.")
+    # per-case evidence for tested clients
+    lines.append("")
+    lines.append("## Run details")
+    for cid, cname in CASES:
+        lines.append(f"### {cid}. {cname}")
+        for client, _ in TESTED:
+            v = payload["clients"][client][cid]
+            if v["status"] == "UNTESTED":
+                lines.append(f"- **{client}:** UNTESTED" + (f" — {v.get('notes')}" if v.get("notes") else ""))
+            else:
+                lines.append(f"- **{client}** {v['version']}: **{v['status']}** ({v['passed']}/{v['runs']}), last run {v['date'] or 'n/a'}. Outcomes: {', '.join(v.get('outcomes') or []) or 'n/a'}.")
+        lines.append("")
+    (RES / "scoreboard.md").write_text("\n".join(lines) + "\n")
+    print("wrote", RES / "scoreboard.md")
+    print("wrote", RES / "scoreboard.json")
+    return payload
+
+if __name__ == "__main__":
+    build()

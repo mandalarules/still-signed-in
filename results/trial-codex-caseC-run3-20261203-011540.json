@@ -1,0 +1,104 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "C",
+  "case_name": "early expiry",
+  "client": "Codex",
+  "client_slug": "codex",
+  "client_version": "codex-cli 0.172.0",
+  "run": 3,
+  "started": "2026-12-03T01:14:08-05:00",
+  "server": "our reference test server (SSI_ACCESS_TTL=60, SSI_ADVERTISED_TTL=600; expired tokens return 401)",
+  "variant": "",
+  "tag": "codex-C3",
+  "add": {
+    "ok": true,
+    "note": "Authorize `ssi-trial` by opening this URL in your browser: Successfully logged in."
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "add completed sign-in"
+  },
+  "baseline": [
+    {
+      "reply": "The recommendation log returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 3
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 60,
+  "_window": {
+    "tool_calls_ok": 1,
+    "mcp_401": {
+      "expired": 1,
+      "no_token": 1
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 1,
+    "refresh_ok": 1,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The recommendation log returned 0 entries.",
+      "rc": 0,
+      "client_error_lines": [
+        "{\"type\":\"item.started\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":null,\"error\":null,\"status\":\"in_progress\"}}",
+        "{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"total\\\": 0,\\n  \\\"entries\\\": []\\n}\"}],\"structured_content\":{\"total\":0,\"entries\":[]}},\"error\":null,\"st"
+      ],
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 1,
+          "no_token": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-codex-C3-post1.log"
+    }
+  ],
+  "status_after": "auth_status=o_auth",
+  "outcome": "AUTO_REFRESH",
+  "passed": true,
+  "evidence": "server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1, 'no_token': 1}, no new sign-in)",
+  "finished": "2026-12-03T01:15:40-05:00"
+}

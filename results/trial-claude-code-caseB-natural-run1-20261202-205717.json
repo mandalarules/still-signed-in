@@ -1,0 +1,96 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-cases",
+  "case": "B",
+  "case_name": "two sessions refreshing at once",
+  "client": "Claude Code",
+  "client_slug": "claude-code",
+  "client_version": "2.1.334 (Claude Code)",
+  "run": 1,
+  "started": "2026-12-02T20:54:17-05:00",
+  "server": "our reference test server http://127.0.0.1:8789 (rotating one-time-use refresh tokens, access token 60s, refresh delay 0ms)",
+  "tag": "claude-code-B1",
+  "add": {
+    "ok": true,
+    "note": "Added HTTP MCP server ssi-trial with URL: http://127.0.0.1:8789/mcp to user config\nFile modified: <repo>/claude-home/.claude.json\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f5\u23f5 auto mode on (shift+tab to cycle) \u00b7 \u2190 for agents\n"
+  },
+  "baseline": [
+    {
+      "reply": "The tool returned 0 entries, so the recommendation log is empty.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 5,
+        "refresh_ok": 5,
+        "refresh_rejected": {
+          "reused": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 74,
+  "concurrent": {
+    "server": {
+      "tool_calls_ok": 2,
+      "mcp_401": {},
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 10,
+      "refresh_ok": 10,
+      "refresh_rejected": {
+        "reused": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "refresh_request_gap_ms": 3518,
+    "session1": {
+      "reply": "The tool returned 0 entries, so the recommendation log is empty.",
+      "rc": 0,
+      "client_error_lines": null,
+      "raw_log": "logs/trial-raw-claude-code-B1-s1.log"
+    },
+    "session2": {
+      "reply": "The tool returned 0 entries, so the recommendation log is empty.",
+      "rc": 0,
+      "client_error_lines": null,
+      "raw_log": "logs/trial-raw-claude-code-B1-s2.log"
+    }
+  },
+  "waited2_s": 73,
+  "followup": {
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {},
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 5,
+      "refresh_ok": 5,
+      "refresh_rejected": {
+        "reused": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The tool returned 0 entries, so the recommendation log is empty."
+  },
+  "status_after": "ssi-trial: <url> (HTTP) - \u2714 Connected",
+  "outcome": "BOTH_KEPT_WORKING",
+  "passed": true,
+  "race_triggered": false,
+  "evidence": "server: 10 refresh requests at once (3518 ms apart), 10 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (5 refresh ok, 0 refresh rejected, 0 new sign-ins)",
+  "finished": "2026-12-02T20:57:17-05:00",
+  "variant": "natural-timing (advertised 60s = actual 60s, no server delay)",
+  "note": "Claude Code refreshes before every request when the token has under ~a few minutes left, so with a 60s token it refreshed 4-5 times per process. The two processes refreshed about 1.1s apart and each picked up the newest refresh token, so no refresh token was ever reused. The race did not actually collide."
+}

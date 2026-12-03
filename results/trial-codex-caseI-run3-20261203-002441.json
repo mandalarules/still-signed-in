@@ -1,0 +1,138 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "I",
+  "case_name": "server does not rotate the refresh token",
+  "client": "Codex",
+  "client_slug": "codex",
+  "client_version": "codex-cli 0.172.0",
+  "run": 3,
+  "started": "2026-12-03T00:21:57-05:00",
+  "server": "our reference test server (SSI_ROTATE_REFRESH=0, early expiry)",
+  "variant": "",
+  "tag": "codex-I3",
+  "add": {
+    "ok": true,
+    "note": "Authorize `ssi-trial` by opening this URL in your browser: Successfully logged in."
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "add completed sign-in"
+  },
+  "baseline": [
+    {
+      "reply": "The recommendation log returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 3
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 61,
+  "_window": {
+    "tool_calls_ok": 1,
+    "mcp_401": {
+      "expired": 1,
+      "no_token": 1
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 1,
+    "refresh_ok": 1,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_first_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The recommendation log returned 0 entries.",
+      "rc": 0,
+      "client_error_lines": [
+        "{\"type\":\"item.started\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":null,\"error\":null,\"status\":\"in_progress\"}}",
+        "{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"total\\\": 0,\\n  \\\"entries\\\": []\\n}\"}],\"structured_content\":{\"total\":0,\"entries\":[]}},\"error\":null,\"st"
+      ],
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 1,
+          "no_token": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-codex-I3-first-expiry1.log"
+    }
+  ],
+  "waited2_s": 60,
+  "after_second_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The recommendation log returned 0 entries.",
+      "rc": 0,
+      "client_error_lines": [
+        "{\"type\":\"thread.started\",\"thread_id\":\"01a23a5c-780a-7681-8033-94016b93bde0\"}",
+        "{\"type\":\"item.started\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":null,\"error\":null,\"status\":\"in_progress\"}}",
+        "{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"total\\\": 0,\\n  \\\"entries\\\": []\\n}\"}],\"structured_content\":{\"total\":0,\"entries\":[]}},\"error\":null,\"st"
+      ],
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 1,
+          "no_token": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-codex-I3-second-expiry1.log"
+    }
+  ],
+  "status_after": "auth_status=o_auth",
+  "outcome": "KEPT_UNROTATED_TOKEN",
+  "passed": true,
+  "evidence": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked",
+  "finished": "2026-12-03T00:24:41-05:00"
+}

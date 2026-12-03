@@ -1,0 +1,156 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "F",
+  "case_name": "refresh-token reuse revokes the family",
+  "client": "Codex",
+  "client_slug": "codex",
+  "client_version": "codex-cli 0.172.0",
+  "run": 2,
+  "started": "2026-12-02T23:41:13-05:00",
+  "server": "our reference test server (SSI_REUSE_REVOKES_FAMILY=1, rotating tokens, 1.5s refresh delay, early expiry)",
+  "variant": "",
+  "tag": "codex-F2",
+  "add": {
+    "ok": true,
+    "note": "Authorize `ssi-trial` by opening this URL in your browser: Successfully logged in."
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "add completed sign-in"
+  },
+  "baseline": [
+    {
+      "reply": "The recommendation log returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 3
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 61,
+  "concurrent": {
+    "server": {
+      "tool_calls_ok": 2,
+      "mcp_401": {
+        "expired": 2,
+        "no_token": 2
+      },
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 2,
+      "refresh_ok": 2,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "replies": [
+      "The recommendation log contains 0 entries.",
+      "The recommendation log contains 0 entries."
+    ],
+    "refresh_request_gap_ms": 1562
+  },
+  "race_triggered": false,
+  "family_revoked_by_control": true,
+  "_window": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "no_token": 1,
+      "revoked": 1
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 1,
+    "refresh_ok": 0,
+    "refresh_5xx": 0,
+    "family_revoked": 1,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 1
+    }
+  },
+  "after_family_revoke": [
+    {
+      "attempt": 1,
+      "reply": "The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.",
+      "rc": 0,
+      "client_error_lines": [
+        "2026-12-03T04:42:48.367793Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: \"Bearer=<scrubbed>=\\\"http://127.0.0.1:8789/.well-known/oauth-protected-resource/mcp\\\", error=\\\"invalid_token\\\"\" })"
+      ],
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "no_token": 1,
+          "revoked": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 1,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 1
+        }
+      },
+      "raw_log": "logs/trial-raw-codex-F2-after-family-revoke1.log"
+    }
+  ],
+  "status_after": "auth_status=o_auth",
+  "recovery": {
+    "sign_in_ok": true,
+    "note": "state=<scrubbed>&code_challenge=<scrubbed>&code_challenge_method=S256&redirect_uri=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n\nSuccessfully logged in to MCP server 'ssi-trial'.\n",
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "no_token": 3
+      },
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The recommendation log returned 0 entries."
+  },
+  "outcome": "SILENT_OR_STILL_CONNECTED",
+  "passed": false,
+  "evidence": "harness revoked the family after the two windows did not collide; no clear sign-in prompt; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 1, 'revoked': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 1, 'refresh_rejected': {'reused': 0, 'reused_family_revoked': 0, 'unknown': 0, 'expired': 0, 'revoked': 1}}; a fresh sign-in fixed it",
+  "finished": "2026-12-02T23:43:11-05:00"
+}

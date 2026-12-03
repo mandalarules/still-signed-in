@@ -1,0 +1,118 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-cases",
+  "case": "B",
+  "case_name": "two sessions refreshing at once",
+  "client": "Codex",
+  "client_slug": "codex",
+  "client_version": "codex-cli 0.172.0",
+  "run": 3,
+  "started": "2026-12-03T01:02:25-05:00",
+  "server": "our reference test server http://127.0.0.1:8789 (rotating one-time-use refresh tokens; access token really dies after 60s, client is told 600s; token endpoint waits 1500ms before answering a refresh)",
+  "variant": "",
+  "tag": "codex-B3",
+  "add": {
+    "ok": true,
+    "note": "Authorize `ssi-trial` by opening this URL in your browser: Successfully logged in."
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "add completed sign-in"
+  },
+  "baseline": [
+    {
+      "reply": "The recommendation log returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 3
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 57,
+  "concurrent": {
+    "server": {
+      "tool_calls_ok": 2,
+      "mcp_401": {
+        "expired": 2,
+        "no_token": 2
+      },
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 2,
+      "refresh_ok": 2,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "refresh_request_gap_ms": 1535,
+    "session1": {
+      "reply": "The `recommendation_log` tool returned 0 entries.",
+      "rc": 0,
+      "client_error_lines": [
+        "{\"type\":\"item.started\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":null,\"error\":null,\"status\":\"in_progress\"}}",
+        "{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"total\\\": 0,\\n  \\\"entries\\\": []\\n}\"}],\"structured_content\":{\"total\":0,\"entries\":[]}},\"error\":null,\"st"
+      ],
+      "raw_log": "logs/trial-raw-codex-B3-s1.log"
+    },
+    "session2": {
+      "reply": "The recommendation log returned 0 entries.",
+      "rc": 0,
+      "client_error_lines": [
+        "{\"type\":\"item.started\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":null,\"error\":null,\"status\":\"in_progress\"}}",
+        "{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"mcp_tool_call\",\"server\":\"ssi-trial\",\"tool\":\"recommendation_log\",\"arguments\":{\"action\":\"read\"},\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"total\\\": 0,\\n  \\\"entries\\\": []\\n}\"}],\"structured_content\":{\"total\":0,\"entries\":[]}},\"error\":null,\"st"
+      ],
+      "raw_log": "logs/trial-raw-codex-B3-s2.log"
+    }
+  },
+  "waited2_s": 62,
+  "followup": {
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "expired": 1,
+        "no_token": 1
+      },
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 1,
+      "refresh_ok": 1,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The recommendation log returned 0 entries."
+  },
+  "status_after": "auth_status=o_auth",
+  "outcome": "BOTH_KEPT_WORKING",
+  "passed": true,
+  "race_triggered": true,
+  "evidence": "server: 2 refresh requests at once (1535 ms apart), 2 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins)",
+  "finished": "2026-12-03T01:05:14-05:00"
+}
