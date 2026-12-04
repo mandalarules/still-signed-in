@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T01:24:07-05:00",
+  "generated": "2026-12-03T19:28:53-05:00",
   "rule": "A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.",
   "cases": [
     {
@@ -45,6 +45,10 @@
     {
       "id": "K",
       "name": "Sleep / wake mid-refresh"
+    },
+    {
+      "id": "L",
+      "name": "No refresh token issued, 120 s honest lifetime (explicit auth-required message)"
     }
   ],
   "clients": {
@@ -238,6 +242,24 @@
         "sources": [],
         "outcomes": [],
         "notes": "Sleep/wake not run (would sleep the host)."
+      },
+      "L": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-03T19:26:50-05:00",
+        "version": "2.1.336 (Claude Code)",
+        "sources": [
+          "trial-claude-code-caseL-run2-20261203-190953.json",
+          "trial-claude-code-caseL-run3-20261203-191253.json",
+          "trial-claude-code-caseL-run1-20261203-192650.json"
+        ],
+        "outcomes": [
+          "AUTH_REQUIRED_MESSAGE",
+          "AUTH_REQUIRED_MESSAGE",
+          "AUTH_REQUIRED_MESSAGE"
+        ],
+        "notes": "client said sign-in is required (reply); status ssi-trial: <url> (HTTP) - ! Needs authentication; expired 401s 0, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | client said sign-in is required (reply); status ssi-trial: <url> (HTTP) - ! Needs authentication; expired 401s 0, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | client said sign-i"
       }
     },
     "Codex": {
@@ -430,6 +452,24 @@
         "sources": [],
         "outcomes": [],
         "notes": "Sleep/wake not run (would sleep the host)."
+      },
+      "L": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-03T19:21:16-05:00",
+        "version": "codex-cli 0.172.0",
+        "sources": [
+          "trial-codex-caseL-run1-20261203-191539.json",
+          "trial-codex-caseL-run2-20261203-191831.json",
+          "trial-codex-caseL-run3-20261203-192116.json"
+        ],
+        "outcomes": [
+          "TOOL_MISSING_SILENT",
+          "TOOL_MISSING_SILENT",
+          "TOOL_MISSING_SILENT"
+        ],
+        "notes": "tool reported missing with no sign-in wording; reply 'Hello, friend. `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'; status auth_status=not_logged_in; expired 401s 0, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | tool reported missing with no sign-in wording; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because i"
       }
     }
   },

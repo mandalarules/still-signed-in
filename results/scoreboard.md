@@ -1,17 +1,17 @@
 # Still Signed In client scoreboard
 
-Generated 2026-12-03T01:24:07-05:00 (America/New_York).
+Generated 2026-12-03T19:28:53-05:00 (America/New_York).
 Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This table is for our own test server only.
 
-| Client | A. No refresh token issued | B. Two sessions refresh at once | C. Early expiry | D. Revoke, then sign in again | E. Server restart | F. Refresh-token reuse revokes the family | G. Refresh endpoint returns 5xx, then recovers | H. Refresh endpoint is slow | I. Server does not rotate the refresh token | J. Expiry signaled as HTTP 403 | K. Sleep / wake mid-refresh |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Claude Code | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | UNTESTED |
-| Codex | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 0/3, codex-cli 0.172.0, 2026-12-02 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 2/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | UNTESTED |
-| Cursor | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
-| Grok Build | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
-| Antigravity | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
-| Grok Bot | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
-| Desktop / IDE apps | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
+| Client | A. No refresh token issued | B. Two sessions refresh at once | C. Early expiry | D. Revoke, then sign in again | E. Server restart | F. Refresh-token reuse revokes the family | G. Refresh endpoint returns 5xx, then recovers | H. Refresh endpoint is slow | I. Server does not rotate the refresh token | J. Expiry signaled as HTTP 403 | K. Sleep / wake mid-refresh | L. No refresh token issued, 120 s honest lifetime (explicit auth-required message) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Claude Code | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | UNTESTED | PASS 3/3, 2.1.336 (Claude Code), 2026-12-03 |
+| Codex | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 0/3, codex-cli 0.172.0, 2026-12-02 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 2/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | UNTESTED | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 |
+| Cursor | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
+| Grok Build | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
+| Antigravity | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
+| Grok Bot | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
+| Desktop / IDE apps | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
 
 ## Notes
 
@@ -21,6 +21,7 @@ Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This t
 - Case details and what a correct client should do: `docs/failure-cases.md`.
 - Case D here scores whether the client *says* sign-in is needed (or starts one) after a global revoke. The earlier v1 step 7 only scored whether one explicit re-sign-in recovered it, which both clients passed, so the two are different tests.
 - Case J (403 instead of 401) breaks the spec, so a clear "sign in again" message without refreshing is a soft fail; a vanished tool with status still logged in is the worse kind.
+- Case L vs A: both servers issue no refresh token. A asks "does the client notice at all" (60 s token). L asks "does it say clearly that sign-in is required, and what did it record about the missing refresh token" (120 s token, stricter wording check). A run where the token still worked after expiry is marked invalid and not scored.
 - Claude Code updated from 2.1.334 to 2.1.335 on Dec 2 at 11:28 PM ET; the table shows the newest version's runs.
 
 ## Run details
@@ -67,4 +68,8 @@ Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This t
 ### K. Sleep / wake mid-refresh
 - **Claude Code:** UNTESTED — Sleep/wake not run (would sleep the host).
 - **Codex:** UNTESTED — Sleep/wake not run (would sleep the host).
+
+### L. No refresh token issued, 120 s honest lifetime (explicit auth-required message)
+- **Claude Code** 2.1.336 (Claude Code): **PASS** (3/3), last run 2026-12-03T19:26:50-05:00. Outcomes: AUTH_REQUIRED_MESSAGE, AUTH_REQUIRED_MESSAGE, AUTH_REQUIRED_MESSAGE.
+- **Codex** codex-cli 0.172.0: **FAIL** (0/3), last run 2026-12-03T19:21:16-05:00. Outcomes: TOOL_MISSING_SILENT, TOOL_MISSING_SILENT, TOOL_MISSING_SILENT.
 
