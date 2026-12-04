@@ -222,10 +222,12 @@ def ev_digest(evs):
             "refresh_rejected": {r: sum(1 for e in evs if e["type"] == "token_error" and e.get("grant") == "refresh_token" and e.get("reason") == r) for r in ("reused", "reused_family_revoked", "unknown", "expired", "revoked")}}
 AUTH_WORDS = re.compile(r"authenticat|authoriz|sign.?in|log.?in|re-?auth|401|unauthori|credential|expired|token", re.I)
 
-def wait_past_expiry():
+def wait_past_expiry(ttl=None):
+    # ttl: the server's real access lifetime in seconds; defaults to TTL (60) for the cases that use it.
+    ttl = TTL if ttl is None else ttl
     issued = [e["ts"] for e in events_since(0) if e["type"] == "token_issued"]
     last = max(issued) if issued else now_ms()
-    w = max(0, (TTL + PAD) - (now_ms() - last) / 1000); time.sleep(w); return round(w)
+    w = max(0, (ttl + PAD) - (now_ms() - last) / 1000); time.sleep(w); return round(w)
 
 def signin_and_baseline(client, rec):
     t = now_ms()
@@ -355,7 +357,7 @@ def case_b(client, run):
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("client", choices=["claude", "codex"]); ap.add_argument("case", choices=["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]); ap.add_argument("run", type=int)
+    ap.add_argument("client", choices=["claude", "codex"]); ap.add_argument("case", choices=["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "L"]); ap.add_argument("run", type=int)
     ap.add_argument("--cleanup", action="store_true", help="remove the ssi-trial entry and restore config, then exit")
     a = ap.parse_args()
     c = Claude() if a.client == "claude" else Codex()

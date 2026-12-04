@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import server_ctl
 
-PORT = 8789
+PORT = int(os.environ.get("SSI_PORT", "8789"))
 BASE = f"http://127.0.0.1:{PORT}"
 
 def post(path, data=None, headers=None, form=None):
@@ -39,11 +39,13 @@ def get(path):
     with urllib.request.urlopen(BASE + path, timeout=10) as r:
         return r.status, json.loads(r.read().decode())
 
-def signup():
+LAST_REG = {}
+def signup(reg_extra=None):
     st, body = get("/.well-known/oauth-authorization-server")
     assert st == 200 and "token_endpoint" in body
-    st, client, _ = post("/register", data={"redirect_uris": [f"{BASE}/cb"], "client_name": "smoke", "token_endpoint_auth_method": "none"})
+    st, client, _ = post("/register", data={"redirect_uris": [f"{BASE}/cb"], "client_name": "smoke", "token_endpoint_auth_method": "none", **(reg_extra or {})})
     assert st == 201, (st, client)
+    LAST_REG.clear(); LAST_REG.update(client)
     cid = client["client_id"]
     # verifier/challenge
     ver = "x" * 43
@@ -156,6 +158,34 @@ time.sleep(2)
 st, body, hdrs = mcp(tok["access_token"])
 check("expired access is 403", st == 403, st)
 check("body still says invalid_token", body.get("error") == "invalid_token", body)
+check("no error_description in header outside no-refresh mode", "error_description" not in hdrs.get("WWW-Authenticate", ""), hdrs.get("WWW-Authenticate"))
+server_ctl.stop()
+
+# --- L: no refresh, honest lifetime (short TTL here so the smoke stays fast) ---
+print("L no-refresh, honest lifetime")
+server_ctl.start({"SSI_NO_REFRESH": "1", "SSI_ACCESS_TTL": "2", "SSI_ADVERTISED_TTL": "2"}, clear_events=True)
+cid, tok = signup({"grant_types": ["authorization_code", "refresh_token"], "scope": "mcp offline_access"})
+st, body = get("/.well-known/oauth-authorization-server")
+check("L: metadata omits refresh_token", "refresh_token" not in body.get("grant_types_supported", []), body.get("grant_types_supported"))
+check("L: registration omits refresh_token", "refresh_token" not in LAST_REG.get("grant_types", []), LAST_REG.get("grant_types"))
+check("L: token response has no refresh_token", "refresh_token" not in tok, list(tok))
+check("L: expires_in is the real lifetime", tok.get("expires_in") == 2, tok.get("expires_in"))
+st1, t1, _ = post("/token", form={"grant_type": "refresh_token", "refresh_token": "smoke-not-a-real-token", "client_id": cid})
+check("L: refresh grant is rejected", st1 == 400 and t1.get("error") in ("invalid_grant", "unsupported_grant_type"), (st1, t1))
+time.sleep(3)
+st, body, hdrs = mcp(tok["access_token"])
+wa = hdrs.get("WWW-Authenticate", "")
+check("L: expired access is 401", st == 401, st)
+check("L: header has invalid_token + error_description", 'error="invalid_token"' in wa and 'error_description="The access token expired"' in wa, wa)
+evs = [json.loads(l) for l in Path(server_ctl.EVENT_LOG).read_text().splitlines() if l.strip()]
+reg = next((e for e in evs if e["type"] == "client_registered"), {})
+check("L: registration logs requested grant types and scope", "refresh_token" in (reg.get("requested_grant_types") or []) and "offline_access" in (reg.get("requested_scope") or ""), reg)
+check("L: discovery logged", any(e["type"] == "discovery_served" and e.get("kind") == "authorization_server" for e in evs))
+ti = next((e for e in evs if e["type"] == "token_issued"), {})
+check("L: token_issued says refresh_token_in_response false", ti.get("refresh_token_in_response") is False and ti.get("expires_in") == 2, ti)
+check("L: refresh_requested logged in no-refresh mode", any(e["type"] == "refresh_requested" and e.get("no_refresh_mode") for e in evs))
+x = next((e for e in evs if e["type"] == "mcp_401" and e.get("reason") == "expired"), {})
+check("L: expired 401 logs seconds since expiry and refresh_issued false", isinstance(x.get("expired_s_ago"), int) and x.get("refresh_issued") is False, x)
 server_ctl.stop()
 
 print("FAILED" if failed else "ALL SMOKE PASSED", failed)

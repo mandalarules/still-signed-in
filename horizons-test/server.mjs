@@ -18,8 +18,9 @@ const ACCESS_TTL = Number(process.env.SSI_ACCESS_TTL || 120);       // seconds u
 const ADVERTISED_TTL = Number(process.env.SSI_ADVERTISED_TTL || ACCESS_TTL); // expires_in told to the client (may be longer: early-expiry test)
 const REFRESH_TTL = Number(process.env.SSI_REFRESH_TTL || 3600);
 // Failure-case modes (documented in docs/failure-cases.md):
-// SSI_NO_REFRESH=1              Case A: issue a short-lived access token and NO refresh_token
-//                               (refresh_token also dropped from grant_types_supported).
+// SSI_NO_REFRESH=1              Cases A and L: issue a short-lived access token and NO refresh_token
+//                               (refresh_token also dropped from grant_types_supported and DCR grant_types).
+//                               An expired token's 401 also carries error_description="The access token expired".
 // SSI_REFRESH_DELAY_MS          Delay in ms before answering a refresh_token grant (default 0).
 // SSI_ROTATE_REFRESH=0          Do not rotate: return the same refresh token and do not mark it used.
 //                               Default is 1 (one-time-use / rotating), which Case B relies on.
@@ -32,6 +33,7 @@ const REFRESH_TTL = Number(process.env.SSI_REFRESH_TTL || 3600);
 // SSI_EXPIRED_STATUS            HTTP status the MCP resource uses when the access token is expired
 //                               (default 401, as the spec requires). 403/429 are "misbehaving server" cases.
 const NO_REFRESH = process.env.SSI_NO_REFRESH === "1";
+const GRANT_TYPES = NO_REFRESH ? ["authorization_code"] : ["authorization_code", "refresh_token"];
 const REFRESH_DELAY_MS = Number(process.env.SSI_REFRESH_DELAY_MS || 0);
 const ROTATE_REFRESH = process.env.SSI_ROTATE_REFRESH !== "0";
 const REUSE_REVOKES_FAMILY = process.env.SSI_REUSE_REVOKES_FAMILY === "1";
@@ -68,7 +70,8 @@ const refresh = new Map();   // token hash -> {client_id, exp, gen, used, family
 let gen = 1;                 // revoke switch bumps this; anything from an older generation is dead
 let autoApprove = true;      // sign-in page approves instantly (test harness acts as the user)
 let denySignIn = false;
-const stats = { registered: 0, codes: 0, access_issued: 0, refresh_used: 0, refresh_rejected: 0, refresh_5xx: 0, family_revokes: 0, mcp_401: 0, mcp_ok: 0, revokes: 0, tool_calls: 0 };
+let lastRegistration = null; // grant type names / scope the client asked for (no secrets)
+const stats = { discovery_served: 0, refresh_requested: 0, expired_401: 0, registered: 0, codes: 0, access_issued: 0, refresh_used: 0, refresh_rejected: 0, refresh_5xx: 0, family_revokes: 0, mcp_401: 0, mcp_ok: 0, revokes: 0, tool_calls: 0 };
 
 function loadRefreshStore() {
   if (!existsSync(REFRESH_STORE)) return;
@@ -113,7 +116,7 @@ function mintTokens(client_id, family = null) {
   const fam = family || rnd(16);
   const a = rnd();
   let r = null;
-  access.set(sha(a), { client_id, exp: now() + ACCESS_TTL, gen, family: fam });
+  access.set(sha(a), { client_id, exp: now() + ACCESS_TTL, gen, family: fam, refresh_issued: !NO_REFRESH });
   if (!NO_REFRESH) {
     r = rnd();
     refresh.set(sha(r), { client_id, exp: now() + REFRESH_TTL, gen, used: false, family: fam });
@@ -148,11 +151,12 @@ async function token(req, res) {
     if (rec.client_id !== b.client_id || rec.redirect_uri !== b.redirect_uri) return send(res, 400, { error: "invalid_grant", error_description: "client/redirect mismatch" });
     if (!b.code_verifier || createHash("sha256").update(b.code_verifier).digest("base64url") !== rec.challenge) { ev("token_error", { grant: "code", error: "pkce_failed" }); return send(res, 400, { error: "invalid_grant", error_description: "pkce" }); }
     const { a, r } = mintTokens(rec.client_id);
-    ev("token_issued", { grant: "authorization_code", client_id: rec.client_id, access_fp: fp(a), refresh_fp: r ? fp(r) : null, refresh_issued: !!r, expires_in: ADVERTISED_TTL });
+    ev("token_issued", { grant: "authorization_code", client_id: rec.client_id, access_fp: fp(a), refresh_fp: r ? fp(r) : null, refresh_issued: !!r, refresh_token_in_response: !!r, expires_in: ADVERTISED_TTL, access_ttl: ACCESS_TTL });
     return send(res, 200, tokenBody(a, r));
   }
   if (b.grant_type === "refresh_token") {
-    ev("refresh_requested", { refresh_fp: fp(b.refresh_token || "") });
+    stats.refresh_requested++;
+    ev("refresh_requested", { refresh_fp: fp(b.refresh_token || ""), no_refresh_mode: NO_REFRESH });
     if (REFRESH_DELAY_MS > 0) await new Promise((r) => setTimeout(r, REFRESH_DELAY_MS));
     if (refreshErrorStatus && refreshFailsLeft > 0) {
       refreshFailsLeft--;
@@ -175,7 +179,7 @@ async function token(req, res) {
     if (!ROTATE_REFRESH) {
       // Same refresh token stays valid. Mint a new access token only.
       const a = rnd();
-      access.set(sha(a), { client_id: rec.client_id, exp: now() + ACCESS_TTL, gen, family: rec.family });
+      access.set(sha(a), { client_id: rec.client_id, exp: now() + ACCESS_TTL, gen, family: rec.family, refresh_issued: true });
       stats.access_issued++; stats.refresh_used++; saveRefreshStore();
       ev("token_issued", { grant: "refresh_token", client_id: rec.client_id, access_fp: fp(a), refresh_fp: fp(b.refresh_token), from_refresh_fp: fp(b.refresh_token), rotated: false, expires_in: ADVERTISED_TTL });
       return send(res, 200, tokenBody(a, b.refresh_token));
@@ -199,10 +203,13 @@ async function mcp(req, res, url) {
   if (reason) {
     const status = reason === "expired" ? expiredStatus : 401;
     stats.mcp_401++;
-    ev("mcp_401", { reason, status, token_fp: m ? fp(m[1]) : null, methods });
+    const exp = reason === "expired" ? { expired_s_ago: now() - rec.exp, refresh_issued: !!rec.refresh_issued } : {};
+    if (reason === "expired") stats.expired_401++;
+    ev("mcp_401", { reason, status, token_fp: m ? fp(m[1]) : null, methods, ...exp });
     const headers = {};
     if (status === 401 || status === 403) {
-      headers["WWW-Authenticate"] = `Bearer resource_metadata="${rm}"${m ? ', error="invalid_token"' : ""}`;
+      const desc = NO_REFRESH && reason === "expired" ? ', error_description="The access token expired"' : "";
+      headers["WWW-Authenticate"] = `Bearer resource_metadata="${rm}"${m ? ', error="invalid_token"' : ""}${desc}`;
     }
     if (status === 429) headers["Retry-After"] = "1";
     return send(res, status, { error: "invalid_token", error_description: reason }, headers);
@@ -226,7 +233,7 @@ function control(req, res, url) {
     reuse_revokes_family: REUSE_REVOKES_FAMILY, refresh_error: refreshErrorStatus,
     refresh_fails_left: Number.isFinite(refreshFailsLeft) ? refreshFailsLeft : "inf",
     expired_status: expiredStatus, access_tokens: access.size, refresh_tokens: refresh.size,
-    stats, clients: clients.size, now: new Date().toISOString(),
+    stats, clients: clients.size, last_registration: lastRegistration, now: new Date().toISOString(),
   });
   if (url.pathname === "/_test/revoke") { gen++; stats.revokes++; saveRefreshStore(); ev("revoke", { gen }); return send(res, 200, { revoked: true, gen }); }
   if (url.pathname === "/_test/revoke-latest-family") {
@@ -260,17 +267,29 @@ const server = http.createServer(async (req, res) => {
     const p = url.pathname;
     if (p === "/mcp") return await mcp(req, res, url);
     if (p.startsWith("/_test/")) return control(req, res, url);
-    if (p.startsWith("/.well-known/oauth-protected-resource")) return send(res, 200, { resource: `${BASE}/mcp`, authorization_servers: [BASE], bearer_methods_supported: ["header"], scopes_supported: ["mcp"] });
-    if (p.startsWith("/.well-known/oauth-authorization-server") || p.startsWith("/.well-known/openid-configuration")) return send(res, 200, {
-      issuer: BASE, authorization_endpoint: `${BASE}/authorize`, token_endpoint: `${BASE}/token`, registration_endpoint: `${BASE}/register`,
-      response_types_supported: ["code"], grant_types_supported: NO_REFRESH ? ["authorization_code"] : ["authorization_code", "refresh_token"], code_challenge_methods_supported: ["S256"],
-      token_endpoint_auth_methods_supported: ["none"], scopes_supported: ["mcp"] });
+    if (p.startsWith("/.well-known/oauth-protected-resource")) {
+      stats.discovery_served++; ev("discovery_served", { kind: "protected_resource", path: p });
+      return send(res, 200, { resource: `${BASE}/mcp`, authorization_servers: [BASE], bearer_methods_supported: ["header"], scopes_supported: ["mcp"] });
+    }
+    if (p.startsWith("/.well-known/oauth-authorization-server") || p.startsWith("/.well-known/openid-configuration")) {
+      stats.discovery_served++; ev("discovery_served", { kind: "authorization_server", path: p, grant_types_supported: GRANT_TYPES });
+      return send(res, 200, {
+        issuer: BASE, authorization_endpoint: `${BASE}/authorize`, token_endpoint: `${BASE}/token`, registration_endpoint: `${BASE}/register`,
+        response_types_supported: ["code"], grant_types_supported: GRANT_TYPES, code_challenge_methods_supported: ["S256"],
+        token_endpoint_auth_methods_supported: ["none"], scopes_supported: ["mcp"] });
+    }
     if (p === "/register" && req.method === "POST") {
       const b = JSON.parse((await readBody(req)).toString() || "{}");
       const id = "ssi_" + rnd(9);
       clients.set(id, { redirect_uris: b.redirect_uris || [], name: b.client_name });
-      stats.registered++; ev("client_registered", { client_id: id, name: b.client_name, redirect_uris: b.redirect_uris });
-      return send(res, 201, { client_id: id, client_id_issued_at: now(), redirect_uris: b.redirect_uris, token_endpoint_auth_method: "none", grant_types: NO_REFRESH ? ["authorization_code"] : ["authorization_code", "refresh_token"], response_types: ["code"], client_name: b.client_name });
+      // What the client asked for: grant type names and the scope string only (a DCR body for auth method "none" has no secrets).
+      lastRegistration = {
+        requested_grant_types: Array.isArray(b.grant_types) ? b.grant_types.map(String).slice(0, 10) : null,
+        requested_scope: typeof b.scope === "string" ? b.scope.slice(0, 200) : null,
+        registered_grant_types: GRANT_TYPES,
+      };
+      stats.registered++; ev("client_registered", { client_id: id, name: b.client_name, redirect_uris: b.redirect_uris, ...lastRegistration });
+      return send(res, 201, { client_id: id, client_id_issued_at: now(), redirect_uris: b.redirect_uris, token_endpoint_auth_method: "none", grant_types: GRANT_TYPES, response_types: ["code"], client_name: b.client_name });
     }
     if (p === "/authorize") {
       const q = url.searchParams, c = clients.get(q.get("client_id"));
@@ -281,7 +300,7 @@ const server = http.createServer(async (req, res) => {
       if (denySignIn || !autoApprove) { back.searchParams.set("error", "access_denied"); ev("authorize_denied"); return send(res, 302, null, { Location: back.href }); }
       const code = rnd(24);
       codes.set(sha(code), { client_id: q.get("client_id"), redirect_uri: q.get("redirect_uri"), challenge: q.get("code_challenge"), exp: now() + 60, gen });
-      stats.codes++; ev("authorize_approved", { client_id: q.get("client_id") });
+      stats.codes++; ev("authorize_approved", { client_id: q.get("client_id"), requested_scope: (q.get("scope") || "").slice(0, 200) || null });
       back.searchParams.set("code", code);
       return send(res, 302, null, { Location: back.href });
     }

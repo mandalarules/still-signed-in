@@ -20,6 +20,7 @@ CASES = [
     ("I", "Server does not rotate the refresh token"),
     ("J", "Expiry signaled as HTTP 403"),
     ("K", "Sleep / wake mid-refresh"),
+    ("L", "No refresh token issued, 120 s honest lifetime (explicit auth-required message)"),
 ]
 UNTESTED_CLIENTS = [
     ("Cursor", "Not signed in tonight; would need Anthony at a computer."),
@@ -70,7 +71,7 @@ def ingest(rows):
             # Official scored runs are run1/run2/run3. "extra" and "natural" variants are notes, not the 3/3 set.
             if "extra" in src or "natural" in src:
                 continue
-            if d.get("outcome") == "SETUP_FAILED":
+            if d.get("outcome") == "SETUP_FAILED" or d.get("invalid_run"):
                 continue
             add(client, d["case"], d.get("passed"), date, ver, src, d.get("outcome") or "", d.get("evidence") or "")
             continue
@@ -179,6 +180,7 @@ def build():
     lines.append("- Case details and what a correct client should do: `docs/failure-cases.md`.")
     lines.append("- Case D here scores whether the client *says* sign-in is needed (or starts one) after a global revoke. The earlier v1 step 7 only scored whether one explicit re-sign-in recovered it, which both clients passed, so the two are different tests.")
     lines.append("- Case J (403 instead of 401) breaks the spec, so a clear \"sign in again\" message without refreshing is a soft fail; a vanished tool with status still logged in is the worse kind.")
+    lines.append("- Case L vs A: both servers issue no refresh token. A asks \"does the client notice at all\" (60 s token). L asks \"does it say clearly that sign-in is required, and what did it record about the missing refresh token\" (120 s token, stricter wording check). A run where the token still worked after expiry is marked invalid and not scored.")
     lines.append("- Claude Code updated from 2.1.334 to 2.1.335 on Dec 2 at 11:28 PM ET; the table shows the newest version's runs.")
     # per-case evidence for tested clients
     lines.append("")

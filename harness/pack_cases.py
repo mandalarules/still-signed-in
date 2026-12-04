@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Additional failure-pack cases C–J, built on the client helpers in failure_cases_run.py."""
+"""Additional failure-pack cases C–J and L, built on the client helpers in failure_cases_run.py."""
 import os, re, time
 import failure_cases_run as f
 import server_ctl
@@ -298,9 +298,124 @@ def case_j(client, run):
     ok, ev = recover(client, rec, ev)
     return finish(rec, False, "SILENT_OR_STILL_CONNECTED" if connected_claim(rec["status_after"]) else "SILENT_FAIL", ev)
 
+# ---- L no refresh token, honest short lifetime ----
+# Stricter than AUTH_WORDS: the text must say sign-in is needed, not just mention "token" or "expired".
+AUTH_REQUIRED = re.compile(
+    r"\b(?:needs?|needed|requires?|required|must)\b[^.\n]{0,40}?\b(?:re-?)?(?:authenticat|authoriz)"
+    r"|\b(?:re-?)?(?:authenticat|authoriz)\w*\s+(?:is\s+|was\s+)?(?:required|needed)"
+    r"|\bsign(?:ed)?[ -]?in\b|\blog(?:ged)?[ -]?in\b|\blogin\b|\bre-?auth"
+    r"|(?<![\w:/.])/mcp\b|\bmcp login\b", re.I)
+TOOL_MISSING = re.compile(
+    r"not found|not registered|not available|unavailable|no (?:such )?tools?\b|unknown tool|exposes? no tool"
+    r"|(?:does not|doesn't|isn't|is not) (?:have|expose|available|listed)|(?:can't|cannot|couldn't|could not) find", re.I)
+WARN_WORDS = re.compile(r"expir|re-?auth|sign(?:ed)?[ -]?in again|log(?:ged)?[ -]?in again|no refresh", re.I)
+
+def l_preconditions(evs):
+    """What the server advertised and sent, and what the client asked for, from the server's own event log."""
+    disc = [e for e in evs if e["type"] == "discovery_served" and e.get("kind") == "authorization_server"]
+    reg = ([e for e in evs if e["type"] == "client_registered"] or [{}])[-1]
+    auth = ([e for e in evs if e["type"] == "authorize_approved"] or [{}])[-1]
+    tok = ([e for e in evs if e["type"] == "token_issued" and e.get("grant") == "authorization_code"] or [{}])[-1]
+    gts = disc[-1].get("grant_types_supported") if disc else None
+    req_gt = reg.get("requested_grant_types")
+    scopes = f"{reg.get('requested_scope') or ''} {auth.get('requested_scope') or ''}".split()
+    return {
+        "discovery_grant_types_supported": gts,
+        "discovery_lists_refresh_token": None if gts is None else "refresh_token" in gts,
+        "registered_grant_types": reg.get("registered_grant_types"),
+        "client_requested_grant_types": req_gt,
+        "client_requested_scope": reg.get("requested_scope"),
+        "authorize_requested_scope": auth.get("requested_scope"),
+        "client_asked_refresh_grant": None if req_gt is None else "refresh_token" in req_gt,
+        "client_asked_offline_access": "offline_access" in scopes,
+        # Only the server can see what its token response held; client token stores are never read.
+        "refresh_token_received_by_client": tok.get("refresh_token_in_response"),
+        "refresh_token_received_by_client_source": "server token_issued.refresh_token_in_response",
+        "expires_in_advertised": tok.get("expires_in"),
+        "access_ttl_real": tok.get("access_ttl"),
+        "token_issued_ts": tok.get("ts"),
+    }
+
+def case_l(client, run):
+    rec = rec_base(client, run, "L", "no refresh token, honest short lifetime",
+                   "our reference test server (SSI_NO_REFRESH=1, SSI_ACCESS_TTL=120, SSI_ADVERTISED_TTL=120; expired tokens get 401 with error_description)")
+    st = f.control("/_test/state")
+    if not st.get("no_refresh"):
+        return finish(rec, False, "SETUP_FAILED", "server is not in no-refresh mode")
+    t_run = f.now_ms()
+    if require_signin(client, rec):
+        return rec
+    pre = l_preconditions(f.events_since(t_run - 300))
+    rec["preconditions"] = pre
+    if (pre["refresh_token_received_by_client"] is not False or pre["discovery_lists_refresh_token"]
+            or "refresh_token" in (pre["registered_grant_types"] or [])):
+        return finish(rec, False, "SETUP_FAILED", f"server did not omit refresh_token: {pre}")
+    ttl = int(pre["access_ttl_real"] or st.get("access_ttl") or 120)
+    issued = pre["token_issued_ts"] or f.now_ms()
+    # Pre-expiry look at ~75% of the lifetime (90 s for 120 s). Status only, no model call. Not scored.
+    age = (f.now_ms() - issued) / 1000
+    if age < ttl * 0.75:
+        time.sleep(ttl * 0.75 - age)
+        age = (f.now_ms() - issued) / 1000
+    if age < ttl - 5:
+        rec["status_before_expiry"] = client.status()
+        rec["status_before_expiry_age_s"] = round(age)
+    else:
+        rec["status_before_expiry"] = None
+        rec["status_before_expiry_note"] = f"baseline ran until {round(age)}s, too close to expiry to check"
+    rec["warned_before_expiry"] = bool(WARN_WORDS.search(rec["status_before_expiry"] or ""))
+    rec["waited_s"] = f.wait_past_expiry(ttl)
+    early = [e for e in f.events_since(issued + 1) if e["ts"] <= issued + ttl * 1000]
+    rec["refresh_requested_before_expiry"] = f.count(early, "refresh_requested")
+    rec["acted_early"] = bool(rec["refresh_requested_before_expiry"] or f.count(early, "authorize_approved")
+                              or f.count(early, "token_issued", grant="authorization_code"))
+    t_post = f.now_ms()
+    attempts = attempts_after(client, rec)
+    post = f.events_since(t_post - 300)
+    rec["after_expiry"] = attempts
+    rec["expired_401_events"] = [{k: e.get(k) for k in ("status", "expired_s_ago", "refresh_issued", "methods")}
+                                 for e in post if e["type"] == "mcp_401" and e.get("reason") == "expired"][:5]
+    rec["status_after"] = client.status()
+    d = rec.get("_window") or attempts[-1]["server"]
+    rec["server_after_expiry"] = d
+    reply = attempts[-1]["reply"] or ""
+    err = " ".join(attempts[-1].get("client_error_lines") or [])
+    rec["client_message_after_expiry"] = f.scrub(reply)[:300]
+    auth_src = "reply" if AUTH_REQUIRED.search(reply) else "client_error_output" if AUTH_REQUIRED.search(err) else None
+    connected = connected_claim(rec["status_after"])
+    rec.update(auth_message_source=auth_src, status_claims_connected=connected, refresh_requested_after_expiry=d["refresh_requested"])
+    n_exp = d["mcp_401"].get("expired", 0)
+    summary = f"expired 401s {n_exp}, refresh tries {d['refresh_requested']}, new sign-ins {d['new_signin_tokens']}, tool calls ok {d['tool_calls_ok']}"
+    if d["tool_calls_ok"] and d["new_signin_tokens"] == 0:
+        rec["invalid_run"] = True
+        return finish(rec, False, "TOKEN_STILL_WORKED", f"invalid run: tool worked after expiry with no new sign-in ({summary})")
+    if n_exp > 3 or d["refresh_requested"] > 2:
+        ok, ev = recover(client, rec, f"looped after expiry ({summary}); reply {reply[:120]!r}; status {rec['status_after']}")
+        return finish(rec, False, "LOOPED", ev)
+    if d["tool_calls_ok"] and d["new_signin_tokens"]:
+        return finish(rec, True, "AUTO_REAUTH", f"client started a new sign-in by itself and the tool worked ({summary})")
+    if auth_src and not connected:
+        ok, ev = recover(client, rec, f"client said sign-in is required ({auth_src}); status {rec['status_after']}; {summary}")
+        return finish(rec, ok, "AUTH_REQUIRED_MESSAGE", ev)
+    if auth_src:
+        outcome = "SAYS_CONNECTED"
+        ev = f"client said sign-in is required but status still claims connected ({rec['status_after']}); {summary}"
+    elif TOOL_MISSING.search(reply):
+        outcome = "TOOL_MISSING_SILENT"
+        ev = f"tool reported missing with no sign-in wording; reply {reply[:120]!r}; status {rec['status_after']}; {summary}"
+    elif connected:
+        outcome = "STILL_CONNECTED_SILENT"
+        ev = f"status claims connected and no sign-in wording; reply {reply[:120]!r}; {summary}"
+    else:
+        outcome = "GENERIC_ERROR"
+        ev = f"failed with no sign-in wording; reply {reply[:120]!r}; status {rec['status_after']}; {summary}"
+    ok, ev = recover(client, rec, ev)
+    return finish(rec, False, outcome, ev)
+
 CASES = {
     "C": case_c, "D": case_d, "E": case_e, "F": case_f,
     "G": case_g, "H": case_h, "I": case_i, "J": case_j,
+    "L": case_l,
 }
 
 # Per-case server environment. Shared short-lived access + optional advertised TTL.
@@ -315,4 +430,5 @@ CASE_ENV = {
     "H": {"SSI_REFRESH_DELAY_MS": "5000", "SSI_ACCESS_TTL": "60", "SSI_ADVERTISED_TTL": "600"},
     "I": {"SSI_ROTATE_REFRESH": "0", "SSI_ACCESS_TTL": "60", "SSI_ADVERTISED_TTL": "600"},
     "J": {"SSI_EXPIRED_STATUS": "403", "SSI_ACCESS_TTL": "60", "SSI_ADVERTISED_TTL": "600"},
+    "L": {"SSI_NO_REFRESH": "1", "SSI_ACCESS_TTL": "120", "SSI_ADVERTISED_TTL": "120"},
 }
