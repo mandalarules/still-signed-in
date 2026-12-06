@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Still Signed In: what happens when your agent's login expires</title>
+  <meta name="description" content="AI agents sign into apps on their own. When a login expires and the server handles it badly, the agent stops mid-job. Still Signed In tests the 7 moments where that happens.">
+  <link rel="canonical" href="https://stillsignedin.com/">
+  <meta property="og:url" content="https://stillsignedin.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Still Signed In: what happens when your agent's login expires">
+  <meta property="og:description" content="AI agents sign into apps on their own. When a login expires and the server handles it badly, the agent stops mid-job. Still Signed In tests the 7 moments where that happens.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="badge.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#proof">See what we tested</a>
+
+  <header class="hero" id="top">
+    <p class="mark">Still Signed In</p>
+    <h1>Your agent's login will expire. Then what?</h1>
+    <p class="sub">Agents sign into apps on their own. When a login expires or gets revoked and the server handles it badly, the agent quietly stops mid-job and someone has to sign it back in by hand. Still Signed In tests the 7 moments where that happens.</p>
+    <p class="actions"><a class="btn" href="#proof">See what we tested</a> <a class="btn" href="/scoreboard/">Client scoreboard</a></p>
+    <p class="hero-proof">On our original 7-step test, Claude Code and Codex both passed, 3 for 3. On the full A to L <a href="/scoreboard/">scoreboard</a>, Claude Code passes 9 of 11 cases and Codex passes 5 of 11.</p>
+  </header>
+
+  <main>
+    <section id="why" aria-labelledby="why-title">
+      <h2 id="why-title">Why this breaks</h2>
+      <p>An agent doesn't sit at a login screen. It signs in once and gets to work. Logins are built to expire, so sooner or later the agent's does, usually right in the middle of something. If the server answers the right way, the agent refreshes and keeps going and nobody ever notices. If it doesn't, the agent errors out or just stalls, and the job sits there until a person catches it and signs it back in. Odds are nobody calls that a login bug. They just decide your tool is flaky.</p>
+    </section>
+
+    <section id="who" aria-labelledby="who-title">
+      <h2 id="who-title">Who it's for</h2>
+      <p>People building MCP servers and agent tools who'd rather find this before their users do.</p>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <p>You run it on your machine. It starts a test copy of an OAuth MCP server, cuts logins down to two minutes, and gives you a switch that can kill them. Then it puts a real coding agent through the 7 moments a login can go wrong:</p>
+      <ol>
+        <li>Add the server. Someone connects your app.</li>
+        <li>Sign in. The first login.</li>
+        <li>Call a tool. The agent does real work.</li>
+        <li>Restart the client. The laptop closes, the app updates.</li>
+        <li>Call a tool again. Does it pick up where it left off?</li>
+        <li>Let the login expire and refresh. The one that hits mid-job.</li>
+        <li>Revoke and sign back in. Someone pulls access, then grants it again.</li>
+      </ol>
+      <p>A step only counts as a pass at 3 out of 3 runs. The kit clicks the approve button on sign-in so a run can finish on its own. Everything else is the real agent doing the real login flow.</p>
+    </section>
+
+    <section id="proof" aria-labelledby="proof-title">
+      <p class="mark">The proof</p>
+      <h2 id="proof-title" class="section-lead">The basics pass. The edge cases split the agents.</h2>
+      <p>We went looking for the break in the agents first. Here's what Claude Code and Codex did on the original 7-step test on December 2, 2026, with logins set to expire after two minutes. Both passed.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Step</th>
+              <th scope="col">Claude Code 2.1.334</th>
+              <th scope="col">Codex CLI 0.172.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1. Add the server</th><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">2. Sign in</th><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">3. Call a tool</th><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">4. Restart the client</th><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">5. Call a tool again</th><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">6. Expiry and refresh</th><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">7. Revoke and sign back in</th><td>3/3</td><td>3/3</td></tr>
+            <tr class="full"><th scope="row">Full pass</th><td>3/3</td><td>3/3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Then we made the server lie. It told both agents their login was good for 10 minutes and killed it after 60 seconds, which is the kind of thing a buggy server does. Both got turned away, refreshed on their own, and finished the call, 3 out of 3 times each, with no false failures.</p>
+      <p>We also restarted the test server in the middle of a session, which wiped its logins. Both agents refreshed and kept going. That was one run each, not a 3/3.</p>
+      <p>Then we ran 12 harder cases, A to L, on December 2 and 3. Things like no refresh token, two windows refreshing at once, and a slow refresh. Claude Code passed 9 of the 11 it ran. Codex passed 5 of 11. Case K (sleep and wake) is not run yet. See every case on the <a href="/scoreboard/">client scoreboard</a>.</p>
+      <p>All of this is our own test server, a standard OAuth sign-in server we run ourselves. It doesn't say anything about anyone else's MCP server.</p>
+      <p class="badge-wrap">
+        <img src="badge.svg" alt="Still Signed In results for December 2, 2026: Claude Code 3 of 3, Codex 3 of 3, plus early-expiry recovery on both.">
+      </p>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Install</h2>
+      <p>The repo: <a href="https://github.com/mandalarules/still-signed-in">https://github.com/mandalarules/still-signed-in</a></p>
+      <p>Add it as a skill your coding agent can run:</p>
+      <pre><code>npx skills add mandalarules/still-signed-in</code></pre>
+      <p>In Claude Code, you can also add it from the plugin marketplace:</p>
+      <pre><code>/plugin marketplace add mandalarules/still-signed-in</code></pre>
+      <p>It's on <a href="https://www.skills.sh/mandalarules/still-signed-in">skills.sh</a>. Today it runs against our test server, so you can see exactly what a server that gets this right looks like. The badge only shows what actually ran: the date and the 3/3 counts.</p>
+    </section>
+
+    <section id="next" aria-labelledby="next-title">
+      <h2 id="next-title">What's next</h2>
+      <p>Pointing it at your own MCP server is coming next. Until that ships, this isn't a test of anyone else's server.</p>
+      <p>The A to L <a href="/scoreboard/">scoreboard</a> is live. Only Claude Code and Codex have dated runs on it. Other apps show as not tested until they have a 3-run result.</p>
+      <p>After that, more agents go on the board. Each one gets its own dated result, including if it doesn't go 3 for 3.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by <a href="https://mandalarules.com">Anthony Mandala</a>. <a href="/privacy">Privacy</a></p>
+  </footer>
+</body>
+</html>

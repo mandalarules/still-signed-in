@@ -1,0 +1,13 @@
+# Local draft and (if approved) a brand-new Netlify site only.
+# Do not attach this publish directory to any existing site.
+
+[build]
+  publish = "."
+  command = "true"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

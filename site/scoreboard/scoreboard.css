@@ -1,0 +1,223 @@
+/* Visual design and tokens from Whiterose's bake-off entry.
+   Layout of the results themselves stays Elliot's: one table per case,
+   letter jump links, stacked cards on a phone (no sideways swipe). */
+:root {
+  color-scheme: light;
+  --bg: #fbfbf8; --fg: #1b1d1f; --muted: #5b6168; --line: #d9dcd6; --card: #ffffff;
+  --pass-bg: #e3f3e6; --pass-fg: #165c2a; --pass-bd: #2f8a48;
+  --fail-bg: #fbe5e3; --fail-fg: #8a1c14; --fail-bd: #c2392d;
+  --unt-fg: #4f555c; --unt-bd: #8b9198;
+  --accent: #1f4f8a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #141618; --fg: #eceeea; --muted: #a4abb2; --line: #33383d; --card: #1c1f22;
+    --pass-bg: #163222; --pass-fg: #9fe0b0; --pass-bd: #4fb36b;
+    --fail-bg: #3a1a17; --fail-fg: #ffb3aa; --fail-bd: #e0675b;
+    --unt-fg: #b8bec4; --unt-bd: #7c838a;
+    --accent: #8db8f0;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+code { font: .85em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 2rem; }
+main { padding-bottom: 0; }
+footer { margin-top: 2rem; padding-bottom: 2rem; }
+
+.kicker {
+  margin: 0;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-size: .8rem;
+}
+h1 { margin: .2rem 0 .5rem; font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.3rem; margin: 2rem 0 .6rem; }
+h3 { font-size: 1.05rem; }
+.lede { max-width: 44rem; color: var(--muted); }
+.coverage { color: var(--muted); font-size: .9rem; margin-top: .75rem; }
+.coverage strong { color: var(--fg); }
+.sub { color: var(--muted); font-size: .9rem; }
+
+.rules {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: .2rem 1rem .6rem;
+  margin-top: 1.5rem;
+}
+.rules h2 { margin-top: .8rem; font-size: 1.1rem; }
+.rules ul { padding-left: 1.2rem; margin: .4rem 0; }
+.rules li { margin: .3rem 0; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.4rem;
+  margin-top: 1.2rem;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.legend .item { display: inline-flex; align-items: center; gap: .4rem; }
+
+.summary {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: .5rem;
+}
+.summary li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .6rem .8rem;
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+}
+.summary li.untested-client { border-style: dashed; background: transparent; }
+.summary span { color: var(--muted); font-size: .9rem; }
+
+/* Status badges: word + shape, so color is never the only signal.
+   Icons are CSS ::before so Elliot's checker still sees only PASS/FAIL/UNTESTED. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  font-weight: 700;
+  font-size: .78rem;
+  letter-spacing: .03em;
+  padding: .1rem .45rem;
+  border-radius: 999px;
+  border: 2px solid;
+  white-space: nowrap;
+}
+.status-pass { background: var(--pass-bg); color: var(--pass-fg); border-color: var(--pass-bd); }
+.status-fail { background: var(--fail-bg); color: var(--fail-fg); border-color: var(--fail-bd); border-radius: 3px; }
+.status-untested {
+  background: transparent;
+  color: var(--unt-fg);
+  border-color: var(--unt-bd);
+  border-style: dashed;
+  font-weight: 600;
+}
+.status-pass::before { content: "✓"; }
+.status-fail::before { content: "✕"; }
+.status-untested::before { content: "–"; }
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+.section-heading h2 { margin-bottom: 0; }
+.section-heading p { color: var(--muted); max-width: 52ch; }
+
+.case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 1rem 0 1.25rem;
+}
+.case-nav a {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  min-block-size: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--accent);
+  font: 700 .95rem ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-decoration: none;
+}
+.case-nav a:hover, .case-nav a:focus-visible { background: var(--pass-bg); }
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.case {
+  display: grid;
+  grid-template-rows: auto auto;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  scroll-margin-top: 1rem;
+}
+.case:target { outline: 2px solid var(--accent); }
+.case-intro { padding: .8rem 1rem .4rem; }
+.case-intro p { color: var(--muted); margin-top: .4rem; }
+
+h3 {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  margin: 0;
+}
+.case-letter {
+  flex: 0 0 1.6rem;
+  text-align: center;
+  font: 800 .95rem ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  line-height: 1.32;
+}
+th, td {
+  padding: .46rem .8rem;
+  text-align: left;
+  border-block-start: 1px solid var(--line);
+  vertical-align: top;
+}
+thead th { color: var(--muted); font-size: .79rem; font-weight: 600; }
+tbody th { width: 36%; font-weight: 650; overflow-wrap: anywhere; }
+tbody td:nth-child(2) { width: 25%; }
+.run { color: var(--muted); overflow-wrap: anywhere; }
+.run time, .count { display: block; font-variant-numeric: tabular-nums; }
+.count { color: var(--muted); margin-block-start: .15rem; font-weight: 700; }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  h1 { font-size: 1.6rem; }
+  .cases { grid-template-columns: minmax(0, 1fr); }
+}
