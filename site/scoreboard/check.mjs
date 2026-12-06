@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
+const css0 = () => readFileSync(new URL('./scoreboard.css', import.meta.url), 'utf8');
 import assert from 'node:assert/strict';
-import { isPartial, loadScoreboard, renderBadge, renderScoreboard, sharedUntested, summarize } from './build.mjs';
+import { caseTitle, isPartial, loadScoreboard, renderBadge, renderScoreboard, sharedUntested, summarize, textWidth } from './build.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const scores = JSON.parse(read('../../results/scoreboard.json'));
@@ -99,6 +100,33 @@ try {
   for (const phrase of ['Needs Anthony', 'at the Mini', 'hangs after sign-in']) {
     assert.ok(!html.includes(phrase), `Internal phrase on the public page: ${phrase}`);
   }
+
+  // Case headings: Joanna's line from checks.json where one exists, else the data name.
+  const lines = new Map(JSON.parse(read('../home/checks.json')).map(({ case: id, text }) => [id, text]));
+  const headings = [...html.matchAll(/<h3 id="title-([^"]+)"><span class="case-letter">[^<]*<\/span><span>([^<]*)<\/span><\/h3>/g)];
+  assert.deepEqual(headings.map(([, id]) => decode(id)), scores.cases.map(({ id }) => id), 'Case headings are missing or reordered.');
+  for (const [, id, text] of headings) {
+    const item = scores.cases.find(c => c.id === decode(id));
+    assert.equal(decode(text), lines.get(item.id) ?? item.name, `Case ${item.id} heading`);
+    assert.equal(caseTitle(item), lines.get(item.id) ?? item.name, `Case ${item.id} title map`);
+  }
+  for (const id of lines.keys()) assert.ok(scores.cases.some(c => c.id === id), `checks.json case ${id} is not in scoreboard.json`);
+  const k = scores.cases.find(({ id }) => id === 'K');
+  if (k && !lines.has('K')) assert.equal(decode(headings.find(([, id]) => id === 'K')[2]), k.name, 'Case K keeps its data name');
+
+  // Badge width grows with the label, and a longer score like 10/11 still fits.
+  const badge = read('../badge.svg');
+  const widthOf = svg => Number(svg.match(/^<svg[^>]* width="(\d+)"/)[1]);
+  const label = badge.match(/<text x="\d+" y="15">([^<]*)<\/text><\/g>/)[1];
+  assert.ok(widthOf(badge) >= Math.ceil(textWidth('Still Signed In')) + Math.ceil(textWidth(decode(label))) + 40, 'Badge is narrower than its text.');
+  const wider = renderBadge(summary.map(row => row.client === 'Claude Code' ? { ...row, passed: 10, total: 11 } : row));
+  assert.ok(widthOf(wider) > widthOf(badge), 'Badge width must grow when the score text grows.');
+
+  // Privacy canonical and og:url keep the trailing slash.
+  const privacy = read('../privacy/index.html');
+  assert.ok(privacy.includes('<link rel="canonical" href="https://stillsignedin.com/privacy/">'), 'Privacy canonical needs the trailing slash.');
+  assert.ok(privacy.includes('<meta property="og:url" content="https://stillsignedin.com/privacy/">'), 'Privacy og:url needs the trailing slash.');
+  assert.doesNotMatch(css0(), /\.client-reason/, 'Unused .client-reason CSS is back.');
 
   // Case jump links must each land on a case section.
   const navIds = [...html.matchAll(/<a href="#case-([^"]+)"/g)].map(([, id]) => decode(id));

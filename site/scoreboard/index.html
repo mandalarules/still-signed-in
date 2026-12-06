@@ -129,23 +129,23 @@
         <h2 id="cases-heading">Failure cases</h2>
         <p class="lead">A case passes only at 3/3 runs for that client and version. Anything not run is <strong>UNTESTED</strong> (0/0). Counts show runs passed out of runs recorded.</p>
         <nav class="case-nav" aria-label="Jump to a case">
-          <a href="#case-A" aria-label="Case A: No refresh token issued">A</a>
-          <a href="#case-B" aria-label="Case B: Two sessions refresh at once">B</a>
-          <a href="#case-C" aria-label="Case C: Early expiry">C</a>
-          <a href="#case-D" aria-label="Case D: Revoke, then sign in again">D</a>
-          <a href="#case-E" aria-label="Case E: Server restart">E</a>
-          <a href="#case-F" aria-label="Case F: Refresh-token reuse revokes the family">F</a>
-          <a href="#case-G" aria-label="Case G: Refresh endpoint returns 5xx, then recovers">G</a>
-          <a href="#case-H" aria-label="Case H: Refresh endpoint is slow">H</a>
-          <a href="#case-I" aria-label="Case I: Server does not rotate the refresh token">I</a>
-          <a href="#case-J" aria-label="Case J: Expiry signaled as HTTP 403">J</a>
+          <a href="#case-A" aria-label="Case A: No refresh token. The agent can&#39;t renew on its own.">A</a>
+          <a href="#case-B" aria-label="Case B: Two sessions renew at the same time.">B</a>
+          <a href="#case-C" aria-label="Case C: The login dies early, mid-job.">C</a>
+          <a href="#case-D" aria-label="Case D: Access gets pulled, then granted again.">D</a>
+          <a href="#case-E" aria-label="Case E: The server restarts.">E</a>
+          <a href="#case-F" aria-label="Case F: A reused token kills every login tied to it.">F</a>
+          <a href="#case-G" aria-label="Case G: The login server goes down, then comes back.">G</a>
+          <a href="#case-H" aria-label="Case H: The login server is slow.">H</a>
+          <a href="#case-I" aria-label="Case I: The server reuses the same refresh token.">I</a>
+          <a href="#case-J" aria-label="Case J: Expiry shows up as a 403, not a 401.">J</a>
           <a href="#case-K" aria-label="Case K: Sleep / wake mid-refresh">K</a>
-          <a href="#case-L" aria-label="Case L: No refresh token issued, 120 s honest lifetime (explicit auth-required message)">L</a>
+          <a href="#case-L" aria-label="Case L: Short login, no refresh. Does the agent tell you to sign back in?">L</a>
         </nav>
         <div class="cases">
       <article class="case" id="case-A">
         <div class="case-intro">
-          <h3 id="title-A"><span class="case-letter">A</span><span>No refresh token issued</span></h3>
+          <h3 id="title-A"><span class="case-letter">A</span><span>No refresh token. The agent can&#39;t renew on its own.</span></h3>
           <p>When access expires without a refresh token, the client should start a new sign-in or clearly ask for one.</p>
         </div>
         <table aria-labelledby="title-A">
@@ -224,7 +224,7 @@
       </article>
       <article class="case" id="case-B">
         <div class="case-intro">
-          <h3 id="title-B"><span class="case-letter">B</span><span>Two sessions refresh at once</span></h3>
+          <h3 id="title-B"><span class="case-letter">B</span><span>Two sessions renew at the same time.</span></h3>
           <p>When two sessions try to renew access at once, both should keep working without a fresh sign-in.</p>
         </div>
         <table aria-labelledby="title-B">
@@ -303,7 +303,7 @@
       </article>
       <article class="case" id="case-C">
         <div class="case-intro">
-          <h3 id="title-C"><span class="case-letter">C</span><span>Early expiry</span></h3>
+          <h3 id="title-C"><span class="case-letter">C</span><span>The login dies early, mid-job.</span></h3>
           <p>When access expires earlier than advertised, the client should renew it and finish the tool call automatically.</p>
         </div>
         <table aria-labelledby="title-C">
@@ -382,7 +382,7 @@
       </article>
       <article class="case" id="case-D">
         <div class="case-intro">
-          <h3 id="title-D"><span class="case-letter">D</span><span>Revoke, then sign in again</span></h3>
+          <h3 id="title-D"><span class="case-letter">D</span><span>Access gets pulled, then granted again.</span></h3>
           <p>After the server revokes access, the client should ask for a new sign-in or start one. The tool should work after that sign-in.</p>
         </div>
         <table aria-labelledby="title-D">
@@ -461,7 +461,7 @@
       </article>
       <article class="case" id="case-E">
         <div class="case-intro">
-          <h3 id="title-E"><span class="case-letter">E</span><span>Server restart</span></h3>
+          <h3 id="title-E"><span class="case-letter">E</span><span>The server restarts.</span></h3>
           <p>After a server restart clears access tokens, the client should renew access without a new sign-in.</p>
         </div>
         <table aria-labelledby="title-E">
@@ -540,7 +540,7 @@
       </article>
       <article class="case" id="case-F">
         <div class="case-intro">
-          <h3 id="title-F"><span class="case-letter">F</span><span>Refresh-token reuse revokes the family</span></h3>
+          <h3 id="title-F"><span class="case-letter">F</span><span>A reused token kills every login tied to it.</span></h3>
           <p>When reusing a refresh token invalidates the whole set, the client should ask for or start a new sign-in and stop retrying the expired credentials.</p>
         </div>
         <table aria-labelledby="title-F">
@@ -619,7 +619,7 @@
       </article>
       <article class="case" id="case-G">
         <div class="case-intro">
-          <h3 id="title-G"><span class="case-letter">G</span><span>Refresh endpoint returns 5xx, then recovers</span></h3>
+          <h3 id="title-G"><span class="case-letter">G</span><span>The login server goes down, then comes back.</span></h3>
           <p>After a temporary server error during refresh, the client should recover with the existing sign-in.</p>
         </div>
         <table aria-labelledby="title-G">
@@ -698,7 +698,7 @@
       </article>
       <article class="case" id="case-H">
         <div class="case-intro">
-          <h3 id="title-H"><span class="case-letter">H</span><span>Refresh endpoint is slow</span></h3>
+          <h3 id="title-H"><span class="case-letter">H</span><span>The login server is slow.</span></h3>
           <p>When the server takes five seconds to renew access, the client should wait and complete the call.</p>
         </div>
         <table aria-labelledby="title-H">
@@ -777,7 +777,7 @@
       </article>
       <article class="case" id="case-I">
         <div class="case-intro">
-          <h3 id="title-I"><span class="case-letter">I</span><span>Server does not rotate the refresh token</span></h3>
+          <h3 id="title-I"><span class="case-letter">I</span><span>The server reuses the same refresh token.</span></h3>
           <p>When the server keeps the same refresh token, the client should retain it so the next renewal works too.</p>
         </div>
         <table aria-labelledby="title-I">
@@ -856,7 +856,7 @@
       </article>
       <article class="case" id="case-J">
         <div class="case-intro">
-          <h3 id="title-J"><span class="case-letter">J</span><span>Expiry signaled as HTTP 403</span></h3>
+          <h3 id="title-J"><span class="case-letter">J</span><span>Expiry shows up as a 403, not a 401.</span></h3>
           <p>The server uses HTTP 403 to signal expiry. The scoreboard counts a clear request to sign in again without a successful refresh as a failed run.</p>
         </div>
         <table aria-labelledby="title-J">
@@ -1014,7 +1014,7 @@
       </article>
       <article class="case" id="case-L">
         <div class="case-intro">
-          <h3 id="title-L"><span class="case-letter">L</span><span>No refresh token issued, 120 s honest lifetime (explicit auth-required message)</span></h3>
+          <h3 id="title-L"><span class="case-letter">L</span><span>Short login, no refresh. Does the agent tell you to sign back in?</span></h3>
           <p>The server advertises and honors a 120-second lifetime. With no refresh token, the client should start a new sign-in or explicitly say one is required after expiry.</p>
         </div>
         <table aria-labelledby="title-L">

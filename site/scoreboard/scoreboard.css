@@ -95,7 +95,6 @@ code {
 
 .client-pills .status { min-width: 0; }
 
-.client-reason { color: var(--ink-soft); }
 
 /* Read this first */
 .rules ul:not(.legend) {

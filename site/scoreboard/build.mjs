@@ -3,6 +3,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const source = 'results/scoreboard.json';
+
+// Joanna's short case lines are the visible headings. A case without a line keeps its data name.
+const checks = JSON.parse(readFileSync(new URL('../home/checks.json', import.meta.url), 'utf8'));
+const caseTitles = new Map(checks.map(check => [check.case, check.text]));
+export const caseTitle = ({ id, name }) => caseTitles.get(id) ?? name;
 const snapshotHash = 'b5f82e7042ba866a23164b00f6ffc6119475fff85a90cddfd95ce109224375af';
 
 // Plain-English summaries of docs/failure-cases.md, keyed by the source case ID.
@@ -66,13 +71,14 @@ function renderRow(client, { status, passed, runs, version, date, public_note: n
 }
 
 function renderCase({ id, name }, rows) {
+  const title = caseTitle({ id, name });
   if (!Object.hasOwn(explanations, id)) {
     throw new Error(`Add a plain-English explanation from docs/failure-cases.md for case ${id}.`);
   }
   const caseId = escape(id);
   return `      <article class="case" id="case-${caseId}">
         <div class="case-intro">
-          <h3 id="title-${caseId}"><span class="case-letter">${caseId}</span><span>${escape(name)}</span></h3>
+          <h3 id="title-${caseId}"><span class="case-letter">${caseId}</span><span>${escape(title)}</span></h3>
           <p>${escape(explanations[id])}</p>
         </div>
         <table aria-labelledby="title-${caseId}">
@@ -121,6 +127,12 @@ function renderSummary(row, cases, shared) {
         </article>`;
 }
 
+// Rough Verdana 12px advance widths, so the badge grows with its label (a score like 10/11 never clips).
+// Unknown characters use the widest common glyph so the estimate errs wide.
+const GLYPH = { ' ': 4.2, '/': 5.1, '·': 4.8, '.': 4.8, i: 3.3, l: 3.3, I: 4.7, t: 4.7, f: 4.2, r: 5.1, j: 4.1 };
+export const textWidth = text => [...text].reduce((sum, char) =>
+  sum + (GLYPH[char] ?? (/[0-9a-z]/.test(char) ? 7.7 : 8.8)), 0);
+
 export function renderBadge(summary) {
   const pick = name => summary.find(({ client }) => client === name);
   const parts = ['Claude Code', 'Codex'].map(name => {
@@ -130,7 +142,7 @@ export function renderBadge(summary) {
   });
   const left = 'Still Signed In';
   const right = parts.join(' · ');
-  const width = text => Math.ceil(text.length * 7.2) + 20;
+  const width = text => Math.ceil(textWidth(text)) + 20;
   const lw = width(left);
   const rw = width(right);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + rw}" height="22" role="img" aria-label="${escape(`${left}: ${right}`)}"><rect width="${lw}" height="22" fill="#E8C547"/><rect x="${lw}" width="${rw}" height="22" fill="#F4F0E6"/><rect x=".5" y=".5" width="${lw + rw - 1}" height="21" fill="none" stroke="#D4CFC3"/><g fill="#12141A" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12"><text x="10" y="15">${escape(left)}</text><text x="${lw + 10}" y="15">${escape(right)}</text></g></svg>\n`;
@@ -216,7 +228,7 @@ ${summary.map(row => renderSummary(row, cases, shared)).join('\n')}
         <h2 id="cases-heading">Failure cases</h2>
         <p class="lead">A case passes only at 3/3 runs for that client and version. Anything not run is <strong>UNTESTED</strong> (0/0). Counts show runs passed out of runs recorded.</p>
         <nav class="case-nav" aria-label="Jump to a case">
-          ${cases.map(({ id, name }) => `<a href="#case-${escape(id)}" aria-label="Case ${escape(id)}: ${escape(name)}">${escape(id)}</a>`).join('\n          ')}
+          ${cases.map(item => `<a href="#case-${escape(item.id)}" aria-label="Case ${escape(item.id)}: ${escape(caseTitle(item))}">${escape(item.id)}</a>`).join('\n          ')}
         </nav>
         <div class="cases">
 ${cases.map(item => renderCase(item, summary)).join('\n')}
