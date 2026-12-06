@@ -1,0 +1,65 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "C",
+  "case_name": "early expiry",
+  "client": "Goose desktop",
+  "client_slug": "goose-desktop",
+  "client_version": "1.61.1",
+  "run": 1,
+  "started": "2026-12-06T11:19:26-05:00",
+  "finished": "2026-12-06T11:21:15-05:00",
+  "server": "our reference test server on 127.0.0.1:8791; access token expired live with /_test/expire (refresh token kept); expired tokens return 401",
+  "variant": "live-expire",
+  "tag": "goose-desktop-C1",
+  "add": {
+    "ok": true,
+    "note": "Extension already added earlier: ssi-trial at http://127.0.0.1:8791/mcp"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "Prior observed sign-in at 11:17:48 AM ET issued an access token with a refresh token. Same chat reused; no new sign-in."
+  },
+  "baseline": {
+    "reply": "0 entries (observed sign-in tool call at 11:17:51 AM ET)",
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {},
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0
+    }
+  },
+  "waited_s": 0,
+  "after_expiry": [
+    {
+      "reply": "0 entries returned by the recommendation log tool: no recommendations have been logged",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "rotated": true
+      }
+    }
+  ],
+  "outcome": "AUTO_REFRESH",
+  "passed": true,
+  "evidence": "At 11:21:15 AM ET Goose called recommendation_log, got a 401 expired, requested a refresh, received a new rotated refresh-token grant, and the same tool call then returned mcp_ok. Anthony saw 0 entries. No new sign-in. A second mcp_ok tools/call arrived at 11:22:20 AM ET on the new token, still with no sign-in."
+}

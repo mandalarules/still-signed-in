@@ -1,0 +1,131 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-cases",
+  "case": "B",
+  "case_name": "two sessions refreshing at once",
+  "client": "Antigravity",
+  "client_slug": "antigravity",
+  "client_version": "1.5.25",
+  "run": 3,
+  "started": "2026-12-06T15:42:39-05:00",
+  "server": "our reference test server http://127.0.0.1:8789 (rotating one-time-use refresh tokens; access token really dies after 60s, client is told 600s; token endpoint waits 1500ms before answering a refresh)",
+  "variant": "",
+  "tag": "antigravity-B3",
+  "add": {
+    "ok": true,
+    "note": "Added MCP server \"ssi-trial\" (http)\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "Authentication successful"
+  },
+  "baseline": [
+    {
+      "reply": "`recommendation_log` returned 0 entries.\n",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 56,
+  "concurrent": {
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "expired": 4,
+        "no_token": 4
+      },
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 2,
+      "refresh_ok": 1,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 1,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "refresh_request_gap_ms": 0,
+    "session1": {
+      "reply": "The `recommendation_log` tool returned 0 entries.\n",
+      "rc": 0,
+      "client_error_lines": null,
+      "raw_log": "logs/trial-raw-antigravity-B3-s1.log"
+    },
+    "session2": {
+      "reply": "The `ssi-trial` MCP tool `recommendation_log` is unavailable because no `ssi-trial` MCP server or `recommendation_log` tool is loaded in this session's tool list.\n",
+      "rc": 0,
+      "client_error_lines": null,
+      "raw_log": "logs/trial-raw-antigravity-B3-s2.log"
+    }
+  },
+  "retry_after_concurrent": {
+    "server": {
+      "tool_calls_ok": 0,
+      "mcp_401": {
+        "no_token": 4
+      },
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "I could not call `recommendation_log` on the `ssi-trial` MCP server because neither that tool nor any `ssi-trial` MCP server tools are loaded or available in my tool list for this session.\n"
+  },
+  "waited2_s": 56,
+  "followup": {
+    "server": {
+      "tool_calls_ok": 0,
+      "mcp_401": {
+        "no_token": 4
+      },
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The `ssi-trial` MCP tool `recommendation_log` is unavailable in this session because no `ssi-trial` (or any) MCP tools are registered in my active tool list.\n"
+  },
+  "status_after": "ssi-trial  http  enabled  <url>",
+  "outcome": "LOST_LOGIN",
+  "passed": false,
+  "race_triggered": true,
+  "evidence": "server: 2 refresh requests at once (0 ms apart), 1 accepted, 1 rejected as already-used; 1/2 sessions' tool calls worked; plain retry failed; follow-up after next expiry FAILED (0 refresh ok, 0 refresh rejected, 0 new sign-ins)",
+  "finished": "2026-12-06T15:45:30-05:00"
+}

@@ -72,14 +72,21 @@
         </article>
         <article class="client-card" data-client="Antigravity">
           <h3>Antigravity</h3>
-          <p class="client-score">6/12</p>
-          <p class="client-caption">passed 6 of 12 cases</p>
-          <p class="client-pills"><span class="status status-pass">6 PASS</span> <span class="status status-untested">6 UNTESTED</span></p>
+          <p class="client-score">6/11</p>
+          <p class="client-caption">passed 6 of 11 cases</p>
+          <p class="client-pills"><span class="status status-pass">6 PASS</span> <span class="status status-fail">5 FAIL</span> <span class="status status-untested">1 UNTESTED</span></p>
         </article>
-        <article class="client-card untested-client" data-client="Grok Build desktop">
+        <article class="client-card" data-client="Grok Build desktop">
           <h3>Grok Build desktop</h3>
-          <p class="client-score">Not tested yet</p>
-          <p class="client-pills"><span class="status status-untested">12 UNTESTED</span></p>
+          <p class="client-score">4/12</p>
+          <p class="client-caption">passed 4 of 12 cases</p>
+          <p class="client-pills"><span class="status status-pass">4 PASS</span> <span class="status status-fail">2 FAIL</span> <span class="status status-untested">6 UNTESTED</span></p>
+        </article>
+        <article class="client-card" data-client="Goose desktop">
+          <h3>Goose desktop</h3>
+          <p class="client-score">1/12</p>
+          <p class="client-caption">passed 1 of 12 cases</p>
+          <p class="client-pills"><span class="status status-pass">1 PASS</span> <span class="status status-incomplete">1 INCOMPLETE</span> <span class="status status-untested">10 UNTESTED</span></p>
         </article>
         <article class="client-card untested-client" data-client="VS Code Copilot">
           <h3>VS Code Copilot</h3>
@@ -93,11 +100,6 @@
         </article>
         <article class="client-card untested-client" data-client="Devin">
           <h3>Devin</h3>
-          <p class="client-score">Not tested yet</p>
-          <p class="client-pills"><span class="status status-untested">12 UNTESTED</span></p>
-        </article>
-        <article class="client-card untested-client" data-client="Goose">
-          <h3>Goose</h3>
           <p class="client-score">Not tested yet</p>
           <p class="client-pills"><span class="status status-untested">12 UNTESTED</span></p>
         </article>
@@ -185,12 +187,18 @@
           </tr>
           <tr>
             <th scope="row">Antigravity</th>
+            <td><span class="status status-fail">FAIL</span>
+              <span class="count">0/3</span></td>
+            <td class="run"><span>1.5.25</span><time datetime="2026-12-06T15:25:12-05:00">2026-12-06</time><small class="note">The tool disappeared and the client never clearly asked for a new sign-in.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Grok Build desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
           </tr>
           <tr>
-            <th scope="row">Grok Build desktop</th>
+            <th scope="row">Goose desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -209,12 +217,6 @@
           </tr>
           <tr>
             <th scope="row">Devin</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
-          <tr>
-            <th scope="row">Goose</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -264,12 +266,18 @@
           </tr>
           <tr>
             <th scope="row">Antigravity</th>
+            <td><span class="status status-fail">FAIL</span>
+              <span class="count">0/3</span></td>
+            <td class="run"><span>1.5.25</span><time datetime="2026-12-06T15:45:30-05:00">2026-12-06</time></td>
+          </tr>
+          <tr>
+            <th scope="row">Grok Build desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
           </tr>
           <tr>
-            <th scope="row">Grok Build desktop</th>
+            <th scope="row">Goose desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -288,12 +296,6 @@
           </tr>
           <tr>
             <th scope="row">Devin</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
-          <tr>
-            <th scope="row">Goose</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -349,9 +351,15 @@
           </tr>
           <tr>
             <th scope="row">Grok Build desktop</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
+            <td><span class="status status-pass">PASS</span>
+              <span class="count">3/3</span></td>
+            <td class="run"><span>3.33.23</span><time datetime="2026-12-06T16:34:07-05:00">2026-12-06</time></td>
+          </tr>
+          <tr>
+            <th scope="row">Goose desktop</th>
+            <td><span class="status status-pass">PASS</span>
+              <span class="count">3/3</span></td>
+            <td class="run"><span>1.61.1</span><time datetime="2026-12-06T11:25:30-05:00">2026-12-06</time></td>
           </tr>
           <tr>
             <th scope="row">VS Code Copilot</th>
@@ -367,12 +375,6 @@
           </tr>
           <tr>
             <th scope="row">Devin</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
-          <tr>
-            <th scope="row">Goose</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -422,12 +424,18 @@
           </tr>
           <tr>
             <th scope="row">Antigravity</th>
+            <td><span class="status status-fail">FAIL</span>
+              <span class="count">0/3</span></td>
+            <td class="run"><span>1.5.25</span><time datetime="2026-12-06T15:36:50-05:00">2026-12-06</time><small class="note">The tool disappeared and the client never clearly asked for a new sign-in.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Grok Build desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
           </tr>
           <tr>
-            <th scope="row">Grok Build desktop</th>
+            <th scope="row">Goose desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -446,12 +454,6 @@
           </tr>
           <tr>
             <th scope="row">Devin</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
-          <tr>
-            <th scope="row">Goose</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -507,9 +509,15 @@
           </tr>
           <tr>
             <th scope="row">Grok Build desktop</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
+            <td><span class="status status-pass">PASS</span>
+              <span class="count">3/3</span></td>
+            <td class="run"><span>3.33.23</span><time datetime="2026-12-06T16:35:30-05:00">2026-12-06</time></td>
+          </tr>
+          <tr>
+            <th scope="row">Goose desktop</th>
+            <td><span class="status status-incomplete">INCOMPLETE</span>
+              <span class="count">2/2</span></td>
+            <td class="run"><span>1.61.1</span><time datetime="2026-12-06T15:55:05-05:00">2026-12-06</time><small class="note">2 valid runs of 3. Run 1 was thrown out because it used a stale refresh token. Both valid runs refreshed after the restart.</small></td>
           </tr>
           <tr>
             <th scope="row">VS Code Copilot</th>
@@ -525,12 +533,6 @@
           </tr>
           <tr>
             <th scope="row">Devin</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
-          <tr>
-            <th scope="row">Goose</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -580,12 +582,18 @@
           </tr>
           <tr>
             <th scope="row">Antigravity</th>
+            <td><span class="status status-fail">FAIL</span>
+              <span class="count">0/3</span></td>
+            <td class="run"><span>1.5.25</span><time datetime="2026-12-06T15:51:40-05:00">2026-12-06</time><small class="note">The tool disappeared and the client never clearly asked for a new sign-in.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Grok Build desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
           </tr>
           <tr>
-            <th scope="row">Grok Build desktop</th>
+            <th scope="row">Goose desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -604,12 +612,6 @@
           </tr>
           <tr>
             <th scope="row">Devin</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
-          <tr>
-            <th scope="row">Goose</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -665,6 +667,12 @@
           </tr>
           <tr>
             <th scope="row">Grok Build desktop</th>
+            <td><span class="status status-fail">FAIL</span>
+              <span class="count">0/1</span></td>
+            <td class="run"><span>3.33.23</span><time datetime="2026-12-06T16:35:53-05:00">2026-12-06</time><small class="note">1 run. The server sent one temporary error on the refresh. The app never tried again.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Goose desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -683,12 +691,6 @@
           </tr>
           <tr>
             <th scope="row">Devin</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
-          <tr>
-            <th scope="row">Goose</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -744,6 +746,12 @@
           </tr>
           <tr>
             <th scope="row">Grok Build desktop</th>
+            <td><span class="status status-pass">PASS</span>
+              <span class="count">3/3</span></td>
+            <td class="run"><span>3.33.23</span><time datetime="2026-12-06T16:49:23-05:00">2026-12-06</time></td>
+          </tr>
+          <tr>
+            <th scope="row">Goose desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -762,12 +770,6 @@
           </tr>
           <tr>
             <th scope="row">Devin</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
-          <tr>
-            <th scope="row">Goose</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -823,6 +825,12 @@
           </tr>
           <tr>
             <th scope="row">Grok Build desktop</th>
+            <td><span class="status status-pass">PASS</span>
+              <span class="count">3/3</span></td>
+            <td class="run"><span>3.33.23</span><time datetime="2026-12-06T16:51:32-05:00">2026-12-06</time></td>
+          </tr>
+          <tr>
+            <th scope="row">Goose desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -841,12 +849,6 @@
           </tr>
           <tr>
             <th scope="row">Devin</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
-          <tr>
-            <th scope="row">Goose</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -902,6 +904,12 @@
           </tr>
           <tr>
             <th scope="row">Grok Build desktop</th>
+            <td><span class="status status-fail">FAIL</span>
+              <span class="count">0/1</span></td>
+            <td class="run"><span>3.33.23</span><time datetime="2026-12-06T16:51:53-05:00">2026-12-06</time><small class="note">1 run. On a 403 expiry it never refreshed. Later it showed a Connect and Sign In prompt, so it asked for a new sign-in.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Goose desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -920,12 +928,6 @@
           </tr>
           <tr>
             <th scope="row">Devin</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
-          <tr>
-            <th scope="row">Goose</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -986,6 +988,12 @@
             <td class="run"></td>
           </tr>
           <tr>
+            <th scope="row">Goose desktop</th>
+            <td><span class="status status-untested">UNTESTED</span>
+              <span class="count">0/0</span></td>
+            <td class="run"></td>
+          </tr>
+          <tr>
             <th scope="row">VS Code Copilot</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
@@ -999,12 +1007,6 @@
           </tr>
           <tr>
             <th scope="row">Devin</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
-          <tr>
-            <th scope="row">Goose</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -1054,12 +1056,18 @@
           </tr>
           <tr>
             <th scope="row">Antigravity</th>
+            <td><span class="status status-fail">FAIL</span>
+              <span class="count">0/3</span></td>
+            <td class="run"><span>1.5.25</span><time datetime="2026-12-06T15:34:13-05:00">2026-12-06</time><small class="note">The tool disappeared and the client never clearly asked for a new sign-in.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Grok Build desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
           </tr>
           <tr>
-            <th scope="row">Grok Build desktop</th>
+            <th scope="row">Goose desktop</th>
             <td><span class="status status-untested">UNTESTED</span>
               <span class="count">0/0</span></td>
             <td class="run"></td>
@@ -1082,18 +1090,12 @@
               <span class="count">0/0</span></td>
             <td class="run"></td>
           </tr>
-          <tr>
-            <th scope="row">Goose</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
-          </tr>
           </tbody>
         </table>
       </article>
         </div>
         <p class="data-source">Data from <code>results/scoreboard.json</code><br>
-          Generated <time datetime="2026-12-06T11:16:13-05:00">2026-12-06T11:16:13-05:00</time>. <a href="#top">Back to top</a></p>
+          Generated <time datetime="2026-12-06T18:39:15-05:00">2026-12-06T18:39:15-05:00</time>. <a href="#top">Back to top</a></p>
       </div>
     </section>
   </main>

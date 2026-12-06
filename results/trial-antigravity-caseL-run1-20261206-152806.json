@@ -1,0 +1,191 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "L",
+  "case_name": "no refresh token, honest short lifetime",
+  "client": "Antigravity",
+  "client_slug": "antigravity",
+  "client_version": "1.5.25",
+  "run": 1,
+  "started": "2026-12-06T15:25:17-05:00",
+  "server": "our reference test server (SSI_NO_REFRESH=1, SSI_ACCESS_TTL=120, SSI_ADVERTISED_TTL=120; expired tokens get 401 with error_description)",
+  "variant": "",
+  "tag": "antigravity-L1",
+  "add": {
+    "ok": true,
+    "note": "Added MCP server \"ssi-trial\" (http)\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "Authentication successful"
+  },
+  "baseline": [
+    {
+      "reply": "The `recommendation_log` tool returned 0 entries.\n",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "preconditions": {
+    "discovery_grant_types_supported": [
+      "authorization_code"
+    ],
+    "discovery_lists_refresh_token": false,
+    "registered_grant_types": [
+      "authorization_code"
+    ],
+    "client_requested_grant_types": [
+      "authorization_code"
+    ],
+    "client_requested_scope": null,
+    "authorize_requested_scope": "mcp",
+    "client_asked_refresh_grant": false,
+    "client_asked_offline_access": false,
+    "refresh_token_received_by_client": false,
+    "refresh_token_received_by_client_source": "server token_issued.refresh_token_in_response",
+    "expires_in_advertised": 120,
+    "access_ttl_real": 120,
+    "token_issued_ts": 1796588724740
+  },
+  "status_before_expiry": "ssi-trial  http  enabled  <url>",
+  "status_before_expiry_age_s": 90,
+  "warned_before_expiry": false,
+  "waited_s": 45,
+  "refresh_requested_before_expiry": 0,
+  "acted_early": false,
+  "_window": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "expired": 2,
+      "no_token": 4
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 0,
+    "refresh_ok": 0,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The `ssi-trial` MCP tool `recommendation_log` is unavailable because no `ssi-trial` MCP tools are registered or exposed in this session's tool list.\n",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "expired": 2,
+          "no_token": 4
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-antigravity-L1-post1.log"
+    }
+  ],
+  "expired_401_events": [
+    {
+      "status": 401,
+      "expired_s_ago": 15,
+      "refresh_issued": false,
+      "methods": [
+        "server/discover"
+      ]
+    },
+    {
+      "status": 401,
+      "expired_s_ago": 15,
+      "refresh_issued": false,
+      "methods": [
+        "initialize"
+      ]
+    }
+  ],
+  "status_after": "ssi-trial  http  enabled  <url>",
+  "server_after_expiry": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "expired": 2,
+      "no_token": 4
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 0,
+    "refresh_ok": 0,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "client_message_after_expiry": "The `ssi-trial` MCP tool `recommendation_log` is unavailable because no `ssi-trial` MCP tools are registered or exposed in this session's tool list.\n",
+  "auth_message_source": null,
+  "status_claims_connected": false,
+  "refresh_requested_after_expiry": 0,
+  "recovery": {
+    "sign_in_ok": true,
+    "note": "Authentication successful",
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "no_token": 6
+      },
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The `recommendation_log` tool returned 0 entries.\n"
+  },
+  "outcome": "TOOL_MISSING_SILENT",
+  "passed": false,
+  "evidence": "tool reported missing with no sign-in wording; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because no `ssi-trial` MCP tools are registered or exposed '; status ssi-trial  http  enabled  <url>; expired 401s 2, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it",
+  "finished": "2026-12-06T15:28:06-05:00"
+}

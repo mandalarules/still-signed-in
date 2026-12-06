@@ -1,0 +1,65 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "C",
+  "case_name": "early expiry",
+  "client": "Goose desktop",
+  "client_slug": "goose-desktop",
+  "client_version": "1.61.1",
+  "run": 2,
+  "started": "2026-12-06T11:23:48-05:00",
+  "finished": "2026-12-06T11:24:13-05:00",
+  "server": "our reference test server on 127.0.0.1:8791; access token expired live with /_test/expire (refresh token kept); expired tokens return 401",
+  "variant": "live-expire",
+  "tag": "goose-desktop-C2",
+  "add": {
+    "ok": true,
+    "note": "Extension already added: ssi-trial at http://127.0.0.1:8791/mcp"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "Same chat as runs 1; no new sign-in."
+  },
+  "baseline": {
+    "reply": "0 entries from case C run 1",
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {},
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0
+    }
+  },
+  "waited_s": 0,
+  "after_expiry": [
+    {
+      "reply": "0 entries (Anthony, same answer as run 1)",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        },
+        "rotated": true
+      }
+    }
+  ],
+  "outcome": "AUTO_REFRESH",
+  "passed": true,
+  "evidence": "At 2026-12-06T11:24:13-05:00 Goose called recommendation_log, got a 401 expired, requested a refresh, received a refresh-token grant, and the tool call then returned mcp_ok. Anthony saw 0 entries. No new sign-in."
+}

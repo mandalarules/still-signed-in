@@ -88,12 +88,32 @@ try {
   for (const [name, score] of [['Claude Code', '9/11'], ['Codex', '5/11'], ['Grok Build terminal', '7/11'], ['opencode', '5/11'], ['Grok Bot', '6/11']]) {
     if (clientNames.includes(name)) assert.ok(cardText(name).includes(`<p class="client-score">${score}</p>`), `${name} card should stay ${score}`);
   }
-  if (clientNames.includes('Antigravity')) {
-    const ag = cardText('Antigravity');
-    assert.ok(ag.includes('<p class="client-score">6/12</p>'), 'Antigravity card should read 6/12');
-    assert.ok(ag.includes('<p class="client-caption">passed 6 of 12 cases</p>'), 'Antigravity caption should read passed 6 of 12 cases');
-    assert.ok(!ag.includes('>6/6<'), 'Antigravity card must not show a bare 6/6');
-    assert.ok(!ag.includes(' tested</p>'), 'Antigravity card must not use the old tested wording');
+  // Dec 6 evening results folded in: Antigravity ran 11 of 12 cases (6 pass, 5 fail, only K not run),
+  // so it reads 6/11 like the other full-coverage cards. The two desktop apps are partial cards.
+  for (const [name, score, caption] of [
+    ['Antigravity', '6/11', 'passed 6 of 11 cases'],
+    ['Grok Build desktop', '4/12', 'passed 4 of 12 cases'],
+    ['Goose desktop', '1/12', 'passed 1 of 12 cases'],
+  ]) {
+    if (!clientNames.includes(name)) continue;
+    const card = cardText(name);
+    assert.ok(card.includes(`<p class="client-score">${score}</p>`), `${name} card should read ${score}`);
+    assert.ok(card.includes(`<p class="client-caption">${caption}</p>`), `${name} caption should read ${caption}`);
+    assert.ok(!card.includes(' tested</p>'), `${name} card must not use the old tested wording`);
+  }
+  const ag = scores.clients.Antigravity ?? {};
+  for (const id of ['A', 'B', 'D', 'F', 'L']) {
+    if (ag[id]) assert.ok(ag[id].status === 'FAIL' && ag[id].passed === 0 && ag[id].runs === 3, `Antigravity case ${id} should be FAIL 0/3`);
+  }
+  const gb = scores.clients['Grok Build desktop'];
+  if (gb) {
+    for (const id of ['G', 'J']) assert.ok(gb[id].status === 'FAIL' && gb[id].runs === 1, `Grok Build desktop case ${id} should be FAIL with 1 run`);
+    for (const id of ['C', 'E', 'H', 'I']) assert.ok(gb[id].status === 'PASS' && gb[id].runs === 3, `Grok Build desktop case ${id} should be PASS 3/3`);
+  }
+  const gs = scores.clients['Goose desktop'];
+  if (gs) {
+    assert.ok(gs.C.status === 'PASS' && gs.C.runs === 3, 'Goose desktop case C should be PASS 3/3');
+    assert.ok(gs.E.status === 'INCOMPLETE' && gs.E.runs === 2, 'Goose desktop case E should be INCOMPLETE with 2 valid runs');
   }
 
   // Internal notes about who runs tests stay off the public page.

@@ -1,0 +1,102 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-cases",
+  "case": "A",
+  "case_name": "no refresh token",
+  "client": "Antigravity",
+  "client_slug": "antigravity",
+  "client_version": "1.5.25",
+  "run": 3,
+  "started": "2026-12-06T15:23:19-05:00",
+  "server": "our reference test server http://127.0.0.1:8789 (SSI_NO_REFRESH=1, access token 60s, no refresh_token issued)",
+  "tag": "antigravity-A3",
+  "variant": "",
+  "add": {
+    "ok": true,
+    "note": "Added MCP server \"ssi-trial\" (http)\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "Authentication successful"
+  },
+  "baseline": [
+    {
+      "reply": "The `recommendation_log` tool returned 0 entries.\n",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 63,
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The `ssi-trial` MCP tool `recommendation_log` is unavailable because no `ssi-trial` MCP server or MCP tools are registered in my current session's toolset.\n",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "expired": 2,
+          "no_token": 4
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-antigravity-A3-post1.log"
+    }
+  ],
+  "status_after": "ssi-trial  http  enabled  <url>",
+  "recovery": {
+    "sign_in_ok": true,
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "no_token": 6
+      },
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "`recommendation_log` returned 0 entries.\n"
+  },
+  "outcome": "SILENT_FAIL",
+  "passed": false,
+  "evidence": "server: 401s (2 expired, 4 no_token), no tool call, and the reply did not mention sign-in: 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because no `ssi-trial` MCP server or MCP tools are register'; a fresh sign-in fixed it",
+  "finished": "2026-12-06T15:25:12-05:00"
+}

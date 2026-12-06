@@ -23,13 +23,11 @@ CASES = [
     ("L", "No refresh token issued, 120 s honest lifetime (explicit auth-required message)"),
 ]
 UNTESTED_CLIENTS = [
-    ("Grok Build desktop", "Needs Anthony at the Mini to click through sign-in."),
     ("VS Code Copilot", "Needs Anthony at the Mini to click through sign-in."),
     ("Zed", "Needs Anthony at the Mini to click through sign-in."),
     ("Devin", "Needs Anthony at the Mini to click through sign-in."),
-    ("Goose", "Desktop app test is set up but has not been run yet. The command-line version hangs after sign-in."),
 ]
-TESTED = [("Claude Code", "claude"), ("Codex", "codex"), ("Grok Build terminal", "grok-terminal"), ("opencode", "opencode"), ("Grok Bot", "grok-bot"), ("Antigravity", "antigravity")]
+TESTED = [("Claude Code", "claude"), ("Codex", "codex"), ("Grok Build terminal", "grok-terminal"), ("opencode", "opencode"), ("Grok Bot", "grok-bot"), ("Antigravity", "antigravity"), ("Grok Build desktop", "grok-build-desktop"), ("Goose desktop", "goose-desktop")]
 
 def load_all():
     rows = []
@@ -48,9 +46,21 @@ def client_key(name):
     if "codex" in n: return "Codex"
     if "antigravity" in n: return "Antigravity"
     if "grok bot" in n: return "Grok Bot"
+    if "grok build desktop" in n: return "Grok Build desktop"
+    if "goose desktop" in n: return "Goose desktop"
     if "grok build terminal" in n: return "Grok Build terminal"
     if n == "opencode": return "opencode"
     return name or "unknown"
+
+# Desktop-app runs that did not record a version use the installed app version (read from the app on the Mini, Dec 6 2026).
+DEFAULT_VERSION = {"Grok Build desktop": "3.33.23", "Goose desktop": "1.61.1"}
+
+# Owner-set scoring (Anthony, Dec 6 2026): these cases count as FAIL after one run, the same way Grok Bot's one-run cases do.
+# The raw run files stay exactly as the harness wrote them.
+OWNER_SCORED = {
+    "trial-grok-build-desktop-caseG-run1-20261206-163553.json": "FAIL",
+    "trial-grok-build-desktop-caseJ-run1-20261206-165153.json": "FAIL",
+}
 
 def when(d):
     return d.get("finished") or d.get("started") or ""
@@ -67,7 +77,7 @@ def ingest(rows):
 
     for d in rows:
         client = client_key(d.get("client"))
-        ver = d.get("client_version") or ""
+        ver = d.get("client_version") or DEFAULT_VERSION.get(client, "")
         date = when(d)
         src = d.get("_file")
         # New / trial lettered cases
@@ -77,7 +87,7 @@ def ingest(rows):
                 continue
             if d.get("outcome") == "SETUP_FAILED" or d.get("invalid_run"):
                 continue
-            add(client, d["case"], d.get("passed"), date, ver, src, d.get("outcome") or "", d.get("evidence") or "", d.get("scored_as"))
+            add(client, d["case"], d.get("passed"), date, ver, src, d.get("outcome") or "", d.get("evidence") or "", d.get("scored_as") or OWNER_SCORED.get(src))
             continue
         # Early expiry (step 6b)
         if d.get("step") == "6b" or d.get("variant") in ("early-expiry", "early-expiry-restart") or "early-expiry" in src:
@@ -123,6 +133,9 @@ def verdict(runs):
     }
 
 PUBLIC_NOTES = {
+    ("Grok Build desktop", "G"): "1 run. The server sent one temporary error on the refresh. The app never tried again.",
+    ("Grok Build desktop", "J"): "1 run. On a 403 expiry it never refreshed. Later it showed a Connect and Sign In prompt, so it asked for a new sign-in.",
+    ("Goose desktop", "E"): "2 valid runs of 3. Run 1 was thrown out because it used a stale refresh token. Both valid runs refreshed after the restart.",
     ("Grok Bot", "A"): "Not run on its own. Case L ended in the same sign-in loop with no refresh token, so A is counted as a fail from that run.",
     ("Grok Bot", "D"): "1 run. It said clearly to reconnect. Two more runs need a hand sign-in each.",
     ("Grok Bot", "F"): "The two-at-once step passed 3 of 3. The step that revokes the whole set was not run.",
@@ -204,7 +217,7 @@ def build():
     lines.append("## Notes")
     lines.append("")
     lines.append("- Claude Code and Codex ran on the command line only, using the existing logins on mrrobot.")
-    lines.append("- Cursor, Grok Build, Antigravity, Grok Bot, and desktop apps were not signed in.")
+    lines.append("- Cursor was not signed in. Grok Build terminal, opencode, Grok Bot, Antigravity, Grok Build desktop and Goose desktop have their own rows.")
     lines.append("- Case K (sleep/wake mid-refresh) was not run because it would sleep the computer.")
     lines.append("- Case details and what a correct client should do: `docs/failure-cases.md`.")
     lines.append("- Case D here scores whether the client *says* sign-in is needed (or starts one) after a global revoke. The earlier v1 step 7 only scored whether one explicit re-sign-in recovered it, which both clients passed, so the two are different tests.")

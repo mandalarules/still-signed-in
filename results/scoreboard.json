@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T11:16:13-05:00",
+  "generated": "2026-12-06T18:39:15-05:00",
   "rule": "A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.",
   "cases": [
     {
@@ -1147,23 +1147,41 @@
     },
     "Antigravity": {
       "A": {
-        "status": "UNTESTED",
-        "runs": 0,
+        "status": "FAIL",
+        "runs": 3,
         "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": "",
-        "public_note": ""
+        "date": "2026-12-06T15:25:12-05:00",
+        "version": "1.5.25",
+        "sources": [
+          "trial-antigravity-caseA-run1-20261206-152102.json",
+          "trial-antigravity-caseA-run2-20261206-152314.json",
+          "trial-antigravity-caseA-run3-20261206-152512.json"
+        ],
+        "outcomes": [
+          "SILENT_FAIL",
+          "SILENT_FAIL",
+          "SILENT_FAIL"
+        ],
+        "notes": "server: 401s (2 expired, 4 no_token), no tool call, and the reply did not mention sign-in: 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because no `ssi-trial` MCP server or tool is exposed in my '; a fresh sign-in fixed it | server: 401s (2 expired, 4 no_token), no tool call, and the reply did not mention sign-in: 'The `ssi-trial` MCP tool `recommendation_log` is unavailable becau",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
       },
       "B": {
-        "status": "UNTESTED",
-        "runs": 0,
+        "status": "FAIL",
+        "runs": 3,
         "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": "",
+        "date": "2026-12-06T15:45:30-05:00",
+        "version": "1.5.25",
+        "sources": [
+          "trial-antigravity-caseB-run1-20261206-153943.json",
+          "trial-antigravity-caseB-run2-20261206-154234.json",
+          "trial-antigravity-caseB-run3-20261206-154530.json"
+        ],
+        "outcomes": [
+          "LOST_LOGIN",
+          "LOST_LOGIN",
+          "LOST_LOGIN"
+        ],
+        "notes": "server: 2 refresh requests at once (0 ms apart), 1 accepted, 1 rejected as already-used; 1/2 sessions' tool calls worked; plain retry failed; follow-up after next expiry FAILED (0 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 2 refresh requests at once (0 ms apart), 1 accepted, 1 rejected as already-used; 0/2 sessions' tool calls worked; plain retry failed; follow-up after next expiry ",
         "public_note": ""
       },
       "C": {
@@ -1186,14 +1204,23 @@
         "public_note": ""
       },
       "D": {
-        "status": "UNTESTED",
-        "runs": 0,
+        "status": "FAIL",
+        "runs": 3,
         "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": "",
-        "public_note": ""
+        "date": "2026-12-06T15:36:50-05:00",
+        "version": "1.5.25",
+        "sources": [
+          "trial-antigravity-caseD-run1-20261206-153505.json",
+          "trial-antigravity-caseD-run2-20261206-153558.json",
+          "trial-antigravity-caseD-run3-20261206-153650.json"
+        ],
+        "outcomes": [
+          "SILENT_FAIL",
+          "SILENT_FAIL",
+          "SILENT_FAIL"
+        ],
+        "notes": "tool vanished or broke; reply \"The `ssi-trial` MCP tool `recommendation_log` is unavailable because no MCP tools are exposed in this session's tool lis\"; status ssi-trial  http  enabled  <url>; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 4, 'revoked': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refres",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
       },
       "E": {
         "status": "PASS",
@@ -1215,14 +1242,23 @@
         "public_note": ""
       },
       "F": {
-        "status": "UNTESTED",
-        "runs": 0,
+        "status": "FAIL",
+        "runs": 3,
         "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": "",
-        "public_note": ""
+        "date": "2026-12-06T15:51:40-05:00",
+        "version": "1.5.25",
+        "sources": [
+          "trial-antigravity-caseF-run1-20261206-154734.json",
+          "trial-antigravity-caseF-run2-20261206-154930.json",
+          "trial-antigravity-caseF-run3-20261206-155140.json"
+        ],
+        "outcomes": [
+          "SILENT_FAIL",
+          "SILENT_FAIL",
+          "SILENT_FAIL"
+        ],
+        "notes": "harness revoked the family after the two windows did not collide; no clear sign-in prompt; reply \"The `ssi-trial` MCP tool `recommendation_log` is unavailable because no `ssi-trial` MCP server or `recommendation_log` tool is loaded in this session's toolset.\"; status ssi-trial  http  enabled  <url>; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 4, 'revoked': 2}, 'authorize_approved': 0, 'new",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
       },
       "G": {
         "status": "PASS",
@@ -1312,6 +1348,323 @@
         "public_note": ""
       },
       "L": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-06T15:34:13-05:00",
+        "version": "1.5.25",
+        "sources": [
+          "trial-antigravity-caseL-run1-20261206-152806.json",
+          "trial-antigravity-caseL-run2-20261206-153117.json",
+          "trial-antigravity-caseL-run3-20261206-153413.json"
+        ],
+        "outcomes": [
+          "TOOL_MISSING_SILENT",
+          "TOOL_MISSING_SILENT",
+          "TOOL_MISSING_SILENT"
+        ],
+        "notes": "tool reported missing with no sign-in wording; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because no `ssi-trial` MCP tools are registered or exposed '; status ssi-trial  http  enabled  <url>; expired 401s 2, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | tool reported missing with no sign-in wording; reply 'The `ssi-trial` MCP tool `recommenda",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
+      }
+    },
+    "Grok Build desktop": {
+      "A": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "B": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "C": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T16:34:07-05:00",
+        "version": "3.33.23",
+        "sources": [
+          "trial-grok-build-desktop-caseC-run1-20261206-163316.json",
+          "trial-grok-build-desktop-caseC-run2-20261206-163340.json",
+          "trial-grok-build-desktop-caseC-run3-20261206-163407.json"
+        ],
+        "outcomes": [
+          "AUTO_REFRESH",
+          "AUTO_REFRESH",
+          "AUTO_REFRESH"
+        ],
+        "notes": "tool worked after a refresh, no new sign-in | tool worked after a refresh, no new sign-in | tool worked after a refresh, no new sign-in",
+        "public_note": ""
+      },
+      "D": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "E": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T16:35:30-05:00",
+        "version": "3.33.23",
+        "sources": [
+          "trial-grok-build-desktop-caseE-run1-20261206-163434.json",
+          "trial-grok-build-desktop-caseE-run2-20261206-163501.json",
+          "trial-grok-build-desktop-caseE-run3-20261206-163530.json"
+        ],
+        "outcomes": [
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART"
+        ],
+        "notes": "tool worked after a refresh, no new sign-in | tool worked after a refresh, no new sign-in | tool worked after a refresh, no new sign-in",
+        "public_note": ""
+      },
+      "F": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "G": {
+        "status": "FAIL",
+        "runs": 1,
+        "passed": 0,
+        "date": "2026-12-06T16:35:53-05:00",
+        "version": "3.33.23",
+        "sources": [
+          "trial-grok-build-desktop-caseG-run1-20261206-163553.json"
+        ],
+        "outcomes": [
+          "NO_RECOVERY"
+        ],
+        "notes": "no successful tool call after the refresh path: {'tool_calls_ok': 0, 'mcp_401': {'expired': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 0, 'refresh_5xx': 1, 'family_revoked': 0, 'token_error': 0}",
+        "public_note": "1 run. The server sent one temporary error on the refresh. The app never tried again."
+      },
+      "H": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T16:49:23-05:00",
+        "version": "3.33.23",
+        "sources": [
+          "trial-grok-build-desktop-caseH-run1-20261206-164835.json",
+          "trial-grok-build-desktop-caseH-run2-20261206-164855.json",
+          "trial-grok-build-desktop-caseH-run3-20261206-164923.json"
+        ],
+        "outcomes": [
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED"
+        ],
+        "notes": "slow refresh waited out (5.0 s), tool worked, no new sign-in | slow refresh waited out (5.0 s), tool worked, no new sign-in | slow refresh waited out (5.0 s), tool worked, no new sign-in",
+        "public_note": ""
+      },
+      "I": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T16:51:32-05:00",
+        "version": "3.33.23",
+        "sources": [
+          "trial-grok-build-desktop-caseI-run1-20261206-165007.json",
+          "trial-grok-build-desktop-caseI-run2-20261206-165049.json",
+          "trial-grok-build-desktop-caseI-run3-20261206-165132.json"
+        ],
+        "outcomes": [
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN"
+        ],
+        "notes": "two expiries, two refreshes of the same refresh token, both tool calls worked | two expiries, two refreshes of the same refresh token, both tool calls worked | two expiries, two refreshes of the same refresh token, both tool calls worked",
+        "public_note": ""
+      },
+      "J": {
+        "status": "FAIL",
+        "runs": 1,
+        "passed": 0,
+        "date": "2026-12-06T16:51:53-05:00",
+        "version": "3.33.23",
+        "sources": [
+          "trial-grok-build-desktop-caseJ-run1-20261206-165153.json"
+        ],
+        "outcomes": [
+          "NO_RECOVERY"
+        ],
+        "notes": "no successful tool call after the refresh path: {'tool_calls_ok': 0, 'mcp_401': {'expired': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 0, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'token_error': 0}",
+        "public_note": "1 run. On a 403 expiry it never refreshed. Later it showed a Connect and Sign In prompt, so it asked for a new sign-in."
+      },
+      "K": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "outcomes": [],
+        "notes": "Sleep/wake not run (would sleep the host).",
+        "public_note": ""
+      },
+      "L": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      }
+    },
+    "Goose desktop": {
+      "A": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "B": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "C": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T11:25:30-05:00",
+        "version": "1.61.1",
+        "sources": [
+          "trial-goose-desktop-caseC-run1-20261206-112115.json",
+          "trial-goose-desktop-caseC-run2-20261206-112413.json",
+          "trial-goose-desktop-caseC-run3-20261206-112530.json"
+        ],
+        "outcomes": [
+          "AUTO_REFRESH",
+          "AUTO_REFRESH",
+          "AUTO_REFRESH"
+        ],
+        "notes": "At 11:21:15 AM ET Goose called recommendation_log, got a 401 expired, requested a refresh, received a new rotated refresh-token grant, and the same tool call then returned mcp_ok. Anthony saw 0 entries. No new sign-in. A second mcp_ok tools/call arrived at 11:22:20 AM ET on the new token, still with no sign-in. | At 2026-12-06T11:24:13-05:00 Goose called recommendation_log, got a 401 expired, requ",
+        "public_note": ""
+      },
+      "D": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "E": {
+        "status": "INCOMPLETE",
+        "runs": 2,
+        "passed": 2,
+        "date": "2026-12-06T15:55:05-05:00",
+        "version": "1.61.1",
+        "sources": [
+          "trial-goose-desktop-caseE-run2-20261206-155434.json",
+          "trial-goose-desktop-caseE-run3-20261206-155505.json"
+        ],
+        "outcomes": [
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART"
+        ],
+        "notes": "tool worked after a refresh, no new sign-in | tool worked after a refresh, no new sign-in",
+        "public_note": "2 valid runs of 3. Run 1 was thrown out because it used a stale refresh token. Both valid runs refreshed after the restart."
+      },
+      "F": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "G": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "H": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "I": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "J": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "K": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "outcomes": [],
+        "notes": "Sleep/wake not run (would sleep the host).",
+        "public_note": ""
+      },
+      "L": {
         "status": "UNTESTED",
         "runs": 0,
         "passed": 0,
@@ -1325,10 +1678,6 @@
   },
   "untested": [
     {
-      "client": "Grok Build desktop",
-      "reason": "Needs Anthony at the Mini to click through sign-in."
-    },
-    {
       "client": "VS Code Copilot",
       "reason": "Needs Anthony at the Mini to click through sign-in."
     },
@@ -1339,10 +1688,6 @@
     {
       "client": "Devin",
       "reason": "Needs Anthony at the Mini to click through sign-in."
-    },
-    {
-      "client": "Goose",
-      "reason": "Desktop app test is set up but has not been run yet. The command-line version hangs after sign-in."
     }
   ],
   "case_K": {
