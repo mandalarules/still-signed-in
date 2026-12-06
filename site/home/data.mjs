@@ -19,10 +19,12 @@ export function loadData() {
   const scores = ['Claude Code', 'Codex'].map(name => {
     assert.ok(Object.hasOwn(clients, name), `${name} is missing from the scoreboard.`);
     const results = cases.map(({ id }) => clients[name][id]);
+    const total = results.filter(result => result?.runs > 0).length;
+    assert.ok(total > 0, `${name} has no runs in the scoreboard.`);
     return {
       name,
       passed: results.filter(result => result?.status === 'PASS').length,
-      total: results.filter(result => result?.runs > 0).length,
+      total,
     };
   });
   return { checks, scores };

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { renderHomepage } from './build.mjs';
 import { escapeHtml, loadData, read } from './data.mjs';
 
 function getAttribute(tag, name) {
@@ -7,8 +8,10 @@ function getAttribute(tag, name) {
 }
 
 try {
-  const { checks, scores } = loadData();
+  const data = loadData();
+  const { checks, scores } = data;
   const html = read('../index.html');
+  assert.ok(html === renderHomepage(data), 'site/index.html is stale. Run node site/home/build.mjs.');
   const css = read('../home.css');
   const steps = html.match(/<ol class="steps"[^>]*>([\s\S]*?)<\/ol>/)?.[1] ?? '';
   const stepItems = [...steps.matchAll(/<li>([\s\S]*?)<\/li>/g)];
@@ -33,9 +36,10 @@ try {
       `Incorrect caption for ${name}.`);
   }
 
-  assert.match(html, /<footer\b[\s\S]*?Made by Mandala Reps\. Built by Anthony Mandala\./);
+  assert.match(html, /<footer\b[\s\S]*?<p>Made by Mandala Reps\. Built by <a href="https:\/\/mandalarules\.com">Anthony Mandala<\/a>\.<\/p>/);
   assert.doesNotMatch(html, /A Mandala Reps product|Mandala Rules|Someone connects your app|\b[45]\s*\/\s*7\b/i);
-  assert.doesNotMatch(html + css, /[\u2013\u2014]/u);
+  assert.ok(!/[\u2013\u2014]|&(?:[mn]dash|#821[12]|#x201[34]);/iu.test(html + css),
+    'The homepage HTML and CSS must use no em or en dashes.');
   const images = [...html.matchAll(/<img\b[^>]*>/gi)];
   assert.ok(images.length, 'Missing the hero image.');
   for (const [tag] of images) {

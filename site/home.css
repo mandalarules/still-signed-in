@@ -151,9 +151,12 @@ nav a:hover { text-decoration: underline; }
   display: block;
   width: 100%;
   height: auto;
-  mask-image: linear-gradient(to right, transparent, #000 13% 87%, transparent),
-    linear-gradient(to bottom, transparent, #000 8% 94%, transparent);
-  mask-composite: intersect;
+  /* Fade the surrounding paper separately around the hook and along the key. */
+  --key-mask: radial-gradient(ellipse 29% 25% at 70% 26%, #000 76%, transparent),
+    radial-gradient(ellipse 34% 23% at 60% 76%, #000 72%, transparent),
+    radial-gradient(ellipse 31% 14% at 34% 85%, #000 82%, transparent);
+  -webkit-mask-image: var(--key-mask);
+  mask-image: var(--key-mask);
 }
 
 .lead {
