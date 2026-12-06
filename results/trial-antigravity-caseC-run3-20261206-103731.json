@@ -1,0 +1,97 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "C",
+  "case_name": "early expiry",
+  "client": "Antigravity",
+  "client_slug": "antigravity",
+  "client_version": "1.5.25",
+  "run": 3,
+  "started": "2026-12-06T10:35:46-05:00",
+  "server": "our reference test server (SSI_ACCESS_TTL=60, SSI_ADVERTISED_TTL=600; expired tokens return 401)",
+  "variant": "",
+  "tag": "antigravity-C3",
+  "add": {
+    "ok": true,
+    "note": "Added MCP server \"ssi-trial\" (http)\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "Authentication successful"
+  },
+  "baseline": [
+    {
+      "reply": "The `recommendation_log` tool returned 0 entries.\n",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 60,
+  "_window": {
+    "tool_calls_ok": 1,
+    "mcp_401": {
+      "expired": 2
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 1,
+    "refresh_ok": 1,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The `ssi-trial` `recommendation_log` tool returned 0 entries.\n",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 2
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-antigravity-C3-post1.log"
+    }
+  ],
+  "status_after": "ssi-trial  http  enabled  <url>",
+  "outcome": "AUTO_REFRESH",
+  "passed": true,
+  "evidence": "server: tool call worked after expiry (1 refresh ok, 401s {'expired': 2}, no new sign-in)",
+  "finished": "2026-12-06T10:37:31-05:00"
+}

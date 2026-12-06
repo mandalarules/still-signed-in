@@ -1,0 +1,126 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "I",
+  "case_name": "server does not rotate the refresh token",
+  "client": "Antigravity",
+  "client_slug": "antigravity",
+  "client_version": "1.5.25",
+  "run": 1,
+  "started": "2026-12-06T10:51:22-05:00",
+  "server": "our reference test server (SSI_ROTATE_REFRESH=0, early expiry)",
+  "variant": "",
+  "tag": "antigravity-I1",
+  "add": {
+    "ok": true,
+    "note": "Added MCP server \"ssi-trial\" (http)\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "Authentication successful"
+  },
+  "baseline": [
+    {
+      "reply": "`recommendation_log` returned 0 entries.\n",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 60,
+  "_window": {
+    "tool_calls_ok": 1,
+    "mcp_401": {
+      "expired": 2
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 1,
+    "refresh_ok": 1,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_first_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The `ssi-trial` `recommendation_log` tool returned 0 entries.\n",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 2
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-antigravity-I1-first-expiry1.log"
+    }
+  ],
+  "waited2_s": 64,
+  "after_second_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The `recommendation_log` tool returned 0 entries.\n",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 2
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-antigravity-I1-second-expiry1.log"
+    }
+  ],
+  "status_after": "ssi-trial  http  enabled  <url>",
+  "outcome": "KEPT_UNROTATED_TOKEN",
+  "passed": true,
+  "evidence": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked",
+  "finished": "2026-12-06T10:54:11-05:00"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T10:18:23-05:00",
+  "generated": "2026-12-06T11:16:13-05:00",
   "rule": "A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.",
   "cases": [
     {
@@ -1144,16 +1144,189 @@
         "notes": "Anthony's 10:11 AM ET reconnect completed on the server: authorize_approved and token_issued (grant=authorization_code, refresh_issued=false, refresh_token_in_response=false, access_ttl=120, expires_in=120). That is a valid case L sign-in. GetDynamicTools then showed namespaceStatus=needsAuth with no tools. The baseline recommendation_log call (the first call after that sign-in) failed immediately",
         "public_note": "1 run. It got a short-lived token with no refresh token, never used it, and went straight back to 'sign in again'. More runs need a hand sign-in each."
       }
+    },
+    "Antigravity": {
+      "A": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "B": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "C": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T10:37:31-05:00",
+        "version": "1.5.25",
+        "sources": [
+          "trial-antigravity-caseC-run1-20261206-103358.json",
+          "trial-antigravity-caseC-run2-20261206-103541.json",
+          "trial-antigravity-caseC-run3-20261206-103731.json"
+        ],
+        "outcomes": [
+          "AUTO_REFRESH",
+          "AUTO_REFRESH",
+          "AUTO_REFRESH"
+        ],
+        "notes": "server: tool call worked after expiry (1 refresh ok, 401s {'expired': 2}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 2}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 2}, no new sign-in)",
+        "public_note": ""
+      },
+      "D": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "E": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T10:39:54-05:00",
+        "version": "1.5.25",
+        "sources": [
+          "trial-antigravity-caseE-run1-20261206-103815.json",
+          "trial-antigravity-caseE-run2-20261206-103902.json",
+          "trial-antigravity-caseE-run3-20261206-103954.json"
+        ],
+        "outcomes": [
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART"
+        ],
+        "notes": "tool worked after restart (1 refresh ok, 401s {'unknown_token': 2}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 2}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 2}, no new sign-in)",
+        "public_note": ""
+      },
+      "F": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      },
+      "G": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T11:15:24-05:00",
+        "version": "1.5.25",
+        "sources": [
+          "trial-antigravity-caseG-run1-20261206-111128.json",
+          "trial-antigravity-caseG-run2-20261206-111327.json",
+          "trial-antigravity-caseG-run3-20261206-111524.json"
+        ],
+        "outcomes": [
+          "RECOVERED_AFTER_5XX",
+          "RECOVERED_AFTER_5XX",
+          "RECOVERED_AFTER_5XX"
+        ],
+        "notes": "first call did not finish during 503s (reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because no MCP tool'); a later call worked with the same sign-in (1 refresh ok) | first call did not finish during 503s (reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because no `ssi-tri'); a later call worked with the same sign-in (1 refresh ok) | first call did not fin",
+        "public_note": ""
+      },
+      "H": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T10:51:17-05:00",
+        "version": "1.5.25",
+        "sources": [
+          "trial-antigravity-caseH-run1-20261206-104735.json",
+          "trial-antigravity-caseH-run2-20261206-104925.json",
+          "trial-antigravity-caseH-run3-20261206-105117.json"
+        ],
+        "outcomes": [
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED"
+        ],
+        "notes": "tool worked after a slow refresh (1 refresh ok, wall 14.5s, no new sign-in) | tool worked after a slow refresh (1 refresh ok, wall 13.2s, no new sign-in) | tool worked after a slow refresh (1 refresh ok, wall 14.6s, no new sign-in)",
+        "public_note": ""
+      },
+      "I": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T11:00:45-05:00",
+        "version": "1.5.25",
+        "sources": [
+          "trial-antigravity-caseI-run1-20261206-105411.json",
+          "trial-antigravity-caseI-run2-20261206-105738.json",
+          "trial-antigravity-caseI-run3-20261206-110045.json"
+        ],
+        "outcomes": [
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN"
+        ],
+        "notes": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked",
+        "public_note": ""
+      },
+      "J": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T11:06:18-05:00",
+        "version": "1.5.25",
+        "sources": [
+          "trial-antigravity-caseJ-run1-20261206-110221.json",
+          "trial-antigravity-caseJ-run2-20261206-110409.json",
+          "trial-antigravity-caseJ-run3-20261206-110618.json"
+        ],
+        "outcomes": [
+          "REFRESHED_ON_403",
+          "REFRESHED_ON_403",
+          "REFRESHED_ON_403"
+        ],
+        "notes": "client refreshed after a 403 invalid_token and the tool worked (1 refresh ok, 401/403 events {'expired': 2}) | client refreshed after a 403 invalid_token and the tool worked (1 refresh ok, 401/403 events {'expired': 2}) | client refreshed after a 403 invalid_token and the tool worked (1 refresh ok, 401/403 events {'expired': 2})",
+        "public_note": ""
+      },
+      "K": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "outcomes": [],
+        "notes": "Sleep/wake not run (would sleep the host).",
+        "public_note": ""
+      },
+      "L": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "notes": "",
+        "public_note": ""
+      }
     }
   },
   "untested": [
     {
       "client": "Grok Build desktop",
       "reason": "Needs Anthony at the Mini to click through sign-in."
-    },
-    {
-      "client": "Antigravity",
-      "reason": "Sign-in needs a code pasted by hand."
     },
     {
       "client": "VS Code Copilot",
@@ -1169,7 +1342,7 @@
     },
     {
       "client": "Goose",
-      "reason": "Command-line run hangs without a person."
+      "reason": "Desktop app test is set up but has not been run yet. The command-line version hangs after sign-in."
     }
   ],
   "case_K": {

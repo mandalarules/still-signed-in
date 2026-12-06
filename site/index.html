@@ -21,7 +21,7 @@
     <h1>Your agent's login will expire. Then what?</h1>
     <p class="sub">Agents sign into apps on their own. When a login expires or gets revoked and the server handles it badly, the agent quietly stops mid-job and someone has to sign it back in by hand. Still Signed In tests the 7 moments where that happens.</p>
     <p class="actions"><a class="btn" href="#proof">See what we tested</a> <a class="btn" href="/scoreboard/">Client scoreboard</a></p>
-    <p class="hero-proof">On our original 7-step test, Claude Code and Codex both passed, 3 for 3. On the full A to L <a href="/scoreboard/">scoreboard</a>, Claude Code passes 9 of 11 cases, Grok Build terminal 7, Codex 5 and opencode 5. Grok Bot passes 6 and fails 3, with 2 still open.</p>
+    <p class="hero-proof">On our original 7-step test, Claude Code and Codex both passed, 3 for 3. On the full A to L <a href="/scoreboard/">scoreboard</a>, Claude Code passes 9 of 11 cases, Grok Build terminal 7, Codex 5 and opencode 5. Grok Bot passes 6 and fails 3, with 2 still open. Antigravity has passed all 6 cases run so far, with 6 not run yet.</p>
   </header>
 
   <main>
@@ -77,7 +77,7 @@
       </div>
       <p>Then we made the server lie. It told both agents their login was good for 10 minutes and killed it after 60 seconds, which is the kind of thing a buggy server does. Both got turned away, refreshed on their own, and finished the call, 3 out of 3 times each, with no false failures.</p>
       <p>We also restarted the test server in the middle of a session, which wiped its logins. Both agents refreshed and kept going. That was one run each, not a 3/3.</p>
-      <p>Then we ran 12 harder cases, A to L, from December 2 to 6. Things like no refresh token, two windows refreshing at once, and a slow refresh. Of the 11 cases run, Claude Code passed 9, Grok Build terminal 7, Codex 5 and opencode 5. Grok Bot passed 6, failed 3 and has 2 still open. Case K (sleep and wake) is not run yet. See every case on the <a href="/scoreboard/">client scoreboard</a>.</p>
+      <p>Then we ran 12 harder cases, A to L, from December 2 to 6. Things like no refresh token, two windows refreshing at once, and a slow refresh. Of the 11 cases run, Claude Code passed 9, Grok Build terminal 7, Codex 5 and opencode 5. Grok Bot passed 6, failed 3 and has 2 still open. Antigravity passed all 6 cases we have run on it (C, E, G, H, I and J), and the other 6 are not run yet. Case K (sleep and wake) is not run yet. See every case on the <a href="/scoreboard/">client scoreboard</a>.</p>
       <p>All of this is our own test server, a standard OAuth sign-in server we run ourselves. It doesn't say anything about anyone else's MCP server.</p>
       <p class="badge-wrap">
         <img src="badge.svg" alt="Still Signed In results for December 2, 2026: Claude Code 3 of 3, Codex 3 of 3, plus early-expiry recovery on both.">
@@ -97,7 +97,7 @@
     <section id="next" aria-labelledby="next-title">
       <h2 id="next-title">What's next</h2>
       <p>Pointing it at your own MCP server is coming next. Until that ships, this isn't a test of anyone else's server.</p>
-      <p>The A to L <a href="/scoreboard/">scoreboard</a> is live. Five clients have dated runs on it: Claude Code, Codex, Grok Build terminal, opencode and Grok Bot. Other apps show as not tested until they have a result.</p>
+      <p>The A to L <a href="/scoreboard/">scoreboard</a> is live. Six clients have dated runs on it: Claude Code, Codex, Grok Build terminal, opencode, Grok Bot and Antigravity. Other apps show as not tested until they have a result.</p>
       <p>After that, more agents go on the board. Each one gets its own dated result, including if it doesn't go 3 for 3.</p>
     </section>
   </main>

@@ -24,13 +24,12 @@ CASES = [
 ]
 UNTESTED_CLIENTS = [
     ("Grok Build desktop", "Needs Anthony at the Mini to click through sign-in."),
-    ("Antigravity", "Sign-in needs a code pasted by hand."),
     ("VS Code Copilot", "Needs Anthony at the Mini to click through sign-in."),
     ("Zed", "Needs Anthony at the Mini to click through sign-in."),
     ("Devin", "Needs Anthony at the Mini to click through sign-in."),
-    ("Goose", "Command-line run hangs without a person."),
+    ("Goose", "Desktop app test is set up but has not been run yet. The command-line version hangs after sign-in."),
 ]
-TESTED = [("Claude Code", "claude"), ("Codex", "codex"), ("Grok Build terminal", "grok-terminal"), ("opencode", "opencode"), ("Grok Bot", "grok-bot")]
+TESTED = [("Claude Code", "claude"), ("Codex", "codex"), ("Grok Build terminal", "grok-terminal"), ("opencode", "opencode"), ("Grok Bot", "grok-bot"), ("Antigravity", "antigravity")]
 
 def load_all():
     rows = []
@@ -47,6 +46,7 @@ def client_key(name):
     n = (name or "").lower()
     if "claude" in n: return "Claude Code"
     if "codex" in n: return "Codex"
+    if "antigravity" in n: return "Antigravity"
     if "grok bot" in n: return "Grok Bot"
     if "grok build terminal" in n: return "Grok Build terminal"
     if n == "opencode": return "opencode"
