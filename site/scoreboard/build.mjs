@@ -86,20 +86,37 @@ ${rows.map(({ client, results }) => renderRow(client, results[id] ?? blank)).joi
       </article>`;
 }
 
-function renderSummary({ client, tally, passed, total, reason }) {
+// Cases no tested client has run yet (today only K, sleep/wake). A card is "partial"
+// when it also has untested cases outside this shared set.
+export function sharedUntested(summary, cases) {
+  const tested = summary.filter(({ total }) => total > 0);
+  return new Set(cases.filter(({ id }) =>
+    tested.every(({ results }) => !COUNTED.has(results[id]?.status))).map(({ id }) => id));
+}
+
+export function isPartial({ results, total }, cases, shared) {
+  return total > 0 && cases.some(({ id }) => !shared.has(id) && !COUNTED.has(results[id]?.status));
+}
+
+// Untested cards never show the stored reason: it is internal. The big score already says it.
+function renderSummary(row, cases, shared) {
+  const { client, tally, passed, total } = row;
   if (total === 0) {
     return `        <article class="client-card untested-client" data-client="${escape(client)}">
           <h3>${escape(client)}</h3>
           <p class="client-score">Not tested yet</p>
           <p class="client-pills">${pill('UNTESTED', `${tally.UNTESTED} UNTESTED`)}</p>
-${reason ? `          <p class="client-reason">${escape(reason)}</p>\n` : ''}        </article>`;
+        </article>`;
   }
   const pills = STATUSES.filter(status => tally[status] > 0)
     .map(status => pill(status, `${tally[status]} ${status}`)).join(' ');
+  const partial = isPartial(row, cases, shared);
+  const score = partial ? `${total} of ${cases.length} tested` : `${passed}/${total}`;
+  const caption = partial ? `passed ${passed} of ${cases.length} cases` : `passed ${passed} of ${total} cases`;
   return `        <article class="client-card" data-client="${escape(client)}">
           <h3>${escape(client)}</h3>
-          <p class="client-score">${passed}/${total}</p>
-          <p class="client-caption">passed ${passed} of ${total} cases</p>
+          <p class="client-score">${score}</p>
+          <p class="client-caption">${caption}</p>
           <p class="client-pills">${pills}</p>
         </article>`;
 }
@@ -122,6 +139,7 @@ export function renderBadge(summary) {
 export function renderScoreboard({ input, data } = loadScoreboard()) {
   const { generated, cases } = data;
   const summary = summarize(data);
+  const shared = sharedUntested(summary, cases);
   const provenance = createHash('sha256').update(input).digest('hex') === snapshotHash
     ? ' · <code>trial/no-refresh-token</code> · <code>1cb3682</code>'
     : '';
@@ -169,7 +187,7 @@ export function renderScoreboard({ input, data } = loadScoreboard()) {
         <h2 id="sum-h">Clients</h2>
         <p class="lead">A pass is 3 clean runs out of 3.</p>
         <div class="client-grid">
-${summary.map(renderSummary).join('\n')}
+${summary.map(row => renderSummary(row, cases, shared)).join('\n')}
         </div>
       </div>
     </section>

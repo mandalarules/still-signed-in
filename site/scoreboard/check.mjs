@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { loadScoreboard, renderBadge, renderScoreboard, summarize } from './build.mjs';
+import { isPartial, loadScoreboard, renderBadge, renderScoreboard, sharedUntested, summarize } from './build.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const scores = JSON.parse(read('../../results/scoreboard.json'));
@@ -55,23 +55,45 @@ try {
   // Client summary cards: one per client, in table order, with status-based math.
   const cards = [...html.matchAll(/<article class="client-card[^"]*" data-client="([^"]*)">([\s\S]*?)<\/article>/g)];
   assert.deepEqual(cards.map(([, name]) => decode(name)), clientNames, 'Client cards are missing, extra, or reordered.');
-  for (const [index, { client, tally, passed, total }] of summary.entries()) {
+  const shared = sharedUntested(summary, scores.cases);
+  const n = scores.cases.length;
+  for (const [index, row] of summary.entries()) {
+    const { client, tally, passed, total } = row;
     const card = cards[index][2];
     const expectedPassed = scores.cases.filter(({ id }) => scores.clients[client]?.[id]?.status === 'PASS').length;
     const expectedTotal = scores.cases.filter(({ id }) =>
       ['PASS', 'FAIL', 'INCOMPLETE'].includes(scores.clients[client]?.[id]?.status)).length;
     assert.equal(passed, expectedPassed, `${client} pass count`);
     assert.equal(total, expectedTotal, `${client} counted cases`);
-    if (total) {
+    if (total && isPartial(row, scores.cases, shared)) {
+      assert.ok(card.includes(`<p class="client-score">${total} of ${n} tested</p>`), `${client} partial card score`);
+      assert.ok(card.includes(`<p class="client-caption">passed ${passed} of ${n} cases</p>`), `${client} partial card caption`);
+      assert.ok(!card.includes(`>${passed}/${total}<`), `${client} partial card must not show a bare ${passed}/${total}`);
+    } else if (total) {
       assert.ok(card.includes(`<p class="client-score">${passed}/${total}</p>`), `${client} card score`);
       assert.ok(card.includes(`<p class="client-caption">passed ${passed} of ${total} cases</p>`), `${client} card caption`);
     } else {
       assert.ok(card.includes('<p class="client-score">Not tested yet</p>'), `${client} card should say not tested`);
+      assert.ok(!card.includes('client-reason'), `${client} card must not show an internal reason`);
     }
     for (const [status, n] of Object.entries(tally)) {
       const pill = `<span class="status status-${status.toLowerCase()}">${n} ${status}</span>`;
       assert.equal(card.includes(pill), n > 0, `${client} card ${status} pill`);
     }
+  }
+
+  // Known cards from Anthony's Dec 6 wording fix.
+  const cardText = name => cards.find(([, c]) => decode(c) === name)?.[2] ?? '';
+  for (const [name, score] of [['Claude Code', '9/11'], ['Codex', '5/11'], ['Grok Build terminal', '7/11'], ['opencode', '5/11'], ['Grok Bot', '6/11']]) {
+    if (clientNames.includes(name)) assert.ok(cardText(name).includes(`<p class="client-score">${score}</p>`), `${name} card should stay ${score}`);
+  }
+  if (clientNames.includes('Antigravity')) {
+    assert.ok(cardText('Antigravity').includes('<p class="client-score">6 of 12 tested</p>'), 'Antigravity card should read 6 of 12 tested');
+  }
+
+  // Internal notes about who runs tests stay off the public page.
+  for (const phrase of ['Needs Anthony', 'at the Mini', 'hangs after sign-in']) {
+    assert.ok(!html.includes(phrase), `Internal phrase on the public page: ${phrase}`);
   }
 
   // Case jump links must each land on a case section.
