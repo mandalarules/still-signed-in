@@ -66,7 +66,7 @@ try {
     assert.equal(passed, expectedPassed, `${client} pass count`);
     assert.equal(total, expectedTotal, `${client} counted cases`);
     if (total && isPartial(row, scores.cases, shared)) {
-      assert.ok(card.includes(`<p class="client-score">${total} of ${n} tested</p>`), `${client} partial card score`);
+      assert.ok(card.includes(`<p class="client-score">${passed}/${n}</p>`), `${client} partial card score`);
       assert.ok(card.includes(`<p class="client-caption">passed ${passed} of ${n} cases</p>`), `${client} partial card caption`);
       assert.ok(!card.includes(`>${passed}/${total}<`), `${client} partial card must not show a bare ${passed}/${total}`);
     } else if (total) {
@@ -88,7 +88,11 @@ try {
     if (clientNames.includes(name)) assert.ok(cardText(name).includes(`<p class="client-score">${score}</p>`), `${name} card should stay ${score}`);
   }
   if (clientNames.includes('Antigravity')) {
-    assert.ok(cardText('Antigravity').includes('<p class="client-score">6 of 12 tested</p>'), 'Antigravity card should read 6 of 12 tested');
+    const ag = cardText('Antigravity');
+    assert.ok(ag.includes('<p class="client-score">6/12</p>'), 'Antigravity card should read 6/12');
+    assert.ok(ag.includes('<p class="client-caption">passed 6 of 12 cases</p>'), 'Antigravity caption should read passed 6 of 12 cases');
+    assert.ok(!ag.includes('>6/6<'), 'Antigravity card must not show a bare 6/6');
+    assert.ok(!ag.includes(' tested</p>'), 'Antigravity card must not use the old tested wording');
   }
 
   // Internal notes about who runs tests stay off the public page.

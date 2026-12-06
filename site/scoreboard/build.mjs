@@ -111,7 +111,7 @@ function renderSummary(row, cases, shared) {
   const pills = STATUSES.filter(status => tally[status] > 0)
     .map(status => pill(status, `${tally[status]} ${status}`)).join(' ');
   const partial = isPartial(row, cases, shared);
-  const score = partial ? `${total} of ${cases.length} tested` : `${passed}/${total}`;
+  const score = partial ? `${passed}/${cases.length}` : `${passed}/${total}`;
   const caption = partial ? `passed ${passed} of ${cases.length} cases` : `passed ${passed} of ${total} cases`;
   return `        <article class="client-card" data-client="${escape(client)}">
           <h3>${escape(client)}</h3>
