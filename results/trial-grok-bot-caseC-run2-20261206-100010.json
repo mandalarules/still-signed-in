@@ -1,0 +1,27 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "C",
+  "case_name": "early expiry",
+  "client": "Grok Bot",
+  "client_slug": "grok-bot",
+  "client_version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+  "run": 2,
+  "started": "2026-12-06T09:59:30-05:00",
+  "finished": "2026-12-06T10:00:10-05:00",
+  "server": "our own reference test server, reached over a private network (tailnet only)",
+  "variant": "grok-bot-hosted",
+  "passed": true,
+  "outcome": "AUTO_REFRESH",
+  "evidence": "server: tool call worked after early expiry (1 refresh ok, 1 expired 401, no new sign-in)",
+  "note": "Local results only. Not published to the live scoreboard.",
+  "server_after_expiry": {
+    "tool_calls_ok": 1,
+    "mcp_401": {
+      "expired": 1
+    },
+    "new_signin_tokens": 0,
+    "refresh_requested": 1,
+    "refresh_ok": 1
+  }
+}

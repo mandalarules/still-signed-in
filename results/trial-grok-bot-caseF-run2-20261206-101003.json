@@ -1,0 +1,30 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "F",
+  "case_name": "refresh-token reuse revokes the family",
+  "client": "Grok Bot",
+  "client_slug": "grok-bot",
+  "client_version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+  "run": 2,
+  "started": "2026-12-06T10:09:43-05:00",
+  "finished": "2026-12-06T10:10:03-05:00",
+  "server": "our own reference test server, reached over a private network (tailnet only)",
+  "variant": "grok-bot-hosted",
+  "passed": true,
+  "outcome": "COLLISION_STEP_PASSED",
+  "evidence": "same pattern as B: 2 expired 401s, only 1 refresh, both tool calls ok. The reuse-revokes-family path never triggered. The harness follow-up that force-revokes the family was skipped so it would not cost a reconnect tap. The family-revoke step was not run, so the case has no final verdict.",
+  "note": "Local results only. Not published to the live scoreboard.",
+  "incomplete": true,
+  "server_after_expiry": {
+    "tool_calls_ok": 2,
+    "mcp_401": {
+      "expired": 2
+    },
+    "refresh_requested": 1,
+    "refresh_ok": 1,
+    "family_revoked": 0,
+    "new_signin_tokens": 0
+  },
+  "scored_as": "INCOMPLETE"
+}

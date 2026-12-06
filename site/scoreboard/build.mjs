@@ -33,8 +33,8 @@ const blank = { status: 'UNTESTED', passed: 0, runs: 0 };
 const hasRecordedResult = caseId => clientRows.some(([, results]) => results[caseId]?.runs > 0);
 const tested = cases.filter(({ id }) => hasRecordedResult(id)).length;
 
-function renderRow(client, { status, passed, runs, version, date }) {
-  if (!['PASS', 'FAIL', 'UNTESTED'].includes(status) ||
+function renderRow(client, { status, passed, runs, version, date, public_note: note }) {
+  if (!['PASS', 'FAIL', 'INCOMPLETE', 'UNTESTED'].includes(status) ||
       !Number.isInteger(passed) || !Number.isInteger(runs) ||
       passed < 0 || passed > runs) {
     throw new Error(`Invalid result for ${client}: ${status} ${passed}/${runs}`);
@@ -43,7 +43,7 @@ function renderRow(client, { status, passed, runs, version, date }) {
             <th scope="row">${escape(client)}</th>
             <td><span class="status status-${status.toLowerCase()}">${status}</span>
               <span class="count">${passed}/${runs}</span></td>
-            <td class="run">${version ? `<span>${escape(version)}</span>` : ''}${date ? `<time datetime="${escape(date)}">${escape(date.slice(0, 10))}</time>` : ''}</td>
+            <td class="run">${version ? `<span>${escape(version)}</span>` : ''}${date ? `<time datetime="${escape(date)}">${escape(date.slice(0, 10))}</time>` : ''}${note ? `<small class="note">${escape(note)}</small>` : ''}</td>
           </tr>`;
 }
 
@@ -70,21 +70,22 @@ ${clientRows.map(([client, results]) => renderRow(client, results[id] ?? blank))
 
 
 function tally(results) {
-  let pass = 0, fail = 0, untested = 0;
+  let pass = 0, fail = 0, incomplete = 0, untested = 0;
   for (const { id } of cases) {
     const status = (results[id] ?? blank).status;
     if (status === 'PASS') pass++;
     else if (status === 'FAIL') fail++;
+    else if (status === 'INCOMPLETE') incomplete++;
     else untested++;
   }
-  return { pass, fail, untested };
+  return { pass, fail, incomplete, untested };
 }
 
 function renderSummary([client, results]) {
-  const { pass, fail, untested } = tally(results);
+  const { pass, fail, incomplete, untested } = tally(results);
   const tested = pass + fail > 0;
   const counts = tested
-    ? `${pass} pass · ${fail} fail · ${untested} untested`
+    ? `${pass} pass · ${fail} fail${incomplete ? ` · ${incomplete} incomplete` : ''} · ${untested} untested`
     : 'not tested';
   return `    <li class="${tested ? 'tested' : 'untested-client'}"><strong>${escape(client)}</strong> <span>${counts}</span></li>`;
 }
@@ -111,6 +112,7 @@ const html = `<!doctype html>
       <ul>
         <li><strong>Our own test server only.</strong> Every result comes from the project's own reference sign-in server (fake data, running locally). It says nothing about how any other MCP server behaves.</li>
         <li><strong>A case passes only at 3/3.</strong> Anything less than 3 of 3 is a FAIL, so 2/3 is a FAIL.</li>
+        <li><strong>INCOMPLETE means no verdict yet.</strong> Some runs need a person to sign in by hand each time. Where we could not finish all 3 runs, the cell says INCOMPLETE and the note says what is missing. It is not a pass.</li>
         <li><strong>Not run means UNTESTED.</strong> UNTESTED is not a fail and not a pass. We simply have no result. Untested rows show 0/0.</li>
       </ul>
       <p class="sub">Rule as stored with the data: “A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.”</p>
@@ -118,6 +120,7 @@ const html = `<!doctype html>
     <section aria-label="Legend" class="legend">
       <span class="item"><span class="status status-pass">PASS</span> 3 of 3 runs passed</span>
       <span class="item"><span class="status status-fail">FAIL</span> fewer than 3 of 3</span>
+      <span class="item"><span class="status status-incomplete">INCOMPLETE</span> not all runs done, no verdict</span>
       <span class="item"><span class="status status-untested">UNTESTED</span> not run, no result</span>
     </section>
     <section aria-labelledby="sum-h">

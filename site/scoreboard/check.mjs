@@ -24,13 +24,13 @@ try {
     assert.ok(body, `Case ${id} is missing its result rows.`);
     const rows = [...body.matchAll(/<tr>/g)];
     const results = [...body.matchAll(
-      /<tr>\s*<th scope="row">([^<]*)<\/th>\s*<td><span class="status status-([a-z]+)">([^<]*)<\/span>\s*<span class="count">([^<]*)<\/span><\/td>\s*<td class="run">(?:<span>([^<]*)<\/span>)?(?:\s*<time datetime="([^"]+)">([^<]*)<\/time>)?<\/td>\s*<\/tr>/g,
+      /<tr>\s*<th scope="row">([^<]*)<\/th>\s*<td><span class="status status-([a-z]+)">([^<]*)<\/span>\s*<span class="count">([^<]*)<\/span><\/td>\s*<td class="run">(?:<span>([^<]*)<\/span>)?(?:\s*<time datetime="([^"]+)">([^<]*)<\/time>)?(?:<small class="note">([^<]*)<\/small>)?<\/td>\s*<\/tr>/g,
     )];
     assert.equal(results.length, rows.length, `Case ${id} has a malformed result row.`);
     assert.deepEqual(results.map(row => decode(row[1])), clientNames,
       `Case ${id} has missing, extra, or reordered clients.`);
 
-    for (const [, name, style, status, count, version, date, displayDate] of results) {
+    for (const [, name, style, status, count, version, date, displayDate, note] of results) {
       const client = decode(name);
       const cell = Object.hasOwn(scores.clients, client) ? scores.clients[client][id] : undefined;
       const label = `${client}, case ${id}`;
@@ -40,6 +40,7 @@ try {
       assert.equal(decode(version ?? ''), cell?.version ?? '', `${label} client version`);
       assert.equal(decode(date ?? ''), cell?.date ?? '', `${label} run timestamp`);
       assert.equal(decode(displayDate ?? ''), cell?.date?.slice(0, 10) ?? '', `${label} run date`);
+      assert.equal(decode(note ?? ''), cell?.public_note ?? '', `${label} note`);
       checked++;
     }
   }

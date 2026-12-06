@@ -1,0 +1,101 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "J",
+  "case_name": "expiry signaled as HTTP 403",
+  "client": "Grok Build terminal",
+  "client_slug": "grok-build-terminal",
+  "client_version": "grok 1.0.98 (11c359439e88)",
+  "run": 2,
+  "started": "2026-12-05T22:15:21-05:00",
+  "server": "our reference test server (SSI_EXPIRED_STATUS=403, early expiry; body still invalid_token)",
+  "variant": "",
+  "tag": "grok-build-terminal-J2",
+  "add": {
+    "ok": true,
+    "note": "Added HTTP MCP server 'ssi-trial' with URL: http://127.0.0.1:8789/mcp to user config\nFile modified: ~/.grok/config.toml\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "rize?response_type=code&client_id=ssi_wju0YfPmfUeI&state=<scrubbed>&code_challenge=<scrubbed>&code_challenge_method=S256&redirect_uri=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n"
+  },
+  "baseline": [
+    {
+      "reply": "I'll look up the `recommendation_log` tool schema, then call it with `action=read` and count the entries.\n\nThe recommendation log returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 4
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 69,
+  "_window": {
+    "tool_calls_ok": 1,
+    "mcp_401": {
+      "expired": 2,
+      "no_token": 1
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 1,
+    "refresh_ok": 1,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "I'll look up the `recommendation_log` schema, then call it with `action=read` and count the entries.\n\nThe recommendation log returned 0 entries.",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 2,
+          "no_token": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-grok-build-terminal-J2-post1.log"
+    }
+  ],
+  "status_after": "ssi-trial: <url>",
+  "outcome": "REFRESHED_ON_403",
+  "passed": true,
+  "evidence": "client refreshed after a 403 invalid_token and the tool worked (1 refresh ok, 401/403 events {'expired': 2, 'no_token': 1})",
+  "finished": "2026-12-05T22:16:43-05:00"
+}

@@ -1,0 +1,28 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "J",
+  "case_name": "expiry signaled as HTTP 403",
+  "client": "Grok Bot",
+  "client_slug": "grok-bot",
+  "client_version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+  "run": 1,
+  "started": "2026-12-06T10:06:37-05:00",
+  "finished": "2026-12-06T10:06:45-05:00",
+  "server": "our own reference test server, reached over a private network (tailnet only)",
+  "variant": "grok-bot-hosted",
+  "passed": false,
+  "outcome": "RAW_ERROR_NO_REFRESH",
+  "evidence": "expired token answered with HTTP 403; no refresh was attempted; tool call failed. Connector said: HTTP MCP tool execution failed: Streamable HTTP error: Error POSTing to endpoint: {\"error\":\"invalid_token\",\"error_description\":\"expired\"}. A later recovery call (not scored) worked once the server was switched back to 401.",
+  "note": "Local results only. Not published to the live scoreboard.",
+  "client_message": "HTTP MCP tool execution failed: Streamable HTTP error: Error POSTing to endpoint: {\"error\":\"invalid_token\",\"error_description\":\"expired\"}",
+  "server_after_expiry": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "expired": 2
+    },
+    "refresh_requested": 0,
+    "refresh_ok": 0,
+    "new_signin_tokens": 0
+  }
+}

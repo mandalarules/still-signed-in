@@ -1,0 +1,37 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "L",
+  "case_name": "no refresh token, honest short lifetime",
+  "client": "Grok Bot",
+  "client_slug": "grok-bot",
+  "client_version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+  "run": 1,
+  "started": "2026-12-06T10:11:20-05:00",
+  "finished": "2026-12-06T10:12:44-05:00",
+  "server": "our own reference test server, reached over a private network (tailnet only)",
+  "variant": "grok-bot-hosted",
+  "passed": false,
+  "outcome": "SIGNIN_LOOP_NO_REFRESH_TOKEN",
+  "evidence": "Anthony's 10:11 AM ET reconnect completed on the server: authorize_approved and token_issued (grant=authorization_code, refresh_issued=false, refresh_token_in_response=false, access_ttl=120, expires_in=120). That is a valid case L sign-in. GetDynamicTools then showed namespaceStatus=needsAuth with no tools. The baseline recommendation_log call (the first call after that sign-in) failed immediately with: ssi-tailnet (server id: user-ssi-tailnet) requires authentication. Reconnect it in this app's connector settings. Do not retry this call. No tools/call reached the server after the new token was issued. Digest from 10:11:00 ET: tool_calls_ok 0, authorize_approved 1, token_issued:authorization_code 1, mcp_401:no_token 8 (including one at 10:12:44 ET from the baseline call), discovery_served 18. The new access token was never presented. Did not wait 135s and did not retry. Runs 2 and 3 need Anthony's taps and are not scored as fails. Reading of the log: right after the token was issued the connector sent initialize with no token 8 times (mcp_401 no_token) and went straight back to needsAuth. That is a sign-in loop, and the failure is immediate each time.",
+  "note": "Local results only. Not published to the live scoreboard.",
+  "incomplete": true,
+  "needs_taps_for_remaining_runs": true,
+  "client_message": "ssi-tailnet (server id: user-ssi-tailnet) requires authentication. Reconnect it in this app's connector settings. Do not retry this call.",
+  "preconditions": {
+    "refresh_token_received_by_client": false,
+    "access_ttl_real": 120,
+    "advertised_ttl": 120,
+    "token_issued_grant": "authorization_code"
+  },
+  "server_after_signin": {
+    "tool_calls_ok": 0,
+    "authorize_approved": 1,
+    "new_signin_tokens": 1,
+    "mcp_401": {
+      "no_token": 8
+    },
+    "refresh_requested": 0
+  },
+  "scored_as": "FAIL"
+}

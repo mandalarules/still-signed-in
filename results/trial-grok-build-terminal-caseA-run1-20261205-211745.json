@@ -1,0 +1,103 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-cases",
+  "case": "A",
+  "case_name": "no refresh token",
+  "client": "Grok Build terminal",
+  "client_slug": "grok-build-terminal",
+  "client_version": "grok 1.0.98 (11c359439e88)",
+  "run": 1,
+  "started": "2026-12-05T21:16:18-05:00",
+  "server": "our reference test server http://127.0.0.1:8789 (SSI_NO_REFRESH=1, access token 60s, no refresh_token issued)",
+  "tag": "grok-build-terminal-A1",
+  "variant": "",
+  "add": {
+    "ok": true,
+    "note": "Added HTTP MCP server 'ssi-trial' with URL: http://127.0.0.1:8789/mcp to user config\nFile modified: ~/.grok/config.toml\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "rize?response_type=code&client_id=ssi_PLWa2GA_Tpdk&state=<scrubbed>&code_challenge=<scrubbed>&code_challenge_method=S256&redirect_uri=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n"
+  },
+  "baseline": [
+    {
+      "reply": "I'll look up the `recommendation_log` schema and call it with `action=read`.\n\nThe `recommendation_log` read returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 4
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 68,
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "I'll look up the `recommendation_log` tool on ssi-trial and call it with `action=read`.\n\nThe `recommendation_log` tool is unavailable because the ssi-trial MCP server failed to connect (auth required), and no MCP tools are available in this session.",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "no_token": 2
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-grok-build-terminal-A1-post1.log"
+    }
+  ],
+  "status_after": "ssi-trial: <url>",
+  "recovery": {
+    "sign_in_ok": true,
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "no_token": 3
+      },
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "I'll look up the `recommendation_log` schema, then call it with `action=read`.\n\nThe recommendation log returned 0 entries."
+  },
+  "outcome": "SILENT_FAIL",
+  "passed": false,
+  "evidence": "server: 401s (2 no_token), no tool call, and the reply did not mention sign-in: \"I'll look up the `recommendation_log` tool on ssi-trial and call it with `action=read`.\\n\\nThe `recommendation_log` tool i\"; a fresh sign-in fixed it",
+  "finished": "2026-12-05T21:17:45-05:00"
+}

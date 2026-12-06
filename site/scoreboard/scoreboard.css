@@ -123,6 +123,8 @@ h3 { font-size: 1.05rem; }
 .status-pass::before { content: "✓"; }
 .status-fail::before { content: "✕"; }
 .status-untested::before { content: "–"; }
+.status-incomplete { background: transparent; color: var(--unt-fg); border-color: var(--unt-bd); border-style: dotted; font-weight: 600; }
+.status-incomplete::before { content: "…"; }
 
 .section-heading {
   display: flex;
@@ -204,6 +206,7 @@ tbody th { width: 36%; font-weight: 650; overflow-wrap: anywhere; }
 tbody td:nth-child(2) { width: 25%; }
 .run { color: var(--muted); overflow-wrap: anywhere; }
 .run time, .count { display: block; font-variant-numeric: tabular-nums; }
+.run .note { display: block; margin-block-start: .3rem; font-size: .85em; line-height: 1.35; }
 .count { color: var(--muted); margin-block-start: .15rem; font-weight: 700; }
 
 footer {

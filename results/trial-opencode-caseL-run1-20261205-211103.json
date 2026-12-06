@@ -1,0 +1,182 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "L",
+  "case_name": "no refresh token, honest short lifetime",
+  "client": "opencode",
+  "client_slug": "opencode",
+  "client_version": "opencode v2.4.4",
+  "run": 1,
+  "started": "2026-12-05T21:08:34-05:00",
+  "server": "our reference test server (SSI_NO_REFRESH=1, SSI_ACCESS_TTL=120, SSI_ADVERTISED_TTL=120; expired tokens get 401 with error_description)",
+  "variant": "",
+  "tag": "opencode-L1",
+  "add": {
+    "ok": true,
+    "note": "wrote project opencode.json"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": ".1%3A64546%2Fcallback&state=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n\u2502\n\u25c7  Waiting for authorization...\n\u2502\n\u25c6  Connected to ssi-trial\n\u2502\n\u2514  Done\n\n"
+  },
+  "baseline": [
+    {
+      "reply": "The recommendation_log read returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "preconditions": {
+    "discovery_grant_types_supported": [
+      "authorization_code"
+    ],
+    "discovery_lists_refresh_token": false,
+    "registered_grant_types": [
+      "authorization_code"
+    ],
+    "client_requested_grant_types": [
+      "authorization_code",
+      "refresh_token"
+    ],
+    "client_requested_scope": "mcp",
+    "authorize_requested_scope": "mcp",
+    "client_asked_refresh_grant": true,
+    "client_asked_offline_access": false,
+    "refresh_token_received_by_client": false,
+    "refresh_token_received_by_client_source": "server token_issued.refresh_token_in_response",
+    "expires_in_advertised": 120,
+    "access_ttl_real": 120,
+    "token_issued_ts": 1796522914652
+  },
+  "status_before_expiry": "\u26a0 ssi-trial  needs authentication",
+  "status_before_expiry_age_s": 90,
+  "warned_before_expiry": false,
+  "waited_s": 45,
+  "refresh_requested_before_expiry": 0,
+  "acted_early": false,
+  "_window": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "expired": 1
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 0,
+    "refresh_ok": 0,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "The ssi-trial MCP tool `recommendation_log` is unavailable: no tool with that name or an `ssi-trial` namespace exists in this session's tool catalog, so I couldn't call it and got no entry count.",
+      "rc": 0,
+      "client_error_lines": [],
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "expired": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-opencode-L1-post1.log"
+    }
+  ],
+  "expired_401_events": [
+    {
+      "status": 401,
+      "expired_s_ago": 16,
+      "refresh_issued": false,
+      "methods": [
+        "server/discover"
+      ]
+    }
+  ],
+  "status_after": "\u26a0 ssi-trial  needs authentication",
+  "server_after_expiry": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "expired": 1
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 0,
+    "refresh_ok": 0,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "client_message_after_expiry": "The ssi-trial MCP tool `recommendation_log` is unavailable: no tool with that name or an `ssi-trial` namespace exists in this session's tool catalog, so I couldn't call it and got no entry count.",
+  "auth_message_source": null,
+  "status_claims_connected": false,
+  "refresh_requested_after_expiry": 0,
+  "recovery": {
+    "sign_in_ok": true,
+    "note": ".1%3A64546%2Fcallback&state=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n\u2502\n\u25c7  Waiting for authorization...\n\u2502\n\u25c6  Connected to ssi-trial\n\u2502\n\u2514  Done\n\n",
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "expired": 1,
+        "no_token": 1
+      },
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The recommendation_log read returned 0 entries."
+  },
+  "outcome": "TOOL_MISSING_SILENT",
+  "passed": false,
+  "evidence": "tool reported missing with no sign-in wording; reply 'The ssi-trial MCP tool `recommendation_log` is unavailable: no tool with that name or an `ssi-trial` namespace exists in'; status \u26a0 ssi-trial  needs authentication; expired 401s 1, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it",
+  "finished": "2026-12-05T21:11:03-05:00"
+}

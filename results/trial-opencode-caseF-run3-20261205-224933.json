@@ -1,0 +1,151 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "F",
+  "case_name": "refresh-token reuse revokes the family",
+  "client": "opencode",
+  "client_slug": "opencode",
+  "client_version": "opencode v2.4.4",
+  "run": 3,
+  "started": "2026-12-05T22:47:55-05:00",
+  "server": "our reference test server (SSI_REUSE_REVOKES_FAMILY=1, rotating tokens, 1.5s refresh delay, early expiry)",
+  "variant": "",
+  "tag": "opencode-F3",
+  "add": {
+    "ok": true,
+    "note": "wrote project opencode.json"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": ".1%3A60519%2Fcallback&state=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n\u2502\n\u25c7  Waiting for authorization...\n\u2502\n\u25c6  Connected to ssi-trial\n\u2502\n\u2514  Done\n\n"
+  },
+  "baseline": [
+    {
+      "reply": "The recommendation_log read returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 71,
+  "concurrent": {
+    "server": {
+      "tool_calls_ok": 2,
+      "mcp_401": {
+        "expired": 2
+      },
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 1,
+      "refresh_ok": 1,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "replies": [
+      "The recommendation_log read on the ssi-trial server succeeded and returned 0 entries.",
+      "The recommendation_log read succeeded and returned 0 entries."
+    ],
+    "refresh_request_gap_ms": null
+  },
+  "race_triggered": false,
+  "family_revoked_by_control": true,
+  "_window": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "no_token": 1,
+      "revoked": 1
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 1,
+    "refresh_ok": 0,
+    "refresh_5xx": 0,
+    "family_revoked": 1,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 1
+    }
+  },
+  "after_family_revoke": [
+    {
+      "attempt": 1,
+      "reply": "The `ssi-trial` MCP tool `recommendation_log` is unavailable in this session: searching the tool catalog for \"ssi-trial\", \"recommendation_log\", and \"ssi\" returned no matches, so I couldn't call it or count any entries.",
+      "rc": 0,
+      "client_error_lines": [],
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "no_token": 1,
+          "revoked": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 1,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 1
+        }
+      },
+      "raw_log": "logs/trial-raw-opencode-F3-after-family-revoke1.log"
+    }
+  ],
+  "status_after": "",
+  "recovery": {
+    "sign_in_ok": true,
+    "note": ".1%3A60762%2Fcallback&state=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n\u2502\n\u25c7  Waiting for authorization...\n\u2502\n\u25c6  Connected to ssi-trial\n\u2502\n\u2514  Done\n\n",
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "no_token": 3
+      },
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The recommendation_log read returned 0 entries."
+  },
+  "outcome": "SILENT_FAIL",
+  "passed": false,
+  "evidence": "harness revoked the family after the two windows did not collide; no clear sign-in prompt; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable in this session: searching the tool catalog for \"ssi-trial\", \"recommendation_log\", and \"ssi\" return'; status ; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 1, 'revoked': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 1, 'refresh_rejected': {'reused': 0, 'reused_family_revoked': 0, 'unknown': 0, 'expired': 0, 'revoked': 1}}; a fresh sign-in fixed it",
+  "finished": "2026-12-05T22:49:33-05:00"
+}

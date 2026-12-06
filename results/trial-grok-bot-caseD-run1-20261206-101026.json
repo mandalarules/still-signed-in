@@ -1,0 +1,33 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "D",
+  "case_name": "revoke then re-sign-in",
+  "client": "Grok Bot",
+  "client_slug": "grok-bot",
+  "client_version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+  "run": 1,
+  "started": "2026-12-06T10:10:21-05:00",
+  "finished": "2026-12-06T10:10:26-05:00",
+  "server": "our own reference test server, reached over a private network (tailnet only)",
+  "variant": "grok-bot-hosted",
+  "passed": true,
+  "outcome": "CLEAN_SIGNIN_NEEDED",
+  "evidence": "after a global revoke: 1 revoked 401, 1 refresh rejected as revoked, no tool call. Connector said: ssi-tailnet (server id: user-ssi-tailnet) requires authentication. Reconnect it in this app's connector settings. Do not retry this call. Recovery (a fresh sign-in) was not done in this run; it needs Anthony's tap. Runs 2 and 3 need taps and are not scored as fails.",
+  "note": "Local results only. Not published to the live scoreboard.",
+  "incomplete": true,
+  "needs_taps_for_remaining_runs": true,
+  "client_message": "ssi-tailnet (server id: user-ssi-tailnet) requires authentication. Reconnect it in this app's connector settings. Do not retry this call.",
+  "server_after_revoke": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "revoked": 1
+    },
+    "refresh_requested": 1,
+    "refresh_rejected": {
+      "revoked": 1
+    },
+    "new_signin_tokens": 0
+  },
+  "scored_as": "INCOMPLETE"
+}

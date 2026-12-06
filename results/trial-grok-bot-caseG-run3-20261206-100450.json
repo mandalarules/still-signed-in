@@ -1,0 +1,29 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "G",
+  "case_name": "refresh endpoint 5xx then recovers",
+  "client": "Grok Bot",
+  "client_slug": "grok-bot",
+  "client_version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+  "run": 3,
+  "started": "2026-12-06T10:00:30-05:00",
+  "finished": "2026-12-06T10:04:50-05:00",
+  "server": "our own reference test server, reached over a private network (tailnet only)",
+  "variant": "grok-bot-hosted",
+  "passed": true,
+  "outcome": "RECOVERED_AFTER_5XX",
+  "evidence": "two refresh 503s; connector said \"HTTP MCP tool execution failed: The MCP server's OAuth provider could not issue a new access token right now; try again shortly\" on the first tries; a third try within ~20s made no new refresh attempt; after ~70s a refresh succeeded and the tool call worked (2 refresh_5xx, then 1 refresh ok, tool_calls_ok 1, no new sign-in)",
+  "note": "Local results only. Not published to the live scoreboard.",
+  "client_message": "HTTP MCP tool execution failed: The MCP server's OAuth provider could not issue a new access token right now; try again shortly",
+  "server_after_expiry": {
+    "tool_calls_ok": 1,
+    "refresh_5xx": 2,
+    "refresh_requested": 3,
+    "refresh_ok": 1,
+    "mcp_401": {
+      "expired": 3
+    },
+    "new_signin_tokens": 0
+  }
+}

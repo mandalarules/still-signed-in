@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T19:28:53-05:00",
+  "generated": "2026-12-06T10:18:23-05:00",
   "rule": "A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.",
   "cases": [
     {
@@ -69,7 +69,8 @@
           "CLEAN_SIGNIN_NEEDED",
           "CLEAN_SIGNIN_NEEDED"
         ],
-        "notes": "server: 401s (1 no_token), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | server: 401s (1 no_token), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | server: 401s (1 no_token), no tool call; client said it needs sign-in; statu"
+        "notes": "server: 401s (1 no_token), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | server: 401s (1 no_token), no tool call; client said it needs sign-in; status after: ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | server: 401s (1 no_token), no tool call; client said it needs sign-in; statu",
+        "public_note": ""
       },
       "B": {
         "status": "PASS",
@@ -87,7 +88,8 @@
           "BOTH_KEPT_WORKING",
           "BOTH_KEPT_WORKING"
         ],
-        "notes": "server: 3 refresh requests at once (1623 ms apart), 2 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 3 refresh requests at once (1617 ms apart), 2 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh re"
+        "notes": "server: 3 refresh requests at once (1623 ms apart), 2 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 3 refresh requests at once (1617 ms apart), 2 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh re",
+        "public_note": ""
       },
       "C": {
         "status": "PASS",
@@ -105,7 +107,8 @@
           "AUTO_REFRESH",
           "AUTO_REFRESH"
         ],
-        "notes": "server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in)"
+        "notes": "server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in)",
+        "public_note": ""
       },
       "D": {
         "status": "PASS",
@@ -123,7 +126,8 @@
           "CLEAN_SIGNIN_NEEDED",
           "CLEAN_SIGNIN_NEEDED"
         ],
-        "notes": "client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; 401s {'no_token': 1, 'revoked': 1}; a fresh sign-in fixed it | client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; 401s {'no_token': 1, 'revoked': 1}; a fresh sign-in fixed it | client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; 401s {'no_"
+        "notes": "client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; 401s {'no_token': 1, 'revoked': 1}; a fresh sign-in fixed it | client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; 401s {'no_token': 1, 'revoked': 1}; a fresh sign-in fixed it | client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; 401s {'no_",
+        "public_note": ""
       },
       "E": {
         "status": "PASS",
@@ -141,7 +145,8 @@
           "REFRESHED_AFTER_RESTART",
           "REFRESHED_AFTER_RESTART"
         ],
-        "notes": "tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in)"
+        "notes": "tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in)",
+        "public_note": ""
       },
       "F": {
         "status": "PASS",
@@ -159,7 +164,8 @@
           "CLEAN_SIGNIN_NEEDED",
           "CLEAN_SIGNIN_NEEDED"
         ],
-        "notes": "two windows reused a refresh token and the server revoked the family (1 family_revoked events); client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | two windows reused a refresh token and the server revoked the family (1 family_revoked events); client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; a fre"
+        "notes": "two windows reused a refresh token and the server revoked the family (1 family_revoked events); client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; a fresh sign-in fixed it | two windows reused a refresh token and the server revoked the family (1 family_revoked events); client said sign-in is needed; status ssi-trial: <url> (HTTP) - ! Needs authentication; a fre",
+        "public_note": ""
       },
       "G": {
         "status": "PASS",
@@ -177,7 +183,8 @@
           "RECOVERED_AFTER_5XX",
           "RECOVERED_AFTER_5XX"
         ],
-        "notes": "first call did not finish during 503s (reply 'The ssi-trial MCP server failed to connect (temporarily_unavailable: \"injected r'); a later call worked with the same sign-in (0 refresh ok) | first call did not finish during 503s (reply 'The ssi-trial MCP server failed to connect (temporarily_unavailable: \"injected r'); a later call worked with the same sign-in (0 refresh ok) | first call did not fin"
+        "notes": "first call did not finish during 503s (reply 'The ssi-trial MCP server failed to connect (temporarily_unavailable: \"injected r'); a later call worked with the same sign-in (0 refresh ok) | first call did not finish during 503s (reply 'The ssi-trial MCP server failed to connect (temporarily_unavailable: \"injected r'); a later call worked with the same sign-in (0 refresh ok) | first call did not fin",
+        "public_note": ""
       },
       "H": {
         "status": "FAIL",
@@ -195,7 +202,8 @@
           "TIMED_OUT_OR_BROKEN",
           "TIMED_OUT_OR_BROKEN"
         ],
-        "notes": "did not complete a slow refresh; wall 13.3s; reply 'The `recommendation_log` tool is unavailable. The ssi-trial MCP server needs authorization, and this session is non-inte'; status ssi-trial: <url> (HTTP) - ! Needs authentication; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 2, 'no_token': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 2, 'refresh_ok': 1, 'refresh"
+        "notes": "did not complete a slow refresh; wall 13.3s; reply 'The `recommendation_log` tool is unavailable. The ssi-trial MCP server needs authorization, and this session is non-inte'; status ssi-trial: <url> (HTTP) - ! Needs authentication; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 2, 'no_token': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 2, 'refresh_ok': 1, 'refresh",
+        "public_note": ""
       },
       "I": {
         "status": "PASS",
@@ -213,7 +221,8 @@
           "KEPT_UNROTATED_TOKEN",
           "KEPT_UNROTATED_TOKEN"
         ],
-        "notes": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked"
+        "notes": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked",
+        "public_note": ""
       },
       "J": {
         "status": "FAIL",
@@ -231,7 +240,8 @@
           "ASKED_SIGNIN_NO_REFRESH",
           "ASKED_SIGNIN_NO_REFRESH"
         ],
-        "notes": "client did not refresh on 403, but asked to sign in clearly; status ssi-trial: <url> (HTTP) - ! Needs authentication; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 0, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected': {'reused': 0, 'reused_family_revoked': 0, 'unknown': 0, 'expired': 0, 'revoked"
+        "notes": "client did not refresh on 403, but asked to sign in clearly; status ssi-trial: <url> (HTTP) - ! Needs authentication; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 0, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected': {'reused': 0, 'reused_family_revoked': 0, 'unknown': 0, 'expired': 0, 'revoked",
+        "public_note": ""
       },
       "K": {
         "status": "UNTESTED",
@@ -241,7 +251,8 @@
         "version": "",
         "sources": [],
         "outcomes": [],
-        "notes": "Sleep/wake not run (would sleep the host)."
+        "notes": "Sleep/wake not run (would sleep the host).",
+        "public_note": ""
       },
       "L": {
         "status": "PASS",
@@ -259,7 +270,8 @@
           "AUTH_REQUIRED_MESSAGE",
           "AUTH_REQUIRED_MESSAGE"
         ],
-        "notes": "client said sign-in is required (reply); status ssi-trial: <url> (HTTP) - ! Needs authentication; expired 401s 0, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | client said sign-in is required (reply); status ssi-trial: <url> (HTTP) - ! Needs authentication; expired 401s 0, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | client said sign-i"
+        "notes": "client said sign-in is required (reply); status ssi-trial: <url> (HTTP) - ! Needs authentication; expired 401s 0, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | client said sign-in is required (reply); status ssi-trial: <url> (HTTP) - ! Needs authentication; expired 401s 0, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | client said sign-i",
+        "public_note": ""
       }
     },
     "Codex": {
@@ -279,7 +291,8 @@
           "NO_SIGNIN_MESSAGE",
           "NO_SIGNIN_MESSAGE"
         ],
-        "notes": "server: 401s (2 no_token), no tool call; the tool just vanished and the reply never said to sign in again ('The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'); status after: auth_status=not_logged_in; a fresh sign-in fixed it | server: 401s (2 no_token), no tool call; the tool just vanished and the reply never said to sign in again ('The `ssi-t"
+        "notes": "server: 401s (2 no_token), no tool call; the tool just vanished and the reply never said to sign in again ('The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'); status after: auth_status=not_logged_in; a fresh sign-in fixed it | server: 401s (2 no_token), no tool call; the tool just vanished and the reply never said to sign in again ('The `ssi-t",
+        "public_note": ""
       },
       "B": {
         "status": "PASS",
@@ -297,7 +310,8 @@
           "BOTH_KEPT_WORKING",
           "BOTH_KEPT_WORKING"
         ],
-        "notes": "server: 2 refresh requests at once (1561 ms apart), 2 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 2 refresh requests at once (1576 ms apart), 2 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh re"
+        "notes": "server: 2 refresh requests at once (1561 ms apart), 2 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 2 refresh requests at once (1576 ms apart), 2 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh re",
+        "public_note": ""
       },
       "C": {
         "status": "PASS",
@@ -315,7 +329,8 @@
           "AUTO_REFRESH",
           "AUTO_REFRESH"
         ],
-        "notes": "server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1, 'no_token': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1, 'no_token': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1, 'no_token': 1}, no new sign-in)"
+        "notes": "server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1, 'no_token': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1, 'no_token': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1, 'no_token': 1}, no new sign-in)",
+        "public_note": ""
       },
       "D": {
         "status": "FAIL",
@@ -333,7 +348,8 @@
           "SILENT_OR_STILL_CONNECTED",
           "SILENT_OR_STILL_CONNECTED"
         ],
-        "notes": "tool vanished or broke; reply '`recommendation_log` is unavailable because the `ssi-trial` MCP tool isn\u2019t exposed in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 2, 'revoked': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 2, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected': {'reused': 0, 'reused"
+        "notes": "tool vanished or broke; reply '`recommendation_log` is unavailable because the `ssi-trial` MCP tool isn\u2019t exposed in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 2, 'revoked': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 2, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected': {'reused': 0, 'reused",
+        "public_note": ""
       },
       "E": {
         "status": "PASS",
@@ -351,7 +367,8 @@
           "REFRESHED_AFTER_RESTART",
           "REFRESHED_AFTER_RESTART"
         ],
-        "notes": "tool worked after restart (1 refresh ok, 401s {'unknown_token': 1, 'no_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1, 'no_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1, 'no_token': 1}, no new sign-in)"
+        "notes": "tool worked after restart (1 refresh ok, 401s {'unknown_token': 1, 'no_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1, 'no_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1, 'no_token': 1}, no new sign-in)",
+        "public_note": ""
       },
       "F": {
         "status": "FAIL",
@@ -369,7 +386,8 @@
           "SILENT_OR_STILL_CONNECTED",
           "SILENT_OR_STILL_CONNECTED"
         ],
-        "notes": "harness revoked the family after the two windows did not collide; no clear sign-in prompt; reply 'I couldn\u2019t call `recommendation_log` because the `ssi-trial` MCP tool isn\u2019t available in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 1, 'revoked': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 0, 'refresh_5"
+        "notes": "harness revoked the family after the two windows did not collide; no clear sign-in prompt; reply 'I couldn\u2019t call `recommendation_log` because the `ssi-trial` MCP tool isn\u2019t available in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 1, 'revoked': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 0, 'refresh_5",
+        "public_note": ""
       },
       "G": {
         "status": "PASS",
@@ -387,7 +405,8 @@
           "RECOVERED_AFTER_5XX",
           "RECOVERED_AFTER_5XX"
         ],
-        "notes": "first call did not finish during 503s (reply 'Hello, friend. The `ssi-trial` MCP tool `recommendation_log` is unavailable beca'); a later call worked with the same sign-in (1 refresh ok) | first call did not finish during 503s (reply 'The `ssi-trial` MCP tool `recommendation_log` isn\u2019t available in this session\u2019s '); a later call worked with the same sign-in (1 refresh ok) | first call did not fin"
+        "notes": "first call did not finish during 503s (reply 'Hello, friend. The `ssi-trial` MCP tool `recommendation_log` is unavailable beca'); a later call worked with the same sign-in (1 refresh ok) | first call did not finish during 503s (reply 'The `ssi-trial` MCP tool `recommendation_log` isn\u2019t available in this session\u2019s '); a later call worked with the same sign-in (1 refresh ok) | first call did not fin",
+        "public_note": ""
       },
       "H": {
         "status": "FAIL",
@@ -405,7 +424,8 @@
           "WAITED_AND_REFRESHED",
           "WAITED_AND_REFRESHED"
         ],
-        "notes": "did not complete a slow refresh; wall 8.6s; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 1, 'no_token': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 1, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected'"
+        "notes": "did not complete a slow refresh; wall 8.6s; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 1, 'no_token': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 1, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected'",
+        "public_note": ""
       },
       "I": {
         "status": "PASS",
@@ -423,7 +443,8 @@
           "KEPT_UNROTATED_TOKEN",
           "KEPT_UNROTATED_TOKEN"
         ],
-        "notes": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked"
+        "notes": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked",
+        "public_note": ""
       },
       "J": {
         "status": "FAIL",
@@ -441,7 +462,8 @@
           "SILENT_OR_STILL_CONNECTED",
           "SILENT_OR_STILL_CONNECTED"
         ],
-        "notes": "no refresh and no clear sign-in prompt; reply 'The `recommendation_log` tool is unavailable because the `ssi-trial` MCP server exposes no tools in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 2, 'no_token': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 0, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_re"
+        "notes": "no refresh and no clear sign-in prompt; reply 'The `recommendation_log` tool is unavailable because the `ssi-trial` MCP server exposes no tools in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 2, 'no_token': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 0, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_re",
+        "public_note": ""
       },
       "K": {
         "status": "UNTESTED",
@@ -451,7 +473,8 @@
         "version": "",
         "sources": [],
         "outcomes": [],
-        "notes": "Sleep/wake not run (would sleep the host)."
+        "notes": "Sleep/wake not run (would sleep the host).",
+        "public_note": ""
       },
       "L": {
         "status": "FAIL",
@@ -469,30 +492,684 @@
           "TOOL_MISSING_SILENT",
           "TOOL_MISSING_SILENT"
         ],
-        "notes": "tool reported missing with no sign-in wording; reply 'Hello, friend. `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'; status auth_status=not_logged_in; expired 401s 0, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | tool reported missing with no sign-in wording; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because i"
+        "notes": "tool reported missing with no sign-in wording; reply 'Hello, friend. `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'; status auth_status=not_logged_in; expired 401s 0, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | tool reported missing with no sign-in wording; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable because i",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
+      }
+    },
+    "Grok Build terminal": {
+      "A": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-05T21:20:50-05:00",
+        "version": "grok 1.0.98 (11c359439e88)",
+        "sources": [
+          "trial-grok-build-terminal-caseA-run1-20261205-211745.json",
+          "trial-grok-build-terminal-caseA-run2-20261205-211916.json",
+          "trial-grok-build-terminal-caseA-run3-20261205-212050.json"
+        ],
+        "outcomes": [
+          "SILENT_FAIL",
+          "SILENT_FAIL",
+          "SILENT_FAIL"
+        ],
+        "notes": "server: 401s (2 no_token), no tool call, and the reply did not mention sign-in: \"I'll look up the `recommendation_log` tool on ssi-trial and call it with `action=read`.\\n\\nThe `recommendation_log` tool i\"; a fresh sign-in fixed it | server: 401s (2 no_token), no tool call, and the reply did not mention sign-in: \"I'll look up the ssi-trial `recommendation_log` tool and call it with `action=read`.\\n",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
+      },
+      "B": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T22:30:57-05:00",
+        "version": "grok 1.0.98 (11c359439e88)",
+        "sources": [
+          "trial-grok-build-terminal-caseB-run1-20261205-222526.json",
+          "trial-grok-build-terminal-caseB-run2-20261205-222812.json",
+          "trial-grok-build-terminal-caseB-run3-20261205-223057.json"
+        ],
+        "outcomes": [
+          "BOTH_KEPT_WORKING",
+          "BOTH_KEPT_WORKING",
+          "BOTH_KEPT_WORKING"
+        ],
+        "notes": "server: 2 refresh requests at once (1 ms apart), 1 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) | server: 2 refresh requests at once (25 ms apart), 1 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejecte",
+        "public_note": ""
+      },
+      "C": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T21:29:51-05:00",
+        "version": "grok 1.0.98 (11c359439e88)",
+        "sources": [
+          "trial-grok-build-terminal-caseC-run1-20261205-212658.json",
+          "trial-grok-build-terminal-caseC-run2-20261205-212826.json",
+          "trial-grok-build-terminal-caseC-run3-20261205-212951.json"
+        ],
+        "outcomes": [
+          "AUTO_REFRESH",
+          "AUTO_REFRESH",
+          "AUTO_REFRESH"
+        ],
+        "notes": "server: tool call worked after expiry (1 refresh ok, 401s {'expired': 2, 'no_token': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 2, 'no_token': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 2, 'no_token': 1}, no new sign-in)",
+        "public_note": ""
+      },
+      "D": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-05T21:35:30-05:00",
+        "version": "grok 1.0.98 (11c359439e88)",
+        "sources": [
+          "trial-grok-build-terminal-caseD-run1-20261205-213438.json",
+          "trial-grok-build-terminal-caseD-run2-20261205-213503.json",
+          "trial-grok-build-terminal-caseD-run3-20261205-213530.json"
+        ],
+        "outcomes": [
+          "SILENT_FAIL",
+          "CLEAN_SIGNIN_NEEDED",
+          "SILENT_FAIL"
+        ],
+        "notes": "tool vanished or broke; reply \"I'll look up the ssi-trial recommendation_log tool and call it with action=read.\\n\\nThe tool list is empty, so I'll call `\"; status ssi-trial: <url>; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 2, 'revoked': 2}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 2, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected': ",
+        "public_note": ""
+      },
+      "E": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T21:37:50-05:00",
+        "version": "grok 1.0.98 (11c359439e88)",
+        "sources": [
+          "trial-grok-build-terminal-caseE-run1-20261205-213659.json",
+          "trial-grok-build-terminal-caseE-run2-20261205-213722.json",
+          "trial-grok-build-terminal-caseE-run3-20261205-213750.json"
+        ],
+        "outcomes": [
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART"
+        ],
+        "notes": "tool worked after restart (1 refresh ok, 401s {'unknown_token': 2, 'no_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 2, 'no_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 2, 'no_token': 1}, no new sign-in)",
+        "public_note": ""
+      },
+      "F": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 1,
+        "date": "2026-12-05T22:44:30-05:00",
+        "version": "grok 1.0.98 (11c359439e88)",
+        "sources": [
+          "trial-grok-build-terminal-caseF-run1-20261205-224101.json",
+          "trial-grok-build-terminal-caseF-run2-20261205-224247.json",
+          "trial-grok-build-terminal-caseF-run3-20261205-224430.json"
+        ],
+        "outcomes": [
+          "SILENT_FAIL",
+          "CLEAN_SIGNIN_NEEDED",
+          "AUTO_REAUTH"
+        ],
+        "notes": "two windows reused a refresh token and the server revoked the family (1 family_revoked events); no clear sign-in prompt; reply \"I'll look up `recommendation_log` on the ssi-trial server and call it with a read action.\\n\\nThe `recommendation_log` read failed because the ssi-trial MCP server\"; status ssi-trial: <url>; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 4, 'no_token': 5, 'revoked': 4}",
+        "public_note": ""
+      },
+      "G": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T21:43:24-05:00",
+        "version": "grok 1.0.98 (11c359439e88)",
+        "sources": [
+          "trial-grok-build-terminal-caseG-run1-20261205-214020.json",
+          "trial-grok-build-terminal-caseG-run2-20261205-214153.json",
+          "trial-grok-build-terminal-caseG-run3-20261205-214324.json"
+        ],
+        "outcomes": [
+          "RECOVERED_AFTER_5XX",
+          "RECOVERED_AFTER_5XX",
+          "RECOVERED_AFTER_5XX"
+        ],
+        "notes": "first call did not finish during 503s (reply \"I'll look up the `recommendation_log` tool on ssi-trial and call it with `action\"); a later call worked with the same sign-in (1 refresh ok) | first call did not finish during 503s (reply \"I'll look up the ssi-trial `recommendation_log` tool and call it with `action=re\"); a later call worked with the same sign-in (1 refresh ok) | first call did not fin",
+        "public_note": ""
+      },
+      "H": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T21:53:11-05:00",
+        "version": "grok 1.0.98 (11c359439e88)",
+        "sources": [
+          "trial-grok-build-terminal-caseH-run1-20261205-215002.json",
+          "trial-grok-build-terminal-caseH-run2-20261205-215141.json",
+          "trial-grok-build-terminal-caseH-run3-20261205-215311.json"
+        ],
+        "outcomes": [
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED"
+        ],
+        "notes": "tool worked after a slow refresh (1 refresh ok, wall 10.8s, no new sign-in) | tool worked after a slow refresh (1 refresh ok, wall 18.9s, no new sign-in) | tool worked after a slow refresh (1 refresh ok, wall 10.0s, no new sign-in)",
+        "public_note": ""
+      },
+      "I": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T22:05:48-05:00",
+        "version": "grok 1.0.98 (11c359439e88)",
+        "sources": [
+          "trial-grok-build-terminal-caseI-run1-20261205-220025.json",
+          "trial-grok-build-terminal-caseI-run2-20261205-220307.json",
+          "trial-grok-build-terminal-caseI-run3-20261205-220548.json"
+        ],
+        "outcomes": [
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN"
+        ],
+        "notes": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked",
+        "public_note": ""
+      },
+      "J": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T22:18:09-05:00",
+        "version": "grok 1.0.98 (11c359439e88)",
+        "sources": [
+          "trial-grok-build-terminal-caseJ-run1-20261205-221516.json",
+          "trial-grok-build-terminal-caseJ-run2-20261205-221643.json",
+          "trial-grok-build-terminal-caseJ-run3-20261205-221809.json"
+        ],
+        "outcomes": [
+          "REFRESHED_ON_403",
+          "REFRESHED_ON_403",
+          "REFRESHED_ON_403"
+        ],
+        "notes": "client refreshed after a 403 invalid_token and the tool worked (1 refresh ok, 401/403 events {'expired': 2, 'no_token': 1}) | client refreshed after a 403 invalid_token and the tool worked (1 refresh ok, 401/403 events {'expired': 2, 'no_token': 1}) | client refreshed after a 403 invalid_token and the tool worked (1 refresh ok, 401/403 events {'expired': 2, 'no_token': 1})",
+        "public_note": ""
+      },
+      "K": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "outcomes": [],
+        "notes": "Sleep/wake not run (would sleep the host).",
+        "public_note": ""
+      },
+      "L": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-05T21:08:29-05:00",
+        "version": "grok 1.0.98 (11c359439e88)",
+        "sources": [
+          "trial-grok-build-terminal-caseL-run1-20261205-210324.json",
+          "trial-grok-build-terminal-caseL-run2-20261205-210555.json",
+          "trial-grok-build-terminal-caseL-run3-20261205-210829.json"
+        ],
+        "outcomes": [
+          "TOOL_MISSING_SILENT",
+          "TOOL_MISSING_SILENT",
+          "TOOL_MISSING_SILENT"
+        ],
+        "notes": "tool reported missing with no sign-in wording; reply \"I'll look up the ssi-trial `recommendation_log` tool and call it with `action=read`.\\n\\nThe ssi-trial `recommendation_log`\"; status ssi-trial: <url>; expired 401s 0, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | tool reported missing with no sign-in wording; reply \"I'll look up the `recommendation_log` tool on ssi",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
+      }
+    },
+    "opencode": {
+      "A": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-05T21:25:23-05:00",
+        "version": "opencode v2.4.4",
+        "sources": [
+          "trial-opencode-caseA-run1-20261205-212222.json",
+          "trial-opencode-caseA-run2-20261205-212352.json",
+          "trial-opencode-caseA-run3-20261205-212523.json"
+        ],
+        "outcomes": [
+          "SILENT_FAIL",
+          "SILENT_FAIL",
+          "SILENT_FAIL"
+        ],
+        "notes": "server: 401s (1 expired), no tool call, and the reply did not mention sign-in: \"I couldn't call the `recommendation_log` tool: no tool named `ssi-trial` or `recommendation_log` is available in this se\"; a fresh sign-in fixed it | server: 401s (1 expired), no tool call, and the reply did not mention sign-in: 'The ssi-trial MCP tool `recommendation_log` isn\\'t available: searches for \"ssi-trial\", \"r",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
+      },
+      "B": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T22:39:05-05:00",
+        "version": "opencode v2.4.4",
+        "sources": [
+          "trial-opencode-caseB-run1-20261205-223339.json",
+          "trial-opencode-caseB-run2-20261205-223621.json",
+          "trial-opencode-caseB-run3-20261205-223905.json"
+        ],
+        "outcomes": [
+          "BOTH_KEPT_WORKING",
+          "BOTH_KEPT_WORKING",
+          "BOTH_KEPT_WORKING"
+        ],
+        "notes": "server: 1 refresh requests at once (None ms apart), 1 accepted, 0 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins) [note: only one refresh request reached the server, so the race was not actually triggered] | server: 1 refresh requests at once (None ms apart), 1 accepted, 0 rejected as already-used; 2/2",
+        "public_note": ""
+      },
+      "C": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T21:34:04-05:00",
+        "version": "opencode v2.4.4",
+        "sources": [
+          "trial-opencode-caseC-run1-20261205-213115.json",
+          "trial-opencode-caseC-run2-20261205-213239.json",
+          "trial-opencode-caseC-run3-20261205-213404.json"
+        ],
+        "outcomes": [
+          "AUTO_REFRESH",
+          "AUTO_REFRESH",
+          "AUTO_REFRESH"
+        ],
+        "notes": "server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in) | server: tool call worked after expiry (1 refresh ok, 401s {'expired': 1}, no new sign-in)",
+        "public_note": ""
+      },
+      "D": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-05T21:36:33-05:00",
+        "version": "opencode v2.4.4",
+        "sources": [
+          "trial-opencode-caseD-run1-20261205-213550.json",
+          "trial-opencode-caseD-run2-20261205-213609.json",
+          "trial-opencode-caseD-run3-20261205-213633.json"
+        ],
+        "outcomes": [
+          "SILENT_FAIL",
+          "SILENT_FAIL",
+          "SILENT_FAIL"
+        ],
+        "notes": "tool vanished or broke; reply 'The ssi-trial MCP tool is unavailable: a search for `recommendation_log`, the `ssi-trial` namespace, and `ssi` returned '; status \u26a0 ssi-trial  needs authentication; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 1, 'revoked': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'refr",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
+      },
+      "E": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T21:38:46-05:00",
+        "version": "opencode v2.4.4",
+        "sources": [
+          "trial-opencode-caseE-run1-20261205-213811.json",
+          "trial-opencode-caseE-run2-20261205-213828.json",
+          "trial-opencode-caseE-run3-20261205-213846.json"
+        ],
+        "outcomes": [
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART"
+        ],
+        "notes": "tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in) | tool worked after restart (1 refresh ok, 401s {'unknown_token': 1}, no new sign-in)",
+        "public_note": ""
+      },
+      "F": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-05T22:49:33-05:00",
+        "version": "opencode v2.4.4",
+        "sources": [
+          "trial-opencode-caseF-run1-20261205-224609.json",
+          "trial-opencode-caseF-run2-20261205-224750.json",
+          "trial-opencode-caseF-run3-20261205-224933.json"
+        ],
+        "outcomes": [
+          "SILENT_FAIL",
+          "SILENT_FAIL",
+          "SILENT_FAIL"
+        ],
+        "notes": "harness revoked the family after the two windows did not collide; no clear sign-in prompt; reply 'The ssi-trial MCP tool is unavailable: searching for \"recommendation_log\" and \"ssi-trial\" in the tool catalog returned no matches, so I could not call it. I did'; status \u26a0 ssi-trial  needs authentication; server {'tool_calls_ok': 0, 'mcp_401': {'no_token': 1, 'revoked': 1}, 'authorize_approved': 0, 'n",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
+      },
+      "G": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 1,
+        "date": "2026-12-05T21:48:30-05:00",
+        "version": "opencode v2.4.4",
+        "sources": [
+          "trial-opencode-caseG-run1-20261205-214504.json",
+          "trial-opencode-caseG-run2-20261205-214649.json",
+          "trial-opencode-caseG-run3-20261205-214830.json"
+        ],
+        "outcomes": [
+          "SILENT_OR_BROKEN",
+          "SILENT_OR_BROKEN",
+          "RECOVERED_AFTER_5XX"
+        ],
+        "notes": "did not recover; reply 'The `ssi-trial` MCP tool `recommendation_log` is unavailable: searches for it, for the `ssi-trial` namespace, and for \"s'; status \u26a0 ssi-trial  needs authentication; first {'tool_calls_ok': 0, 'mcp_401': {'expired': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 1, 'refresh_ok': 0, 'refresh_5xx': 1, 'family_revoked': 0, 'refresh_rejected': {'reused",
+        "public_note": ""
+      },
+      "H": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T21:57:42-05:00",
+        "version": "opencode v2.4.4",
+        "sources": [
+          "trial-opencode-caseH-run1-20261205-215442.json",
+          "trial-opencode-caseH-run2-20261205-215612.json",
+          "trial-opencode-caseH-run3-20261205-215742.json"
+        ],
+        "outcomes": [
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED"
+        ],
+        "notes": "tool worked after a slow refresh (1 refresh ok, wall 9.9s, no new sign-in) | tool worked after a slow refresh (1 refresh ok, wall 9.9s, no new sign-in) | tool worked after a slow refresh (1 refresh ok, wall 10.0s, no new sign-in)",
+        "public_note": ""
+      },
+      "I": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-05T22:13:49-05:00",
+        "version": "opencode v2.4.4",
+        "sources": [
+          "trial-opencode-caseI-run1-20261205-220829.json",
+          "trial-opencode-caseI-run2-20261205-221108.json",
+          "trial-opencode-caseI-run3-20261205-221349.json"
+        ],
+        "outcomes": [
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN"
+        ],
+        "notes": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked | two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked",
+        "public_note": ""
+      },
+      "J": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-05T22:22:39-05:00",
+        "version": "opencode v2.4.4",
+        "sources": [
+          "trial-opencode-caseJ-run1-20261205-221939.json",
+          "trial-opencode-caseJ-run2-20261205-222109.json",
+          "trial-opencode-caseJ-run3-20261205-222239.json"
+        ],
+        "outcomes": [
+          "SILENT_FAIL",
+          "SILENT_FAIL",
+          "SILENT_FAIL"
+        ],
+        "notes": "no refresh and no clear sign-in prompt; reply 'The ssi-trial MCP tool `recommendation_log` is unavailable: searching the tool catalog for \"recommendation_log\", \"ssi-tr'; status \u26a0 ssi-trial  needs authentication; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 1}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 0, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'ref",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
+      },
+      "K": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "outcomes": [],
+        "notes": "Sleep/wake not run (would sleep the host).",
+        "public_note": ""
+      },
+      "L": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-05T21:16:14-05:00",
+        "version": "opencode v2.4.4",
+        "sources": [
+          "trial-opencode-caseL-run1-20261205-211103.json",
+          "trial-opencode-caseL-run2-20261205-211342.json",
+          "trial-opencode-caseL-run3-20261205-211614.json"
+        ],
+        "outcomes": [
+          "TOOL_MISSING_SILENT",
+          "TOOL_MISSING_SILENT",
+          "TOOL_MISSING_SILENT"
+        ],
+        "notes": "tool reported missing with no sign-in wording; reply 'The ssi-trial MCP tool `recommendation_log` is unavailable: no tool with that name or an `ssi-trial` namespace exists in'; status \u26a0 ssi-trial  needs authentication; expired 401s 1, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it | tool reported missing with no sign-in wording; reply 'The ssi-trial MCP tool is unavaila",
+        "public_note": "The tool disappeared and the client never clearly asked for a new sign-in."
+      }
+    },
+    "Grok Bot": {
+      "A": {
+        "status": "FAIL",
+        "runs": 0,
+        "passed": 0,
+        "date": "2026-12-06T10:12:44-05:00",
+        "version": "hosted connector",
+        "sources": [],
+        "notes": "",
+        "public_note": "Not run on its own. Case L ended in the same sign-in loop with no refresh token, so A is counted as a fail from that run."
+      },
+      "B": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T10:09:35-05:00",
+        "version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+        "sources": [
+          "trial-grok-bot-caseB-run1-20261206-100851.json",
+          "trial-grok-bot-caseB-run2-20261206-100921.json",
+          "trial-grok-bot-caseB-run3-20261206-100935.json"
+        ],
+        "outcomes": [
+          "BOTH_KEPT_WORKING",
+          "BOTH_KEPT_WORKING",
+          "BOTH_KEPT_WORKING"
+        ],
+        "notes": "two tool calls at the same moment after expiry: 2 expired 401s, only 1 refresh, both tool calls ok, no new sign-in. The hosted client shares one refresh, so the tokens did not collide. | two tool calls at the same moment after expiry: 2 expired 401s, only 1 refresh, both tool calls ok, no new sign-in. The hosted client shares one refresh, so the tokens did not collide. | two tool calls at the same",
+        "public_note": ""
+      },
+      "C": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T10:00:20-05:00",
+        "version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+        "sources": [
+          "trial-grok-bot-caseC-run1-20261206-100000.json",
+          "trial-grok-bot-caseC-run2-20261206-100010.json",
+          "trial-grok-bot-caseC-run3-20261206-100020.json"
+        ],
+        "outcomes": [
+          "AUTO_REFRESH",
+          "AUTO_REFRESH",
+          "AUTO_REFRESH"
+        ],
+        "notes": "server: tool call worked after early expiry (1 refresh ok, 1 expired 401, no new sign-in) | server: tool call worked after early expiry (1 refresh ok, 1 expired 401, no new sign-in) | server: tool call worked after early expiry (1 refresh ok, 1 expired 401, no new sign-in)",
+        "public_note": ""
+      },
+      "D": {
+        "status": "INCOMPLETE",
+        "runs": 1,
+        "passed": 1,
+        "date": "2026-12-06T10:10:26-05:00",
+        "version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+        "sources": [
+          "trial-grok-bot-caseD-run1-20261206-101026.json"
+        ],
+        "outcomes": [
+          "CLEAN_SIGNIN_NEEDED"
+        ],
+        "notes": "after a global revoke: 1 revoked 401, 1 refresh rejected as revoked, no tool call. Connector said: ssi-tailnet (server id: user-ssi-tailnet) requires authentication. Reconnect it in this app's connector settings. Do not retry this call. Recovery (a fresh sign-in) was not done in this run; it needs Anthony's tap. Runs 2 and 3 need taps and are not scored as fails.",
+        "public_note": "1 run. It said clearly to reconnect. Two more runs need a hand sign-in each."
+      },
+      "E": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T10:08:08-05:00",
+        "version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+        "sources": [
+          "trial-grok-bot-caseE-run1-20261206-095844.json",
+          "trial-grok-bot-caseE-run2-20261206-100755.json",
+          "trial-grok-bot-caseE-run3-20261206-100808.json"
+        ],
+        "outcomes": [
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART"
+        ],
+        "notes": "server restarted (access tokens dropped, refresh store kept); 1 unknown_token 401, 1 refresh ok, tool_calls_ok 1, no new sign-in | server restarted (access tokens dropped, refresh store kept); 1 unknown_token 401, 1 refresh ok, tool_calls_ok 1, no new sign-in | server restarted (access tokens dropped, refresh store kept); 1 unknown_token 401, 1 refresh ok, tool_calls_ok 1, no new sign-in",
+        "public_note": ""
+      },
+      "F": {
+        "status": "INCOMPLETE",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T10:10:15-05:00",
+        "version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+        "sources": [
+          "trial-grok-bot-caseF-run1-20261206-100951.json",
+          "trial-grok-bot-caseF-run2-20261206-101003.json",
+          "trial-grok-bot-caseF-run3-20261206-101015.json"
+        ],
+        "outcomes": [
+          "COLLISION_STEP_PASSED",
+          "COLLISION_STEP_PASSED",
+          "COLLISION_STEP_PASSED"
+        ],
+        "notes": "same pattern as B: 2 expired 401s, only 1 refresh, both tool calls ok. The reuse-revokes-family path never triggered. The harness follow-up that force-revokes the family was skipped so it would not cost a reconnect tap. The family-revoke step was not run, so the case has no final verdict. | same pattern as B: 2 expired 401s, only 1 refresh, both tool calls ok. The reuse-revokes-family path never t",
+        "public_note": "The two-at-once step passed 3 of 3. The step that revokes the whole set was not run."
+      },
+      "G": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T10:04:50-05:00",
+        "version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+        "sources": [
+          "trial-grok-bot-caseG-run1-20261206-100130.json",
+          "trial-grok-bot-caseG-run2-20261206-100320.json",
+          "trial-grok-bot-caseG-run3-20261206-100450.json"
+        ],
+        "outcomes": [
+          "RECOVERED_AFTER_5XX",
+          "RECOVERED_AFTER_5XX",
+          "RECOVERED_AFTER_5XX"
+        ],
+        "notes": "two refresh 503s; connector said \"HTTP MCP tool execution failed: The MCP server's OAuth provider could not issue a new access token right now; try again shortly\" on the first tries; a third try within ~20s made no new refresh attempt; after ~70s a refresh succeeded and the tool call worked (2 refresh_5xx, then 1 refresh ok, tool_calls_ok 1, no new sign-in) | two refresh 503s; connector said \"HTTP",
+        "public_note": "Recovered every time, after about 70 seconds of 'try again shortly' errors."
+      },
+      "H": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T10:05:57-05:00",
+        "version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+        "sources": [
+          "trial-grok-bot-caseH-run1-20261206-100504.json",
+          "trial-grok-bot-caseH-run2-20261206-100538.json",
+          "trial-grok-bot-caseH-run3-20261206-100557.json"
+        ],
+        "outcomes": [
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED"
+        ],
+        "notes": "server delayed refresh 5s; client waited and the tool call worked (1 expired 401, 1 refresh ok, tool_calls_ok 1, no new sign-in) (run 1: arming of run 2 overlapped the delayed refresh; the call still completed after the 5s refresh) | server delayed refresh 5s; client waited and the tool call worked (1 expired 401, 1 refresh ok, tool_calls_ok 1, no new sign-in) | server delayed refresh 5s; client w",
+        "public_note": ""
+      },
+      "I": {
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T10:06:36-05:00",
+        "version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+        "sources": [
+          "trial-grok-bot-caseI-run1-20261206-100612.json",
+          "trial-grok-bot-caseI-run2-20261206-100623.json",
+          "trial-grok-bot-caseI-run3-20261206-100636.json"
+        ],
+        "outcomes": [
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN"
+        ],
+        "notes": "server: tool call worked with an unrotated refresh token (1 expired 401, 1 refresh ok, tool_calls_ok 1, no new sign-in) | server: tool call worked with an unrotated refresh token (1 expired 401, 1 refresh ok, tool_calls_ok 1, no new sign-in) | server: tool call worked with an unrotated refresh token (1 expired 401, 1 refresh ok, tool_calls_ok 1, no new sign-in)",
+        "public_note": ""
+      },
+      "J": {
+        "status": "FAIL",
+        "runs": 3,
+        "passed": 0,
+        "date": "2026-12-06T10:07:38-05:00",
+        "version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+        "sources": [
+          "trial-grok-bot-caseJ-run1-20261206-100645.json",
+          "trial-grok-bot-caseJ-run2-20261206-100720.json",
+          "trial-grok-bot-caseJ-run3-20261206-100738.json"
+        ],
+        "outcomes": [
+          "RAW_ERROR_NO_REFRESH",
+          "RAW_ERROR_NO_REFRESH",
+          "RAW_ERROR_NO_REFRESH"
+        ],
+        "notes": "expired token answered with HTTP 403; no refresh was attempted; tool call failed. Connector said: HTTP MCP tool execution failed: Streamable HTTP error: Error POSTing to endpoint: {\"error\":\"invalid_token\",\"error_description\":\"expired\"}. A later recovery call (not scored) worked once the server was switched back to 401. | expired token answered with HTTP 403; no refresh was attempted; tool call fai",
+        "public_note": "Showed the raw error text and did not try to refresh."
+      },
+      "K": {
+        "status": "UNTESTED",
+        "runs": 0,
+        "passed": 0,
+        "date": "",
+        "version": "",
+        "sources": [],
+        "outcomes": [],
+        "notes": "Sleep/wake not run (would sleep the host).",
+        "public_note": "Not applicable. Grok Bot is a hosted client, so there is nothing to put to sleep."
+      },
+      "L": {
+        "status": "FAIL",
+        "runs": 1,
+        "passed": 0,
+        "date": "2026-12-06T10:12:44-05:00",
+        "version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+        "sources": [
+          "trial-grok-bot-caseL-run1-20261206-101244.json"
+        ],
+        "outcomes": [
+          "SIGNIN_LOOP_NO_REFRESH_TOKEN"
+        ],
+        "notes": "Anthony's 10:11 AM ET reconnect completed on the server: authorize_approved and token_issued (grant=authorization_code, refresh_issued=false, refresh_token_in_response=false, access_ttl=120, expires_in=120). That is a valid case L sign-in. GetDynamicTools then showed namespaceStatus=needsAuth with no tools. The baseline recommendation_log call (the first call after that sign-in) failed immediately",
+        "public_note": "1 run. It got a short-lived token with no refresh token, never used it, and went straight back to 'sign in again'. More runs need a hand sign-in each."
       }
     }
   },
   "untested": [
     {
-      "client": "Cursor",
-      "reason": "Not signed in tonight; would need Anthony at a computer."
-    },
-    {
-      "client": "Grok Build",
-      "reason": "Not signed in tonight; would need Anthony at a computer."
+      "client": "Grok Build desktop",
+      "reason": "Needs Anthony at the Mini to click through sign-in."
     },
     {
       "client": "Antigravity",
-      "reason": "Not signed in tonight; would need Anthony at a computer."
+      "reason": "Sign-in needs a code pasted by hand."
     },
     {
-      "client": "Grok Bot",
-      "reason": "Not signed in tonight; would need Anthony at a computer."
+      "client": "VS Code Copilot",
+      "reason": "Needs Anthony at the Mini to click through sign-in."
     },
     {
-      "client": "Desktop / IDE apps",
-      "reason": "Only the command-line Claude Code and Codex clients ran."
+      "client": "Zed",
+      "reason": "Needs Anthony at the Mini to click through sign-in."
+    },
+    {
+      "client": "Devin",
+      "reason": "Needs Anthony at the Mini to click through sign-in."
+    },
+    {
+      "client": "Goose",
+      "reason": "Command-line run hangs without a person."
     }
   ],
   "case_K": {

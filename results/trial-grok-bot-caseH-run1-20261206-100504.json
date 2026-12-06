@@ -1,0 +1,27 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "H",
+  "case_name": "refresh endpoint is slow",
+  "client": "Grok Bot",
+  "client_slug": "grok-bot",
+  "client_version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+  "run": 1,
+  "started": "2026-12-06T10:05:00-05:00",
+  "finished": "2026-12-06T10:05:04-05:00",
+  "server": "our own reference test server, reached over a private network (tailnet only)",
+  "variant": "grok-bot-hosted",
+  "passed": true,
+  "outcome": "WAITED_AND_REFRESHED",
+  "evidence": "server delayed refresh 5s; client waited and the tool call worked (1 expired 401, 1 refresh ok, tool_calls_ok 1, no new sign-in) (run 1: arming of run 2 overlapped the delayed refresh; the call still completed after the 5s refresh)",
+  "note": "Local results only. Not published to the live scoreboard.",
+  "server_after_expiry": {
+    "tool_calls_ok": 1,
+    "mcp_401": {
+      "expired": 1
+    },
+    "refresh_requested": 1,
+    "refresh_ok": 1,
+    "new_signin_tokens": 0
+  }
+}

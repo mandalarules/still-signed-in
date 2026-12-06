@@ -1,0 +1,129 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "I",
+  "case_name": "server does not rotate the refresh token",
+  "client": "Grok Build terminal",
+  "client_slug": "grok-build-terminal",
+  "client_version": "grok 1.0.98 (11c359439e88)",
+  "run": 1,
+  "started": "2026-12-05T21:57:47-05:00",
+  "server": "our reference test server (SSI_ROTATE_REFRESH=0, early expiry)",
+  "variant": "",
+  "tag": "grok-build-terminal-I1",
+  "add": {
+    "ok": true,
+    "note": "Added HTTP MCP server 'ssi-trial' with URL: http://127.0.0.1:8789/mcp to user config\nFile modified: ~/.grok/config.toml\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "rize?response_type=code&client_id=ssi_HcEGbcquCgLw&state=<scrubbed>&code_challenge=<scrubbed>&code_challenge_method=S256&redirect_uri=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n"
+  },
+  "baseline": [
+    {
+      "reply": "I'll look up the `recommendation_log` tool schema, then call it with `action=read` and count the entries.\n\nThe `recommendation_log` read returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 68,
+  "_window": {
+    "tool_calls_ok": 1,
+    "mcp_401": {
+      "expired": 2,
+      "no_token": 1
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 1,
+    "refresh_ok": 1,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_first_expiry": [
+    {
+      "attempt": 1,
+      "reply": "I'll look up the `recommendation_log` tool schema, then call it with `action=read`.\n\nThe recommendation log returned 0 entries.",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 2,
+          "no_token": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-grok-build-terminal-I1-first-expiry1.log"
+    }
+  ],
+  "waited2_s": 69,
+  "after_second_expiry": [
+    {
+      "attempt": 1,
+      "reply": "I'll look up the `recommendation_log` schema on ssi-trial, then call it with `action=read` and count the entries.\n\nThe recommendation log returned 0 entries.",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 2,
+          "no_token": 1
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 1,
+        "refresh_ok": 1,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-grok-build-terminal-I1-second-expiry1.log"
+    }
+  ],
+  "status_after": "ssi-trial: <url>",
+  "outcome": "KEPT_UNROTATED_TOKEN",
+  "passed": true,
+  "evidence": "two expiries, two refreshes of the same (non-rotated) refresh token, both tool calls worked",
+  "finished": "2026-12-05T22:00:25-05:00"
+}

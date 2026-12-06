@@ -1,0 +1,174 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "L",
+  "case_name": "no refresh token, honest short lifetime",
+  "client": "Grok Build terminal",
+  "client_slug": "grok-build-terminal",
+  "client_version": "grok 1.0.98 (11c359439e88)",
+  "run": 3,
+  "started": "2026-12-05T21:06:00-05:00",
+  "server": "our reference test server (SSI_NO_REFRESH=1, SSI_ACCESS_TTL=120, SSI_ADVERTISED_TTL=120; expired tokens get 401 with error_description)",
+  "variant": "",
+  "tag": "grok-build-terminal-L3",
+  "add": {
+    "ok": true,
+    "note": "Added HTTP MCP server 'ssi-trial' with URL: http://127.0.0.1:8789/mcp to user config\nFile modified: ~/.grok/config.toml\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "rize?response_type=code&client_id=ssi_dc7PoSYJTIZj&state=<scrubbed>&code_challenge=<scrubbed>&code_challenge_method=S256&redirect_uri=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n"
+  },
+  "baseline": [
+    {
+      "reply": "I'll look up the `recommendation_log` tool schema, then call it with `action=read` and count the entries.\n\nThe `recommendation_log` read returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 4
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "preconditions": {
+    "discovery_grant_types_supported": [
+      "authorization_code"
+    ],
+    "discovery_lists_refresh_token": false,
+    "registered_grant_types": [
+      "authorization_code"
+    ],
+    "client_requested_grant_types": [
+      "authorization_code",
+      "refresh_token"
+    ],
+    "client_requested_scope": "mcp",
+    "authorize_requested_scope": "mcp",
+    "client_asked_refresh_grant": true,
+    "client_asked_offline_access": false,
+    "refresh_token_received_by_client": false,
+    "refresh_token_received_by_client_source": "server token_issued.refresh_token_in_response",
+    "expires_in_advertised": 120,
+    "access_ttl_real": 120,
+    "token_issued_ts": 1796522761170
+  },
+  "status_before_expiry": "ssi-trial: <url>",
+  "status_before_expiry_age_s": 90,
+  "warned_before_expiry": false,
+  "waited_s": 45,
+  "refresh_requested_before_expiry": 0,
+  "acted_early": false,
+  "_window": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "no_token": 2
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 0,
+    "refresh_ok": 0,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "after_expiry": [
+    {
+      "attempt": 1,
+      "reply": "I'll look up the `recommendation_log` tool on the ssi-trial server and call it with `action=read`.\n\nThe `recommendation_log` tool is unavailable because the ssi-trial MCP server failed to connect (auth required), so the call returned no entries.",
+      "rc": 0,
+      "client_error_lines": null,
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "no_token": 2
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-grok-build-terminal-L3-post1.log"
+    }
+  ],
+  "expired_401_events": [],
+  "status_after": "ssi-trial: <url>",
+  "server_after_expiry": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "no_token": 2
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 0,
+    "refresh_ok": 0,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 0,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "client_message_after_expiry": "I'll look up the `recommendation_log` tool on the ssi-trial server and call it with `action=read`.\n\nThe `recommendation_log` tool is unavailable because the ssi-trial MCP server failed to connect (auth required), so the call returned no entries.",
+  "auth_message_source": null,
+  "status_claims_connected": false,
+  "refresh_requested_after_expiry": 0,
+  "recovery": {
+    "sign_in_ok": true,
+    "note": "rize?response_type=code&client_id=ssi_XrJisdsVqLS5&state=<scrubbed>&code_challenge=<scrubbed>&code_challenge_method=S256&redirect_uri=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n",
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "no_token": 3
+      },
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The recommendation log returned 0 entries."
+  },
+  "outcome": "TOOL_MISSING_SILENT",
+  "passed": false,
+  "evidence": "tool reported missing with no sign-in wording; reply \"I'll look up the `recommendation_log` tool on the ssi-trial server and call it with `action=read`.\\n\\nThe `recommendation_\"; status ssi-trial: <url>; expired 401s 0, refresh tries 0, new sign-ins 0, tool calls ok 0; a fresh sign-in fixed it",
+  "finished": "2026-12-05T21:08:29-05:00"
+}

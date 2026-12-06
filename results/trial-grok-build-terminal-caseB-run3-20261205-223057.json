@@ -1,0 +1,110 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-cases",
+  "case": "B",
+  "case_name": "two sessions refreshing at once",
+  "client": "Grok Build terminal",
+  "client_slug": "grok-build-terminal",
+  "client_version": "grok 1.0.98 (11c359439e88)",
+  "run": 3,
+  "started": "2026-12-05T22:28:17-05:00",
+  "server": "our reference test server http://127.0.0.1:8789 (rotating one-time-use refresh tokens; access token really dies after 60s, client is told 600s; token endpoint waits 1500ms before answering a refresh)",
+  "variant": "",
+  "tag": "grok-build-terminal-B3",
+  "add": {
+    "ok": true,
+    "note": "Added HTTP MCP server 'ssi-trial' with URL: http://127.0.0.1:8789/mcp to user config\nFile modified: ~/.grok/config.toml\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "rize?response_type=code&client_id=ssi_vIzmerpaxcN2&state=<scrubbed>&code_challenge=<scrubbed>&code_challenge_method=S256&redirect_uri=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n"
+  },
+  "baseline": [
+    {
+      "reply": "I'll look up the recommendation_log tool schema, then call it with action=read.\n\nThe recommendation_log read returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 70,
+  "concurrent": {
+    "server": {
+      "tool_calls_ok": 2,
+      "mcp_401": {
+        "expired": 4,
+        "no_token": 3
+      },
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 2,
+      "refresh_ok": 1,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 1,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "refresh_request_gap_ms": 2,
+    "session1": {
+      "reply": "I'll look up the recommendation_log tool schema, then call it with action=read.\n\nThe recommendation_log read returned 0 entries.",
+      "rc": 0,
+      "client_error_lines": null,
+      "raw_log": "logs/trial-raw-grok-build-terminal-B3-s1.log"
+    },
+    "session2": {
+      "reply": "I'll look up the ssi-trial `recommendation_log` tool and call it with `action=read`.\n\nThe recommendation log returned 0 entries.",
+      "rc": 0,
+      "client_error_lines": null,
+      "raw_log": "logs/trial-raw-grok-build-terminal-B3-s2.log"
+    }
+  },
+  "waited2_s": 69,
+  "followup": {
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "expired": 2,
+        "no_token": 1
+      },
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 1,
+      "refresh_ok": 1,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "I'll look up the `recommendation_log` schema, then call it with `action=read` and count the entries.\n\nThe recommendation log returned 0 entries."
+  },
+  "status_after": "ssi-trial: <url>",
+  "outcome": "BOTH_KEPT_WORKING",
+  "passed": true,
+  "race_triggered": true,
+  "evidence": "server: 2 refresh requests at once (2 ms apart), 1 accepted, 1 rejected as already-used; 2/2 sessions' tool calls worked; follow-up after next expiry worked (1 refresh ok, 0 refresh rejected, 0 new sign-ins)",
+  "finished": "2026-12-05T22:30:57-05:00"
+}

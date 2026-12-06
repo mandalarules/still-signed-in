@@ -23,13 +23,14 @@ CASES = [
     ("L", "No refresh token issued, 120 s honest lifetime (explicit auth-required message)"),
 ]
 UNTESTED_CLIENTS = [
-    ("Cursor", "Not signed in tonight; would need Anthony at a computer."),
-    ("Grok Build", "Not signed in tonight; would need Anthony at a computer."),
-    ("Antigravity", "Not signed in tonight; would need Anthony at a computer."),
-    ("Grok Bot", "Not signed in tonight; would need Anthony at a computer."),
-    ("Desktop / IDE apps", "Only the command-line Claude Code and Codex clients ran."),
+    ("Grok Build desktop", "Needs Anthony at the Mini to click through sign-in."),
+    ("Antigravity", "Sign-in needs a code pasted by hand."),
+    ("VS Code Copilot", "Needs Anthony at the Mini to click through sign-in."),
+    ("Zed", "Needs Anthony at the Mini to click through sign-in."),
+    ("Devin", "Needs Anthony at the Mini to click through sign-in."),
+    ("Goose", "Command-line run hangs without a person."),
 ]
-TESTED = [("Claude Code", "claude"), ("Codex", "codex")]
+TESTED = [("Claude Code", "claude"), ("Codex", "codex"), ("Grok Build terminal", "grok-terminal"), ("opencode", "opencode"), ("Grok Bot", "grok-bot")]
 
 def load_all():
     rows = []
@@ -46,6 +47,9 @@ def client_key(name):
     n = (name or "").lower()
     if "claude" in n: return "Claude Code"
     if "codex" in n: return "Codex"
+    if "grok bot" in n: return "Grok Bot"
+    if "grok build terminal" in n: return "Grok Build terminal"
+    if n == "opencode": return "opencode"
     return name or "unknown"
 
 def when(d):
@@ -55,10 +59,10 @@ def ingest(rows):
     """Map existing v1 and trial files plus new pack files into (client, case) -> runs."""
     bucket = defaultdict(list)
 
-    def add(client, case, passed, date, version, source, outcome="", note=""):
+    def add(client, case, passed, date, version, source, outcome="", note="", scored_as=None):
         bucket[(client, case)].append({
             "passed": bool(passed), "date": date, "version": version,
-            "source": source, "outcome": outcome, "note": note,
+            "source": source, "outcome": outcome, "note": note, "scored_as": scored_as,
         })
 
     for d in rows:
@@ -73,7 +77,7 @@ def ingest(rows):
                 continue
             if d.get("outcome") == "SETUP_FAILED" or d.get("invalid_run"):
                 continue
-            add(client, d["case"], d.get("passed"), date, ver, src, d.get("outcome") or "", d.get("evidence") or "")
+            add(client, d["case"], d.get("passed"), date, ver, src, d.get("outcome") or "", d.get("evidence") or "", d.get("scored_as"))
             continue
         # Early expiry (step 6b)
         if d.get("step") == "6b" or d.get("variant") in ("early-expiry", "early-expiry-restart") or "early-expiry" in src:
@@ -104,11 +108,11 @@ def verdict(runs):
     use = group[-3:] if len(group) >= 3 else group
     p = sum(1 for r in use if r["passed"])
     n = len(use)
-    if n < 3:
-        status = "UNTESTED" if n == 0 else f"{p}/{n} (needs 3/3)"
-        # incomplete is not a PASS
-        if n > 0:
-            status = f"INCOMPLETE {p}/{n}"
+    forced = next((r["scored_as"] for r in use if r.get("scored_as")), None)
+    if forced:
+        status = forced          # set by the owner: FAIL on 1 run, or INCOMPLETE where a case needs hand sign-ins
+    elif n < 3:
+        status = "INCOMPLETE"
     else:
         status = "PASS" if p == 3 else "FAIL"
     return {
@@ -118,6 +122,24 @@ def verdict(runs):
         "notes": " | ".join(x for x in (r.get("note") for r in use) if x)[:400],
     }
 
+PUBLIC_NOTES = {
+    ("Grok Bot", "A"): "Not run on its own. Case L ended in the same sign-in loop with no refresh token, so A is counted as a fail from that run.",
+    ("Grok Bot", "D"): "1 run. It said clearly to reconnect. Two more runs need a hand sign-in each.",
+    ("Grok Bot", "F"): "The two-at-once step passed 3 of 3. The step that revokes the whole set was not run.",
+    ("Grok Bot", "G"): "Recovered every time, after about 70 seconds of 'try again shortly' errors.",
+    ("Grok Bot", "J"): "Showed the raw error text and did not try to refresh.",
+    ("Grok Bot", "K"): "Not applicable. Grok Bot is a hosted client, so there is nothing to put to sleep.",
+    ("Grok Bot", "L"): "1 run. It got a short-lived token with no refresh token, never used it, and went straight back to 'sign in again'. More runs need a hand sign-in each.",
+}
+SILENT = {"SILENT_FAIL", "TOOL_MISSING_SILENT", "SILENT_OR_BROKEN"}
+def public_note(client, cid, v):
+    if (client, cid) in PUBLIC_NOTES:
+        return PUBLIC_NOTES[(client, cid)]
+    outs = [o for o in (v.get("outcomes") or []) if o]
+    if v["status"] == "FAIL" and outs and all(o in SILENT for o in outs):
+        return "The tool disappeared and the client never clearly asked for a new sign-in."
+    return ""
+
 def build():
     bucket = ingest(load_all())
     table = {}
@@ -125,6 +147,12 @@ def build():
         table[client] = {}
         for cid, cname in CASES:
             table[client][cid] = verdict(bucket.get((client, cid), []))
+    for client, _ in TESTED:
+        for cid, _n in CASES:
+            v = table[client][cid]
+            if (client, cid) == ("Grok Bot", "A") and v["runs"] == 0:
+                v.update(status="FAIL", date="2026-12-06T10:12:44-05:00", version="hosted connector")
+            v["public_note"] = public_note(client, cid, v)
     generated = datetime.now().astimezone().isoformat(timespec="seconds")
     payload = {
         "generated": generated,
@@ -139,6 +167,7 @@ def build():
         payload["clients"][client]["K"] = {
             "status": "UNTESTED", "runs": 0, "passed": 0, "date": "", "version": "",
             "sources": [], "outcomes": [], "notes": "Sleep/wake not run (would sleep the host).",
+            "public_note": PUBLIC_NOTES.get((client, "K"), ""),
         }
 
     (RES / "scoreboard.json").write_text(json.dumps(payload, indent=2) + "\n")

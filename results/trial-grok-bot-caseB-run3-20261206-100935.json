@@ -1,0 +1,27 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "B",
+  "case_name": "two sessions refresh at once",
+  "client": "Grok Bot",
+  "client_slug": "grok-bot",
+  "client_version": "Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet)",
+  "run": 3,
+  "started": "2026-12-06T10:08:43-05:00",
+  "finished": "2026-12-06T10:09:35-05:00",
+  "server": "our own reference test server, reached over a private network (tailnet only)",
+  "variant": "grok-bot-hosted",
+  "passed": true,
+  "outcome": "BOTH_KEPT_WORKING",
+  "evidence": "two tool calls at the same moment after expiry: 2 expired 401s, only 1 refresh, both tool calls ok, no new sign-in. The hosted client shares one refresh, so the tokens did not collide.",
+  "note": "Local results only. Not published to the live scoreboard.",
+  "server_after_expiry": {
+    "tool_calls_ok": 2,
+    "mcp_401": {
+      "expired": 2
+    },
+    "refresh_requested": 1,
+    "refresh_ok": 1,
+    "new_signin_tokens": 0
+  }
+}
