@@ -136,7 +136,11 @@ export function renderScoreboard({ input, data } = loadScoreboard()) {
   <title>Client scoreboard · Still Signed In</title>
   <meta name="description" content="Which coding agents stay signed in? Every client and every case, from our own test server. A pass is 3 clean runs out of 3.">
   <link rel="canonical" href="https://stillsignedin.com/scoreboard/">
-  <link rel="icon" href="../badge.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/ssi-mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
   <link rel="stylesheet" href="../home.css">
   <link rel="stylesheet" href="scoreboard.css">
 </head>
@@ -144,7 +148,7 @@ export function renderScoreboard({ input, data } = loadScoreboard()) {
   <a class="skip" href="#main">Skip to the results</a>
   <header class="site-header" id="top">
     <div class="wrap header-row">
-      <a class="wordmark" href="/">Still Signed In</a>
+      <a class="wordmark" href="/"><img class="wordmark-mark" src="/assets/logo/ssi-mark.svg" alt="" aria-hidden="true" width="36" height="36">Still Signed In</a>
       <nav aria-label="Main navigation">
         <a href="/scoreboard/" aria-current="page">Scoreboard</a>
         <a href="/#install">Install</a>
