@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your agent lost its login. It didn't tell you.</title>
+  <meta name="description" content="We test whether Claude Code and Codex stay signed in through a restart, an expired login, and a revoke. Neither one aced it.">
+  <link rel="canonical" href="https://stillsignedin.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stillsignedin.com/">
+  <meta property="og:site_name" content="Still Signed In">
+  <meta property="og:title" content="Your agent lost its login. It didn't tell you.">
+  <meta property="og:description" content="We test whether Claude Code and Codex stay signed in through a restart, an expired login, and a revoke. Neither one aced it.">
+  <meta property="og:image" content="https://stillsignedin.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your agent lost its login. It didn't tell you.">
+  <meta name="twitter:description" content="We test whether Claude Code and Codex stay signed in through a restart, an expired login, and a revoke. Neither one aced it.">
+  <meta name="twitter:image" content="https://stillsignedin.com/assets/og-image.jpg">
+  <link rel="icon" href="badge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
+  <script src="home/copy.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="/">Still Signed In</a>
+      <nav aria-label="Main navigation">
+        <a href="/scoreboard/">Scoreboard</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/mandalarules/still-signed-in">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Your agent lost its login. <span>It didn't tell you.</span></h1>
+        <p class="lead">We test whether Claude Code and Codex stay signed in through a restart, an expired login, and a revoke. Neither one aced it.</p>
+        <a class="button" href="/scoreboard/">See the scoreboard.</a>
+      </div>
+      <img class="hero-key" src="assets/hero-key-640.webp"
+        srcset="assets/hero-key-320.webp 320w, assets/hero-key-640.webp 640w"
+        sizes="(max-width: 760px) 132px, (max-width: 1000px) 20vw, 284px"
+        width="640" height="854" alt="Illustration: a brass key lying on the floor below an empty wall hook">
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it works</h2>
+        <p class="lead">You run it on your machine. A test server signs the agent in, then tries to knock it out.</p>
+        <ol class="steps" role="list">
+          <li>
+            <h3>Add the server</h3>
+            <p>Your agent connects to the app.</p>
+          </li>
+          <li>
+            <h3>Sign in</h3>
+            <p>The first login.</p>
+          </li>
+          <li>
+            <h3>Call a tool</h3>
+            <p>The agent does real work.</p>
+          </li>
+          <li>
+            <h3>Restart the client</h3>
+            <p>The laptop closes, the app updates.</p>
+          </li>
+          <li>
+            <h3>Call a tool again</h3>
+            <p>Does it pick up where it left off?</p>
+          </li>
+          <li>
+            <h3>Let the login expire</h3>
+            <p>The one that hits mid-job.</p>
+          </li>
+          <li>
+            <h3>Revoke and sign back in</h3>
+            <p>Someone pulls access, then grants it again.</p>
+          </li>
+        </ol>
+        <div class="check-block">
+          <h3>{{stepCount}} steps, {{checkCount}} ways to break them</h3>
+          <ol class="checks">
+{{checks}}
+          </ol>
+        </div>
+        <p class="helper">A step only counts as a pass at 3 out of 3 runs.</p>
+      </div>
+    </section>
+
+    <section class="section centered" aria-labelledby="scoreboard-title">
+      <div class="wrap">
+        <h2 id="scoreboard-title">The scoreboard</h2>
+        <p class="lead">Claude Code and Codex, on the full test. A pass is 3 clean runs out of 3.</p>
+        <div class="scores">
+{{scores}}
+        </div>
+        <a class="button" href="/scoreboard/">See every case</a>
+        <p class="helper">Other tools go on the board after they have a result.</p>
+      </div>
+    </section>
+
+    <section class="section centered" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">Install</h2>
+        <p class="lead">Add it as a skill your coding agent can run.</p>
+        <div class="commands">
+          <div class="command">
+            <code>npx skills add mandalarules/still-signed-in</code>
+            <button type="button" aria-label="Copy skill install command" hidden>Copy</button>
+          </div>
+          <p class="command-label">In Claude Code, add it from the plugin marketplace.</p>
+          <div class="command">
+            <code>/plugin marketplace add mandalarules/still-signed-in</code>
+            <button type="button" aria-label="Copy Claude Code marketplace command" hidden>Copy</button>
+          </div>
+          <p class="visually-hidden" role="status" aria-live="polite"></p>
+        </div>
+        <div class="install-links helper">
+          <p>It's on <a href="https://www.skills.sh/mandalarules/still-signed-in">skills.sh</a>. Today it runs against our test server.</p>
+          <p>Repo: <a href="https://github.com/mandalarules/still-signed-in">github.com/mandalarules/still-signed-in</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Made by Mandala Reps. Built by Anthony Mandala.</p>
+      <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+</body>
+</html>
