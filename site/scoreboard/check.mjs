@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { loadScoreboard, renderBadge, renderScoreboard, summarize } from './build.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const scores = JSON.parse(read('../../results/scoreboard.json'));
@@ -44,7 +45,49 @@ try {
       checked++;
     }
   }
-  console.log(`Checked ${checked} results across ${tables.length} cases against results/scoreboard.json.`);
+
+  // The page and badge must be exactly what build.mjs makes from today's data.
+  const loaded = loadScoreboard();
+  assert.ok(html === renderScoreboard(loaded), 'site/scoreboard/index.html is stale. Run node site/scoreboard/build.mjs.');
+  const summary = summarize(loaded.data);
+  assert.equal(read('../badge.svg'), renderBadge(summary), 'site/badge.svg is stale. Run node site/scoreboard/build.mjs.');
+
+  // Client summary cards: one per client, in table order, with status-based math.
+  const cards = [...html.matchAll(/<article class="client-card[^"]*" data-client="([^"]*)">([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(cards.map(([, name]) => decode(name)), clientNames, 'Client cards are missing, extra, or reordered.');
+  for (const [index, { client, tally, passed, total }] of summary.entries()) {
+    const card = cards[index][2];
+    const expectedPassed = scores.cases.filter(({ id }) => scores.clients[client]?.[id]?.status === 'PASS').length;
+    const expectedTotal = scores.cases.filter(({ id }) =>
+      ['PASS', 'FAIL', 'INCOMPLETE'].includes(scores.clients[client]?.[id]?.status)).length;
+    assert.equal(passed, expectedPassed, `${client} pass count`);
+    assert.equal(total, expectedTotal, `${client} counted cases`);
+    if (total) {
+      assert.ok(card.includes(`<p class="client-score">${passed}/${total}</p>`), `${client} card score`);
+      assert.ok(card.includes(`<p class="client-caption">passed ${passed} of ${total} cases</p>`), `${client} card caption`);
+    } else {
+      assert.ok(card.includes('<p class="client-score">Not tested yet</p>'), `${client} card should say not tested`);
+    }
+    for (const [status, n] of Object.entries(tally)) {
+      const pill = `<span class="status status-${status.toLowerCase()}">${n} ${status}</span>`;
+      assert.equal(card.includes(pill), n > 0, `${client} card ${status} pill`);
+    }
+  }
+
+  // Case jump links must each land on a case section.
+  const navIds = [...html.matchAll(/<a href="#case-([^"]+)"/g)].map(([, id]) => decode(id));
+  assert.deepEqual(navIds, scores.cases.map(({ id }) => id), 'Case jump links differ from scoreboard.json.');
+  for (const id of navIds) assert.ok(html.includes(`<article class="case" id="case-${id}">`), `Missing #case-${id}.`);
+
+  // Copy rules shared with the homepage.
+  assert.match(html, /<footer class="site-footer">[\s\S]*?<p>Made by Mandala Reps\. Built by <a href="https:\/\/mandalarules\.com">Anthony Mandala<\/a>\.<\/p>\s*<a href="\/privacy\/">Privacy<\/a>/,
+    'Footer text or Privacy link is missing.');
+  assert.ok(html.includes('<h2 id="rules-h">Read this first</h2>'), 'Missing the Read this first rules.');
+  const css = read('./scoreboard.css');
+  assert.ok(!/[\u2013\u2014]|&(?:[mn]dash|#821[12]|#x201[34]);/iu.test(html + css), 'No em or en dashes allowed.');
+  assert.doesNotMatch(css, /color:\s*#fff|color:\s*white/i, 'No white text on color.');
+
+  console.log(`Checked ${checked} results across ${tables.length} cases and ${cards.length} client cards against results/scoreboard.json.`);
 } catch (error) {
   console.error(`Scoreboard check failed: ${error.message}`);
   process.exitCode = 1;

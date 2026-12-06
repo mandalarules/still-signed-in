@@ -1,14 +1,9 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 const source = 'results/scoreboard.json';
-const input = readFileSync(new URL(`../../${source}`, import.meta.url), 'utf8');
-const { generated, cases, clients, untested } = JSON.parse(input);
-const output = new URL('./index.html', import.meta.url);
 const snapshotHash = 'b5f82e7042ba866a23164b00f6ffc6119475fff85a90cddfd95ce109224375af';
-const provenance = createHash('sha256').update(input).digest('hex') === snapshotHash
-  ? ' · <code>trial/no-refresh-token</code> · <code>1cb3682</code>'
-  : '';
 
 // Plain-English summaries of docs/failure-cases.md, keyed by the source case ID.
 const explanations = {
@@ -26,15 +21,38 @@ const explanations = {
   L: 'The server advertises and honors a 120-second lifetime. With no refresh token, the client should start a new sign-in or explicitly say one is required after expiry.',
 };
 
-const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-const escape = value => String(value).replace(/[&<>"']/g, char => entities[char]);
-const clientRows = [...Object.entries(clients), ...untested.map(({ client }) => [client, {}])];
+export const STATUSES = ['PASS', 'FAIL', 'INCOMPLETE', 'UNTESTED'];
+const COUNTED = new Set(['PASS', 'FAIL', 'INCOMPLETE']);
 const blank = { status: 'UNTESTED', passed: 0, runs: 0 };
-const hasRecordedResult = caseId => clientRows.some(([, results]) => results[caseId]?.runs > 0);
-const tested = cases.filter(({ id }) => hasRecordedResult(id)).length;
+const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+export const escape = value => String(value).replace(/[&<>"']/g, char => entities[char]);
+
+export function loadScoreboard() {
+  const input = readFileSync(new URL(`../../${source}`, import.meta.url), 'utf8');
+  return { input, data: JSON.parse(input) };
+}
+
+// One place for the per-client math, shared by build.mjs and check.mjs.
+// P = cases with status PASS. T = cases with a PASS, FAIL or INCOMPLETE status.
+export function summarize({ cases, clients, untested }) {
+  const rows = [
+    ...Object.entries(clients).map(([client, results]) => ({ client, results, reason: '' })),
+    ...untested.map(({ client, reason }) => ({ client, results: {}, reason: reason ?? '' })),
+  ];
+  return rows.map(row => {
+    const tally = { PASS: 0, FAIL: 0, INCOMPLETE: 0, UNTESTED: 0 };
+    for (const { id } of cases) tally[(row.results[id] ?? blank).status]++;
+    const total = cases.filter(({ id }) => COUNTED.has(row.results[id]?.status)).length;
+    return { ...row, tally, passed: tally.PASS, total };
+  });
+}
+
+function pill(status, text = status) {
+  return `<span class="status status-${status.toLowerCase()}">${escape(text)}</span>`;
+}
 
 function renderRow(client, { status, passed, runs, version, date, public_note: note }) {
-  if (!['PASS', 'FAIL', 'INCOMPLETE', 'UNTESTED'].includes(status) ||
+  if (!STATUSES.includes(status) ||
       !Number.isInteger(passed) || !Number.isInteger(runs) ||
       passed < 0 || passed > runs) {
     throw new Error(`Invalid result for ${client}: ${status} ${passed}/${runs}`);
@@ -47,7 +65,7 @@ function renderRow(client, { status, passed, runs, version, date, public_note: n
           </tr>`;
 }
 
-function renderCase({ id, name }) {
+function renderCase({ id, name }, rows) {
   if (!Object.hasOwn(explanations, id)) {
     throw new Error(`Add a plain-English explanation from docs/failure-cases.md for case ${id}.`);
   }
@@ -59,97 +77,149 @@ function renderCase({ id, name }) {
         </div>
         <table aria-labelledby="title-${caseId}">
           <thead>
-            <tr><th scope="col">Client</th><th scope="col">Result</th><th scope="col">Version &amp; date</th></tr>
+            <tr><th scope="col">Client</th><th scope="col">Result</th><th scope="col">Version and date</th></tr>
           </thead>
           <tbody>
-${clientRows.map(([client, results]) => renderRow(client, results[id] ?? blank)).join('\n')}
+${rows.map(({ client, results }) => renderRow(client, results[id] ?? blank)).join('\n')}
           </tbody>
         </table>
       </article>`;
 }
 
-
-function tally(results) {
-  let pass = 0, fail = 0, incomplete = 0, untested = 0;
-  for (const { id } of cases) {
-    const status = (results[id] ?? blank).status;
-    if (status === 'PASS') pass++;
-    else if (status === 'FAIL') fail++;
-    else if (status === 'INCOMPLETE') incomplete++;
-    else untested++;
+function renderSummary({ client, tally, passed, total, reason }) {
+  if (total === 0) {
+    return `        <article class="client-card untested-client" data-client="${escape(client)}">
+          <h3>${escape(client)}</h3>
+          <p class="client-score">Not tested yet</p>
+          <p class="client-pills">${pill('UNTESTED', `${tally.UNTESTED} UNTESTED`)}</p>
+${reason ? `          <p class="client-reason">${escape(reason)}</p>\n` : ''}        </article>`;
   }
-  return { pass, fail, incomplete, untested };
+  const pills = STATUSES.filter(status => tally[status] > 0)
+    .map(status => pill(status, `${tally[status]} ${status}`)).join(' ');
+  return `        <article class="client-card" data-client="${escape(client)}">
+          <h3>${escape(client)}</h3>
+          <p class="client-score">${passed}/${total}</p>
+          <p class="client-caption">passed ${passed} of ${total} cases</p>
+          <p class="client-pills">${pills}</p>
+        </article>`;
 }
 
-function renderSummary([client, results]) {
-  const { pass, fail, incomplete, untested } = tally(results);
-  const tested = pass + fail > 0;
-  const counts = tested
-    ? `${pass} pass · ${fail} fail${incomplete ? ` · ${incomplete} incomplete` : ''} · ${untested} untested`
-    : 'not tested';
-  return `    <li class="${tested ? 'tested' : 'untested-client'}"><strong>${escape(client)}</strong> <span>${counts}</span></li>`;
+export function renderBadge(summary) {
+  const pick = name => summary.find(({ client }) => client === name);
+  const parts = ['Claude Code', 'Codex'].map(name => {
+    const row = pick(name);
+    if (!row) throw new Error(`${name} is missing from the scoreboard.`);
+    return `${name} ${row.passed}/${row.total}`;
+  });
+  const left = 'Still Signed In';
+  const right = parts.join(' · ');
+  const width = text => Math.ceil(text.length * 7.2) + 20;
+  const lw = width(left);
+  const rw = width(right);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + rw}" height="22" role="img" aria-label="${escape(`${left}: ${right}`)}"><rect width="${lw}" height="22" fill="#E8C547"/><rect x="${lw}" width="${rw}" height="22" fill="#F4F0E6"/><rect x=".5" y=".5" width="${lw + rw - 1}" height="21" fill="none" stroke="#D4CFC3"/><g fill="#12141A" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12"><text x="10" y="15">${escape(left)}</text><text x="${lw + 10}" y="15">${escape(right)}</text></g></svg>\n`;
 }
 
-const html = `<!doctype html>
+export function renderScoreboard({ input, data } = loadScoreboard()) {
+  const { generated, cases } = data;
+  const summary = summarize(data);
+  const provenance = createHash('sha256').update(input).digest('hex') === snapshotHash
+    ? ' · <code>trial/no-refresh-token</code> · <code>1cb3682</code>'
+    : '';
+  const tested = cases.filter(({ id }) => summary.some(({ results }) => results[id]?.runs > 0)).length;
+
+  return `<!doctype html>
+<!-- Generated by site/scoreboard/build.mjs from results/scoreboard.json. Do not edit by hand. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Client scoreboard · Still Signed In</title>
+  <meta name="description" content="Which coding agents stay signed in? Every client and every case, from our own test server. A pass is 3 clean runs out of 3.">
+  <link rel="canonical" href="https://stillsignedin.com/scoreboard/">
+  <link rel="icon" href="../badge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../home.css">
   <link rel="stylesheet" href="scoreboard.css">
-  <link rel="icon" href="data:,">
 </head>
 <body>
-  <header id="top">
-    <p class="kicker"><a href="/">Still Signed In</a></p>
-    <h1>Client scoreboard</h1>
-    <p class="lede">How clients handle expired sign-ins and recover access. Results are from the project's own test server only.</p>
-    <p class="coverage"><strong>${tested} of ${cases.length}</strong> cases had runs · <strong>${clientRows.length}</strong> client rows</p>
-  </header>
-  <main>
-    <section class="rules" aria-label="How to read these results">
-      <h2>Read this first</h2>
-      <ul>
-        <li><strong>Our own test server only.</strong> Every result comes from the project's own reference sign-in server (fake data, running locally). It says nothing about how any other MCP server behaves.</li>
-        <li><strong>A case passes only at 3/3.</strong> Anything less than 3 of 3 is a FAIL, so 2/3 is a FAIL.</li>
-        <li><strong>INCOMPLETE means no verdict yet.</strong> Some runs need a person to sign in by hand each time. Where we could not finish all 3 runs, the cell says INCOMPLETE and the note says what is missing. It is not a pass.</li>
-        <li><strong>Not run means UNTESTED.</strong> UNTESTED is not a fail and not a pass. We simply have no result. Untested rows show 0/0.</li>
-      </ul>
-      <p class="sub">Rule as stored with the data: “A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.”</p>
-    </section>
-    <section aria-label="Legend" class="legend">
-      <span class="item"><span class="status status-pass">PASS</span> 3 of 3 runs passed</span>
-      <span class="item"><span class="status status-fail">FAIL</span> fewer than 3 of 3</span>
-      <span class="item"><span class="status status-incomplete">INCOMPLETE</span> not all runs done, no verdict</span>
-      <span class="item"><span class="status status-untested">UNTESTED</span> not run, no result</span>
-    </section>
-    <section aria-labelledby="sum-h">
-      <h2 id="sum-h">Clients</h2>
-      <ul class="summary">
-${clientRows.map(renderSummary).join('\n')}
-      </ul>
-    </section>
-    <section aria-labelledby="cases-heading">
-      <div class="section-heading">
-        <h2 id="cases-heading">Failure cases</h2>
-        <p>A case passes only at 3/3 runs for that client and version. Anything not run is <strong>UNTESTED</strong> (0/0). Counts show runs passed out of runs recorded.</p>
-      </div>
-      <nav class="case-nav" aria-label="Jump to a case">
-        ${cases.map(({ id, name }) => `<a href="#case-${escape(id)}" aria-label="Case ${escape(id)}: ${escape(name)}">${escape(id)}</a>`).join('\n        ')}
+  <a class="skip" href="#main">Skip to the results</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-row">
+      <a class="wordmark" href="/">Still Signed In</a>
+      <nav aria-label="Main navigation">
+        <a href="/scoreboard/" aria-current="page">Scoreboard</a>
+        <a href="/#install">Install</a>
+        <a href="https://github.com/mandalarules/still-signed-in">GitHub</a>
       </nav>
-      <div class="cases">
-${cases.map(renderCase).join('\n')}
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head wrap" aria-labelledby="page-title">
+      <h1 id="page-title">Client scoreboard</h1>
+      <p class="lead">How clients handle expired sign-ins and recover access. Results are from the project's own test server only.</p>
+      <p class="coverage"><strong>${tested} of ${cases.length}</strong> cases had runs · <strong>${summary.length}</strong> client rows</p>
+    </section>
+
+    <section class="section" aria-labelledby="sum-h">
+      <div class="wrap">
+        <h2 id="sum-h">Clients</h2>
+        <p class="lead">A pass is 3 clean runs out of 3.</p>
+        <div class="client-grid">
+${summary.map(renderSummary).join('\n')}
+        </div>
       </div>
     </section>
-    <footer>
-      <p>Data from <code>${source}</code>${provenance}<br>
-        Generated <time datetime="${escape(generated)}">${escape(generated)}</time>.</p>
-      <a href="/">Home</a> · <a href="#top">Back to top ↑</a>
-    </footer>
+
+    <section class="section" aria-labelledby="rules-h">
+      <div class="wrap rules">
+        <h2 id="rules-h">Read this first</h2>
+        <ul>
+          <li><strong>Our own test server only.</strong> Every result comes from the project's own reference sign-in server (fake data, running locally). It says nothing about how any other MCP server behaves.</li>
+          <li><strong>A case passes only at 3/3.</strong> Anything less than 3 of 3 is a FAIL, so 2/3 is a FAIL.</li>
+          <li><strong>INCOMPLETE means no verdict yet.</strong> Some runs need a person to sign in by hand each time. Where we could not finish all 3 runs, the cell says INCOMPLETE and the note says what is missing. It is not a pass.</li>
+          <li><strong>Not run means UNTESTED.</strong> UNTESTED is not a fail and not a pass. We simply have no result. Untested rows show 0/0.</li>
+        </ul>
+        <p class="sub">Rule as stored with the data: “${escape(data.rule)}”</p>
+        <ul class="legend" aria-label="Legend">
+          <li>${pill('PASS')} 3 of 3 runs passed</li>
+          <li>${pill('FAIL')} fewer than 3 of 3</li>
+          <li>${pill('INCOMPLETE')} not all runs done, no verdict</li>
+          <li>${pill('UNTESTED')} not run, no result</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cases-heading">
+      <div class="wrap">
+        <h2 id="cases-heading">Failure cases</h2>
+        <p class="lead">A case passes only at 3/3 runs for that client and version. Anything not run is <strong>UNTESTED</strong> (0/0). Counts show runs passed out of runs recorded.</p>
+        <nav class="case-nav" aria-label="Jump to a case">
+          ${cases.map(({ id, name }) => `<a href="#case-${escape(id)}" aria-label="Case ${escape(id)}: ${escape(name)}">${escape(id)}</a>`).join('\n          ')}
+        </nav>
+        <div class="cases">
+${cases.map(item => renderCase(item, summary)).join('\n')}
+        </div>
+        <p class="data-source">Data from <code>${source}</code>${provenance}<br>
+          Generated <time datetime="${escape(generated)}">${escape(generated)}</time>. <a href="#top">Back to top</a></p>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Made by Mandala Reps. Built by <a href="https://mandalarules.com">Anthony Mandala</a>.</p>
+      <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
 </body>
 </html>
 `;
+}
 
-writeFileSync(output, html);
-console.log(`Built site/scoreboard/index.html (${cases.length} cases × ${clientRows.length} clients).`);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const loaded = loadScoreboard();
+  writeFileSync(new URL('./index.html', import.meta.url), renderScoreboard(loaded));
+  writeFileSync(new URL('../badge.svg', import.meta.url), renderBadge(summarize(loaded.data)));
+  const { cases, clients, untested } = loaded.data;
+  console.log(`Built site/scoreboard/index.html (${cases.length} cases × ${Object.keys(clients).length + untested.length} clients) and site/badge.svg.`);
+}

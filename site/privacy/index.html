@@ -10,28 +10,35 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy: Still Signed In">
   <meta property="og:description" content="The Still Signed In plugin and test kit collect no data. They run on your computer against a local test server. This website is a static page with no analytics scripts.">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../home.css">
   <link rel="icon" href="../badge.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip" href="#privacy">Skip to the privacy policy</a>
 
-  <header class="hero" id="top">
-    <p class="mark"><a href="/">Still Signed In</a></p>
-    <h1>Privacy</h1>
-    <p class="sub">What the plugin, the test kit, and this website do and don't collect.</p>
+  <header class="site-header" id="top">
+    <div class="wrap header-row">
+      <a class="wordmark" href="/">Still Signed In</a>
+    </div>
   </header>
 
   <main>
-    <section id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap privacy-head">
+      <h1>Privacy</h1>
+      <p class="lead">What the plugin, the test kit, and this website do and don't collect.</p>
+    </div>
+    <section class="section prose wrap" id="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title">Privacy</h2>
       <p>The Still Signed In plugin and the test kit collect no data. They have no analytics or tracking, and they send nothing to us. They run entirely on your own computer, against a local test server.</p>
       <p>This website is a static page hosted on Netlify. We checked the site's source: it has no analytics or tracking scripts. Netlify, as the host, may keep ordinary server logs (such as the address that requested a page) as part of serving the site. We do not add any of our own tracking, and we do not use the site to collect personal information.</p>
     </section>
   </main>
 
-  <footer>
-    <p>Built by <a href="https://mandalarules.com">Anthony Mandala</a>. <a href="/privacy">Privacy</a></p>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Made by Mandala Reps. Built by <a href="https://mandalarules.com">Anthony Mandala</a>.</p>
+      <a href="/privacy/">Privacy</a>
+    </div>
   </footer>
 </body>
 </html>

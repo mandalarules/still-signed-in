@@ -17,7 +17,7 @@ try {
   const stepItems = [...steps.matchAll(/<li>([\s\S]*?)<\/li>/g)];
   assert.equal(stepItems.length, 7, 'Expected seven step cards.');
   assert.match(stepItems[0][1], /<h3>Add the server<\/h3>\s*<p>Your agent connects to the app\.<\/p>/);
-  assert.ok(html.includes(`<h3>${stepItems.length} steps, ${checks.length} ways to break them</h3>`),
+  assert.ok(html.includes(`<h3>${stepItems.length} steps. ${checks.length} ways to break them.</h3>`),
     'The checks heading must match the number of steps and checks.');
 
   const items = html.match(/<ol class="checks">([\s\S]*?)<\/ol>/)?.[1] ?? '';
@@ -25,6 +25,14 @@ try {
     checks.map(check => [escapeHtml(check.case), escapeHtml(check.text)]),
     'The published checks differ from checks.json.');
   assert.equal([...items.matchAll(/<li\b/g)].length, checks.length, 'Unexpected extra check.');
+
+  assert.ok(html.includes('<p class="helper check-note">Sleep and wake is next. We can\'t test it yet.</p>'),
+    'Missing the sleep and wake note under the checks.');
+  assert.ok(html.includes("<p class=\"helper\">More tools are on the scoreboard. Some haven't been tested yet.</p>"),
+    'Missing the scoreboard helper line.');
+  assert.doesNotMatch(html, /Other tools go on the board/, 'The old scoreboard helper line is still there.');
+  assert.deepEqual(checks.map(check => check.case), ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L'],
+    'checks.json must list cases A to J, then L (K is not one of the checks).');
 
   const cards = [...html.matchAll(/<article class="score-card[^"]*">([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length, scores.length, 'Expected exactly two score cards.');
@@ -58,7 +66,19 @@ try {
     assert.doesNotMatch(url, remoteUrl, 'Styles and fonts must be served locally.');
   }
 
-  console.log(`Homepage checks passed: ${scores.map(({ name, passed, total }) => `${name} ${passed}/${total}`).join(', ')}; ${checks.length} checks in order.`);
+  // Every built page: no dashes, the shared footer, the Privacy link.
+  for (const page of ['../index.html', '../scoreboard/index.html', '../privacy/index.html']) {
+    const built = read(page);
+    assert.ok(!/[\u2013\u2014]|&(?:[mn]dash|#821[12]|#x201[34]);/iu.test(built), `${page} has an em or en dash.`);
+    assert.match(built, /<p>Made by Mandala Reps\. Built by <a href="https:\/\/mandalarules\.com">Anthony Mandala<\/a>\.<\/p>\s*<a href="\/privacy\/">Privacy<\/a>/,
+      `${page} is missing the footer line or Privacy link.`);
+    assert.doesNotMatch(built, /A Mandala Reps product|Mandala Rules/i, `${page} has banned footer wording.`);
+  }
+  for (const sheet of ['../styles.css', '../scoreboard/scoreboard.css']) {
+    assert.ok(!/[\u2013\u2014]/u.test(read(sheet)), `${sheet} has an em or en dash.`);
+  }
+
+  console.log(`Homepage checks passed: ${scores.map(({ name, passed, total }) => `${name} ${passed}/${total}`).join(', ')}; ${checks.length} checks in order; homepage, scoreboard and privacy pass the dash and footer checks.`);
 } catch (error) {
   console.error(`Homepage check failed: ${error.message}`);
   process.exitCode = 1;

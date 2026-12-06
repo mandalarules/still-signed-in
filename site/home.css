@@ -50,6 +50,8 @@
   --gold-soft: #F6E7A8;
   --pass: #CDEAD6;
   --fail: #F3D0CC;
+  --incomplete: #F6E7A8;
+  --untested: #E8E5DC;
   --link: #0E5C56;
   --serif: Newsreader, Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
@@ -361,6 +363,24 @@ nav a:hover { text-decoration: underline; }
   padding-block: 22px;
 }
 
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -200px;
+  z-index: 10;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.skip:focus { top: 12px; }
+
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: .12em;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -404,3 +424,8 @@ nav a:hover { text-decoration: underline; }
   .command code { flex-basis: 100%; }
   .command button { min-width: 88px; }
 }
+
+/* Privacy page */
+.privacy-head { padding-block: clamp(44px, 5vw, 72px) clamp(28px, 3vw, 40px); }
+.privacy-head .lead { max-width: 46ch; margin-top: 16px; }
+.prose p { max-width: 66ch; margin-top: 16px; }

@@ -1,13 +1,13 @@
 [
-  {"case": "A", "text": "No refresh token issued"},
-  {"case": "B", "text": "Two sessions renew at once"},
-  {"case": "C", "text": "Login expires early mid-job"},
-  {"case": "D", "text": "Revoke, then sign in again"},
-  {"case": "E", "text": "Server restart"},
-  {"case": "F", "text": "Reused refresh token cancels the whole login family"},
-  {"case": "G", "text": "Login server errors, then recovers"},
-  {"case": "H", "text": "Login server is slow"},
-  {"case": "I", "text": "Server doesn't rotate the refresh token"},
-  {"case": "J", "text": "Expiry shows as 403 instead of 401"},
-  {"case": "L", "text": "Short 2-minute login with no refresh token: does the agent clearly say sign in again?"}
+  {"case": "A", "text": "No refresh token. The agent can't renew on its own."},
+  {"case": "B", "text": "Two sessions renew at the same time."},
+  {"case": "C", "text": "The login dies early, mid-job."},
+  {"case": "D", "text": "Access gets pulled, then granted again."},
+  {"case": "E", "text": "The server restarts."},
+  {"case": "F", "text": "A reused token kills every login tied to it."},
+  {"case": "G", "text": "The login server goes down, then comes back."},
+  {"case": "H", "text": "The login server is slow."},
+  {"case": "I", "text": "The server reuses the same refresh token."},
+  {"case": "J", "text": "Expiry shows up as a 403, not a 401."},
+  {"case": "L", "text": "Short login, no refresh. Does the agent tell you to sign back in?"}
 ]

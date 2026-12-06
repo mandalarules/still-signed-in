@@ -83,20 +83,21 @@
           </li>
         </ol>
         <div class="check-block">
-          <h3>7 steps, 11 ways to break them</h3>
+          <h3>7 steps. 11 ways to break them.</h3>
           <ol class="checks">
-            <li data-case="A">No refresh token issued</li>
-            <li data-case="B">Two sessions renew at once</li>
-            <li data-case="C">Login expires early mid-job</li>
-            <li data-case="D">Revoke, then sign in again</li>
-            <li data-case="E">Server restart</li>
-            <li data-case="F">Reused refresh token cancels the whole login family</li>
-            <li data-case="G">Login server errors, then recovers</li>
-            <li data-case="H">Login server is slow</li>
-            <li data-case="I">Server doesn&#39;t rotate the refresh token</li>
-            <li data-case="J">Expiry shows as 403 instead of 401</li>
-            <li data-case="L">Short 2-minute login with no refresh token: does the agent clearly say sign in again?</li>
+            <li data-case="A">No refresh token. The agent can&#39;t renew on its own.</li>
+            <li data-case="B">Two sessions renew at the same time.</li>
+            <li data-case="C">The login dies early, mid-job.</li>
+            <li data-case="D">Access gets pulled, then granted again.</li>
+            <li data-case="E">The server restarts.</li>
+            <li data-case="F">A reused token kills every login tied to it.</li>
+            <li data-case="G">The login server goes down, then comes back.</li>
+            <li data-case="H">The login server is slow.</li>
+            <li data-case="I">The server reuses the same refresh token.</li>
+            <li data-case="J">Expiry shows up as a 403, not a 401.</li>
+            <li data-case="L">Short login, no refresh. Does the agent tell you to sign back in?</li>
           </ol>
+          <p class="helper check-note">Sleep and wake is next. We can't test it yet.</p>
         </div>
         <p class="helper">A step only counts as a pass at 3 out of 3 runs.</p>
       </div>
@@ -119,7 +120,7 @@
           </article>
         </div>
         <a class="button" href="/scoreboard/">See every case</a>
-        <p class="helper">Other tools go on the board after they have a result.</p>
+        <p class="helper">More tools are on the scoreboard. Some haven't been tested yet.</p>
       </div>
     </section>
 
