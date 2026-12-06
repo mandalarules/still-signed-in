@@ -16,6 +16,7 @@ export function renderHomepage({ checks, scores } = loadData()) {
     checks: checks.map(({ case: id, text }) =>
       `            <li data-case="${escapeHtml(id)}">${escapeHtml(text)}</li>`).join('\n'),
     scores: scores.map(({ name, passed, total }) => {
+      assert.ok(Object.hasOwn(fills, name), `No homepage score card fill mapped for ${name}.`);
       const p = escapeHtml(passed);
       const t = escapeHtml(total);
       return `          <article class="score-card ${fills[name]}">

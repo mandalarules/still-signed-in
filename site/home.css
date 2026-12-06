@@ -297,7 +297,7 @@ nav a:hover { text-decoration: underline; }
 }
 
 .score {
-  font-size: clamp(45px, 6.3vw, 90px);
+  font-size: clamp(41px, 6.3vw, 90px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.045em;
@@ -392,7 +392,6 @@ nav a:hover { text-decoration: underline; }
   .checks { columns: 1; }
   .lead { font-size: max(20px, 1.25rem); }
   .steps h3, .steps p, .score-caption, .command-label, .command code { font-size: max(18px, 1.125rem); }
-  .score { font-size: clamp(45px, 8vw, 60px); }
 }
 
 @media (max-width: 550px) {
