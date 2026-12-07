@@ -94,7 +94,7 @@ try {
     'assets/logo/apple-touch-icon.png', 'assets/logo/icon-512.png']) {
     assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `Missing site/${file}.`);
   }
-  for (const sheet of ['../styles.css', '../scoreboard/scoreboard.css']) {
+  for (const sheet of ['../home.css', '../scoreboard/scoreboard.css']) {
     assert.ok(!/[\u2013\u2014]/u.test(read(sheet)), `${sheet} has an em or en dash.`);
   }
 
