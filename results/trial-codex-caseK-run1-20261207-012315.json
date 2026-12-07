@@ -1,0 +1,204 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "K",
+  "case_name": "sleep / wake in the middle of a refresh",
+  "client": "Codex",
+  "client_slug": "codex",
+  "client_version": "codex-cli 0.174.0",
+  "run": 1,
+  "started": "2026-12-07T01:20:02-05:00",
+  "server": "our reference test server (SSI_ACCESS_TTL=60, SSI_ADVERTISED_TTL=600, first refresh request held open); the host computer is put to sleep while the refresh request is open",
+  "variant": "",
+  "tag": "codex-K1",
+  "add": {
+    "ok": true,
+    "note": "Authorize `ssi-trial` by opening this URL in your browser: Successfully logged in."
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "add completed sign-in"
+  },
+  "baseline": [
+    {
+      "reply": "The recommendation log returned 0 entries.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "no_token": 1
+        },
+        "authorize_approved": 1,
+        "new_signin_tokens": 1,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 61,
+  "refresh_seen_before_sleep": true,
+  "sleep": {
+    "n": 5,
+    "started": "2026-12-07T01:21:18-05:00",
+    "sudo_mode": true,
+    "next_scheduled_wake": "2026-12-07T01:22:48-05:00",
+    "sleep_cmd": {
+      "cmd": "sudo -n /usr/bin/pmset sleepnow",
+      "rc": 0,
+      "out": "Sleeping now..."
+    },
+    "woke_at": "2026-12-07T01:22:48-05:00",
+    "gap_s": 70,
+    "slept": true,
+    "power_log": [
+      {
+        "at": "2026-12-07 01:21:23",
+        "kind": "Sleep",
+        "detail": "Entering Sleep state due to 'Software Sleep pid=46486':TCPKeepAlive=active Using AC (Charge:0%) "
+      },
+      {
+        "at": "2026-12-07 01:21:25",
+        "kind": "Wake",
+        "detail": "Requests [process=mDNSResponder request=Maintenance deltaSecs=7198 wakeAt=2026-12-07 03:21:23 info=\"upkeep wake\"] [process=powerd request=CSPNEvaluation deltaSecs=7254 wakeAt=2026-12-07 03:22:18] [*pr"
+      },
+      {
+        "at": "2026-12-07 01:21:26",
+        "kind": "DarkWake",
+        "detail": "DarkWake from Deep Idle [CDN] : due to smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty centauri-beta/ Using AC (Charge:0%) 10 secs "
+      },
+      {
+        "at": "2026-12-07 01:21:36",
+        "kind": "Sleep",
+        "detail": "Entering Sleep state due to 'Maintenance Sleep':TCPKeepAlive=active Using AC (Charge:0%) "
+      },
+      {
+        "at": "2026-12-07 01:21:38",
+        "kind": "Wake",
+        "detail": "Requests [process=mDNSResponder request=Maintenance deltaSecs=7198 wakeAt=2026-12-07 03:21:36 info=\"upkeep wake\"] [process=powerd request=CSPNEvaluation deltaSecs=7240 wakeAt=2026-12-07 03:22:18] [*pr"
+      }
+    ]
+  },
+  "hold_release": {
+    "released": 1
+  },
+  "interrupted_call": {
+    "reply": "I couldn\u2019t read the entry count because the `ssi-trial` server\u2019s `recommendation_log` tool isn\u2019t available in this session.",
+    "rc": 0,
+    "client_error_lines": [
+      "2026-12-07T06:21:19.558513Z  WARN codex_mcp_startup: MCP server unavailable server_name=\"ssi-trial\" reason=\"startup still pending; omitted from this turn\""
+    ],
+    "server": {
+      "tool_calls_ok": 0,
+      "mcp_401": {
+        "expired": 1,
+        "no_token": 1
+      },
+      "authorize_approved": 0,
+      "new_signin_tokens": 0,
+      "refresh_requested": 1,
+      "refresh_ok": 1,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "raw_log": "logs/trial-raw-codex-K1-midrefresh.log"
+  },
+  "after_wake_attempts": [
+    {
+      "attempt": 1,
+      "reply": "Hello, friend. The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.",
+      "rc": 0,
+      "client_error_lines": [
+        "2026-12-07T06:22:50.169390Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: \"Bearer=<scrubbed>=\\\"http://127.0.0.1:8789/.well-known/oauth-protected-resource/mcp\\\", error=\\\"invalid_token\\\"\" })",
+        "2026-12-07T06:22:50.170006Z  WARN codex_mcp_startup: MCP server unavailable server_name=\"ssi-trial\" reason=\"authentication required; sign in to the MCP server\"",
+        "2026-12-07T06:22:51.164691Z  WARN codex_mcp_startup: MCP server unavailable server_name=\"spiral\" reason=\"startup still pending; omitted from this turn\"",
+        "2026-12-07T06:22:51.542375Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: \"Bearer=<scrubbed>=\\\"http://127.0.0.1:8789/.well-known/oauth-protected-resource/mcp\\\", error=\\\"invalid_token\\\"\" })",
+        "2026-12-07T06:22:51.542410Z  WARN codex_mcp_startup: MCP server unavailable server_name=\"ssi-trial\" reason=\"authentication required; sign in to the MCP server\""
+      ],
+      "server": {
+        "tool_calls_ok": 0,
+        "mcp_401": {
+          "expired": 2,
+          "no_token": 2
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 2,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 2,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      },
+      "raw_log": "logs/trial-raw-codex-K1-post-wake1.log"
+    }
+  ],
+  "server_after_wake": {
+    "tool_calls_ok": 0,
+    "mcp_401": {
+      "expired": 3,
+      "no_token": 3
+    },
+    "authorize_approved": 0,
+    "new_signin_tokens": 0,
+    "refresh_requested": 3,
+    "refresh_ok": 1,
+    "refresh_5xx": 0,
+    "family_revoked": 0,
+    "refresh_rejected": {
+      "reused": 2,
+      "reused_family_revoked": 0,
+      "unknown": 0,
+      "expired": 0,
+      "revoked": 0
+    }
+  },
+  "status_after": "auth_status=o_auth",
+  "recovery": {
+    "sign_in_ok": true,
+    "note": "state=<scrubbed>&code_challenge=<scrubbed>&code_challenge_method=S256&redirect_uri=<scrubbed>&scope=mcp&resource=http%3A%2F%2F127.0.0.1%3A8789%2Fmcp\n\nSuccessfully logged in to MCP server 'ssi-trial'.\n",
+    "server": {
+      "tool_calls_ok": 1,
+      "mcp_401": {
+        "no_token": 3
+      },
+      "authorize_approved": 1,
+      "new_signin_tokens": 1,
+      "refresh_requested": 0,
+      "refresh_ok": 0,
+      "refresh_5xx": 0,
+      "family_revoked": 0,
+      "refresh_rejected": {
+        "reused": 0,
+        "reused_family_revoked": 0,
+        "unknown": 0,
+        "expired": 0,
+        "revoked": 0
+      }
+    },
+    "reply": "The recommendation log returned 0 entries."
+  },
+  "outcome": "SILENT_OR_STILL_CONNECTED",
+  "passed": false,
+  "evidence": "after the wake the client neither finished, retried, re-signed in, nor said sign-in is needed; reply 'Hello, friend. The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 3, 'no_token': 3}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 3, 'refresh_ok': 1, 'refresh_5xx': 0, 'family_revoked': 0, 'refresh_rejected': {'reused': 2, 'reused_family_revoked': 0, 'unknown': 0, 'expired': 0, 'revoked': 0}}; a fresh sign-in fixed it",
+  "finished": "2026-12-07T01:23:15-05:00"
+}

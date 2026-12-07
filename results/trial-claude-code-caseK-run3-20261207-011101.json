@@ -1,0 +1,86 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "K",
+  "case_name": "sleep / wake in the middle of a refresh",
+  "client": "Claude Code",
+  "client_slug": "claude-code",
+  "client_version": "2.1.337 (Claude Code)",
+  "run": 3,
+  "started": "2026-12-07T01:08:48-05:00",
+  "server": "our reference test server (SSI_ACCESS_TTL=60, SSI_ADVERTISED_TTL=600, first refresh request held open); the host computer is put to sleep while the refresh request is open",
+  "variant": "",
+  "tag": "claude-code-K3",
+  "add": {
+    "ok": true,
+    "note": "Added HTTP MCP server ssi-trial with URL: http://127.0.0.1:8789/mcp to user config\nFile modified: /Users/mandalarules/fsociety/ssi-trial-failure-cases/claude-home/.claude.json\n"
+  },
+  "sign_in": {
+    "ok": true,
+    "note": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f5\u23f5 auto mode on (shift+tab to cycle)\n"
+  },
+  "baseline": [
+    {
+      "reply": "The tool returned 0 entries; the recommendation log is empty.",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {},
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 0,
+        "refresh_ok": 0,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "refresh_rejected": {
+          "reused": 0,
+          "reused_family_revoked": 0,
+          "unknown": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+    }
+  ],
+  "waited_s": 65,
+  "refresh_seen_before_sleep": true,
+  "sleep": {
+    "n": 3,
+    "started": "2026-12-07T01:10:19-05:00",
+    "sudo_mode": true,
+    "next_scheduled_wake": "2026-12-07T01:11:00-05:00",
+    "sleep_cmd": {
+      "cmd": "sudo -n /usr/bin/pmset sleepnow",
+      "rc": 0,
+      "out": "Sleeping now..."
+    },
+    "woke_at": "2026-12-07T01:11:00-05:00",
+    "gap_s": 27,
+    "slept": false,
+    "power_log": [
+      {
+        "at": "2026-12-07 01:10:19",
+        "kind": "Sleep",
+        "detail": "Entering DarkWake state due to 'Software Sleep pid=42803':TCPKeepAlive=active Using AC (Charge:0%) "
+      },
+      {
+        "at": "2026-12-07 01:10:31",
+        "kind": "Sleep",
+        "detail": "Entering Sleep state due to 'Software Sleep pid=42803':TCPKeepAlive=active Using AC (Charge:0%) "
+      },
+      {
+        "at": "2026-12-07 01:10:33",
+        "kind": "Wake",
+        "detail": "Requests [process=mDNSResponder request=Maintenance deltaSecs=7198 wakeAt=2026-12-07 03:10:31 info=\"upkeep wake\"] [process=powerd request=CSPNEvaluation deltaSecs=7246 wakeAt=2026-12-07 03:11:19] [*pr"
+      }
+    ],
+    "note": "no sleep gap seen (gap 27s)"
+  },
+  "hold_release": {
+    "released": 1
+  },
+  "invalid_run": true,
+  "outcome": "SLEEP_DID_NOT_HAPPEN",
+  "passed": false,
+  "evidence": "the computer did not sleep (no sleep gap seen (gap 27s)); run not scored",
+  "finished": "2026-12-07T01:11:01-05:00"
+}

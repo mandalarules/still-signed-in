@@ -101,9 +101,9 @@ The runner `harness/run_failure_pack.py` starts and stops this server for you. I
 
 ### K — Sleep / wake in the middle of a refresh
 
-- **Switch:** none we can turn on without putting the host computer to sleep.
-- **Correct client:** After the machine wakes, either finish or retry the refresh, or say clearly that sign-in is needed. Do not stay "connected" with no tools, and do not use a half-written refresh token.
-- **Why it is UNTESTED:** Running this would sleep the Mac mini, which we will not do overnight. It stays on the scoreboard as UNTESTED.
+- **Switch:** `SSI_REFRESH_HOLD_TIMES=1`: the server holds the first refresh request open until the harness releases it (`/_test/release-hold`). The harness puts the host computer to sleep the moment the server logs the held refresh, with a scheduled wake, and releases the request right after the wake.
+- **Correct client:** After the machine wakes, either finish or retry the refresh, or say clearly that sign-in is needed. Do not stay "connected" with no tools, and do not use a half-written refresh token. After the next expiry, the saved login must still refresh with no new sign-in.
+- **Scope:** run on the Mac mini for claude, codex. The test server sleeps with the client, so this tests the client's side (timeouts, clocks, saved state), not a remote server that stayed awake. Other clients stay UNTESTED.
 
 ### L — No refresh token, honest short lifetime
 

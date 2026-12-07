@@ -174,15 +174,23 @@ def build():
         "cases": [{"id": i, "name": n} for i, n in CASES],
         "clients": table,
         "untested": [{"client": n, "reason": r} for n, r in UNTESTED_CLIENTS],
-        "case_K": {"status": "UNTESTED", "reason": "Would require sleeping the Mac mini; not done overnight."},
     }
-    # force K untested
+    # Case K (sleep / wake mid-refresh): scored from run files like every other case.
+    # A client with no valid K run stays UNTESTED, with the old plain note.
     for client, _ in TESTED:
-        payload["clients"][client]["K"] = {
-            "status": "UNTESTED", "runs": 0, "passed": 0, "date": "", "version": "",
-            "sources": [], "outcomes": [], "notes": "Sleep/wake not run (would sleep the host).",
-            "public_note": PUBLIC_NOTES.get((client, "K"), ""),
-        }
+        k = payload["clients"][client]["K"]
+        if k["runs"] == 0:
+            payload["clients"][client]["K"] = {
+                "status": "UNTESTED", "runs": 0, "passed": 0, "date": "", "version": "",
+                "sources": [], "outcomes": [], "notes": "Sleep/wake not run (would sleep the host).",
+                "public_note": PUBLIC_NOTES.get((client, "K"), ""),
+            }
+    k_ran = [c for c, _ in TESTED if payload["clients"][c]["K"]["runs"]]
+    payload["case_K"] = (
+        {"status": "RAN", "clients": k_ran, "reason": "Run on the Mac mini with a real sleep and a scheduled wake."}
+        if k_ran else
+        {"status": "UNTESTED", "reason": "Would require sleeping the Mac mini; not done overnight."}
+    )
 
     (RES / "scoreboard.json").write_text(json.dumps(payload, indent=2) + "\n")
 
@@ -219,7 +227,10 @@ def build():
     lines.append("")
     lines.append("- Claude Code and Codex ran on the command line only, using the existing logins on mrrobot.")
     lines.append("- Cursor was not signed in. Grok Build terminal, opencode, Grok Bot, Antigravity, Grok Build desktop and Goose desktop have their own rows.")
-    lines.append("- Case K (sleep/wake mid-refresh) was not run because it would sleep the computer.")
+    if payload["case_K"]["status"] == "RAN":
+        lines.append("- Case K (sleep/wake mid-refresh) ran on the Mac mini with a real sleep and a scheduled wake, for: " + ", ".join(payload["case_K"]["clients"]) + ". Other clients stay UNTESTED.")
+    else:
+        lines.append("- Case K (sleep/wake mid-refresh) was not run because it would sleep the computer.")
     lines.append("- Case details and what a correct client should do: `docs/failure-cases.md`.")
     lines.append("- Case D here scores whether the client *says* sign-in is needed (or starts one) after a global revoke. The earlier v1 step 7 only scored whether one explicit re-sign-in recovered it, which both clients passed, so the two are different tests.")
     lines.append("- Case J (403 instead of 401) breaks the spec, so a clear \"sign in again\" message without refreshing is a soft fail; a vanished tool with status still logged in is the worse kind.")

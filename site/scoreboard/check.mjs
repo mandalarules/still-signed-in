@@ -85,7 +85,7 @@ try {
 
   // Known cards from Anthony's Dec 6 wording fix.
   const cardText = name => cards.find(([, c]) => decode(c) === name)?.[2] ?? '';
-  for (const [name, score] of [['Claude Code', '9/11'], ['Codex', '5/11'], ['Grok Build terminal', '7/11'], ['opencode', '5/11'], ['Grok Bot', '6/11']]) {
+  for (const [name, score] of [['Claude Code', '10/12'], ['Codex', '5/12'], ['Grok Build terminal', '7/11'], ['opencode', '5/11'], ['Grok Bot', '6/11']]) {
     if (clientNames.includes(name)) assert.ok(cardText(name).includes(`<p class="client-score">${score}</p>`), `${name} card should stay ${score}`);
   }
   // Dec 6 evening results folded in: Antigravity ran 11 of 12 cases (6 pass, 5 fail, only K not run),
@@ -116,6 +116,10 @@ try {
     for (const id of ['E', 'G', 'H', 'I']) assert.ok(gs[id].status === 'PASS' && gs[id].runs === 3, `Goose desktop case ${id} should be PASS 3/3`);
     assert.ok(gs.J.status === 'FAIL' && gs.J.runs === 3 && gs.J.passed === 0, 'Goose desktop case J should be FAIL 0/3');
   }
+  const claude = scores.clients['Claude Code'];
+  if (claude?.K) assert.ok(claude.K.status === 'PASS' && claude.K.runs === 3 && claude.K.passed === 3, 'Claude Code case K should be PASS 3/3');
+  const codex = scores.clients.Codex;
+  if (codex?.K) assert.ok(codex.K.status === 'INCOMPLETE' && codex.K.runs === 1 && codex.K.passed === 0, 'Codex case K should be INCOMPLETE 0/1');
 
   // Internal notes about who runs tests stay off the public page.
   for (const phrase of ['Needs Anthony', 'at the Mini', 'hangs after sign-in']) {
@@ -140,7 +144,7 @@ try {
   const widthOf = svg => Number(svg.match(/^<svg[^>]* width="(\d+)"/)[1]);
   const label = badge.match(/<text x="\d+" y="15">([^<]*)<\/text><\/g>/)[1];
   assert.ok(widthOf(badge) >= Math.ceil(textWidth('Still Signed In')) + Math.ceil(textWidth(decode(label))) + 40, 'Badge is narrower than its text.');
-  const wider = renderBadge(summary.map(row => row.client === 'Claude Code' ? { ...row, passed: 10, total: 11 } : row));
+  const wider = renderBadge(summary.map(row => row.client === 'Claude Code' ? { ...row, passed: 10, total: 120 } : row));
   assert.ok(widthOf(wider) > widthOf(badge), 'Badge width must grow when the score text grows.');
 
   // Privacy canonical and og:url keep the trailing slash.

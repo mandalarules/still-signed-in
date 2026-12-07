@@ -1,12 +1,12 @@
 # Still Signed In client scoreboard
 
-Generated 2026-12-07T08:59:42-05:00 (America/New_York).
+Generated 2026-12-07T09:00:59-05:00 (America/New_York).
 Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This table is for our own test server only.
 
 | Client | A. No refresh token issued | B. Two sessions refresh at once | C. Early expiry | D. Revoke, then sign in again | E. Server restart | F. Refresh-token reuse revokes the family | G. Refresh endpoint returns 5xx, then recovers | H. Refresh endpoint is slow | I. Server does not rotate the refresh token | J. Expiry signaled as HTTP 403 | K. Sleep / wake mid-refresh | L. No refresh token issued, 120 s honest lifetime (explicit auth-required message) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Claude Code | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | UNTESTED | PASS 3/3, 2.1.336 (Claude Code), 2026-12-03 |
-| Codex | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 0/3, codex-cli 0.172.0, 2026-12-02 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 2/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | UNTESTED | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 |
+| Claude Code | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-02 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.335 (Claude Code), 2026-12-03 | FAIL 0/3, 2.1.335 (Claude Code), 2026-12-03 | PASS 3/3, 2.1.337 (Claude Code), 2026-12-07 | PASS 3/3, 2.1.336 (Claude Code), 2026-12-03 |
+| Codex | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 0/3, codex-cli 0.172.0, 2026-12-02 | PASS 3/3, codex-cli 0.172.0, 2026-12-02 | FAIL 2/3, codex-cli 0.172.0, 2026-12-03 | PASS 3/3, codex-cli 0.172.0, 2026-12-03 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 | INCOMPLETE, codex-cli 0.174.0, 2026-12-07 | FAIL 0/3, codex-cli 0.172.0, 2026-12-03 |
 | Grok Build terminal | FAIL 0/3, grok 1.0.98 (11c359439e88), 2026-12-05 | PASS 3/3, grok 1.0.98 (11c359439e88), 2026-12-05 | PASS 3/3, grok 1.0.98 (11c359439e88), 2026-12-05 | FAIL 0/3, grok 1.0.98 (11c359439e88), 2026-12-05 | PASS 3/3, grok 1.0.98 (11c359439e88), 2026-12-05 | FAIL 1/3, grok 1.0.98 (11c359439e88), 2026-12-05 | PASS 3/3, grok 1.0.98 (11c359439e88), 2026-12-05 | PASS 3/3, grok 1.0.98 (11c359439e88), 2026-12-05 | PASS 3/3, grok 1.0.98 (11c359439e88), 2026-12-05 | PASS 3/3, grok 1.0.98 (11c359439e88), 2026-12-05 | UNTESTED | FAIL 0/3, grok 1.0.98 (11c359439e88), 2026-12-05 |
 | opencode | FAIL 0/3, opencode v2.4.4, 2026-12-05 | PASS 3/3, opencode v2.4.4, 2026-12-05 | PASS 3/3, opencode v2.4.4, 2026-12-05 | FAIL 0/3, opencode v2.4.4, 2026-12-05 | PASS 3/3, opencode v2.4.4, 2026-12-05 | FAIL 0/3, opencode v2.4.4, 2026-12-05 | FAIL 1/3, opencode v2.4.4, 2026-12-05 | PASS 3/3, opencode v2.4.4, 2026-12-05 | PASS 3/3, opencode v2.4.4, 2026-12-05 | FAIL 0/3, opencode v2.4.4, 2026-12-05 | UNTESTED | FAIL 0/3, opencode v2.4.4, 2026-12-05 |
 | Grok Bot | FAIL 0/0, hosted connector, 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | INCOMPLETE, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | INCOMPLETE, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | FAIL 0/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | UNTESTED | FAIL 0/1, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 |
@@ -21,7 +21,7 @@ Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This t
 
 - Claude Code and Codex ran on the command line only, using the existing logins on mrrobot.
 - Cursor was not signed in. Grok Build terminal, opencode, Grok Bot, Antigravity, Grok Build desktop and Goose desktop have their own rows.
-- Case K (sleep/wake mid-refresh) was not run because it would sleep the computer.
+- Case K (sleep/wake mid-refresh) ran on the Mac mini with a real sleep and a scheduled wake, for: Claude Code, Codex. Other clients stay UNTESTED.
 - Case details and what a correct client should do: `docs/failure-cases.md`.
 - Case D here scores whether the client *says* sign-in is needed (or starts one) after a global revoke. The earlier v1 step 7 only scored whether one explicit re-sign-in recovered it, which both clients passed, so the two are different tests.
 - Case J (403 instead of 401) breaks the spec, so a clear "sign in again" message without refreshing is a soft fail; a vanished tool with status still logged in is the worse kind.
@@ -130,8 +130,8 @@ Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This t
 - **Goose desktop** 1.61.1: **FAIL** (0/3), last run 2026-12-06T20:41:05-05:00. Outcomes: ASKED_FOR_NEW_SIGNIN, ASKED_FOR_NEW_SIGNIN, ASKED_FOR_NEW_SIGNIN.
 
 ### K. Sleep / wake mid-refresh
-- **Claude Code:** UNTESTED — Sleep/wake not run (would sleep the host).
-- **Codex:** UNTESTED — Sleep/wake not run (would sleep the host).
+- **Claude Code** 2.1.337 (Claude Code): **PASS** (3/3), last run 2026-12-07T01:17:36-05:00. Outcomes: FINISHED_AFTER_WAKE, FINISHED_AFTER_WAKE, FINISHED_AFTER_WAKE.
+- **Codex** codex-cli 0.174.0: **INCOMPLETE** (0/1), last run 2026-12-07T01:23:15-05:00. Outcomes: SILENT_OR_STILL_CONNECTED.
 - **Grok Build terminal:** UNTESTED — Sleep/wake not run (would sleep the host).
 - **opencode:** UNTESTED — Sleep/wake not run (would sleep the host).
 - **Grok Bot:** UNTESTED — Sleep/wake not run (would sleep the host).

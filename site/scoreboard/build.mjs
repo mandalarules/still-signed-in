@@ -92,12 +92,15 @@ ${rows.map(({ client, results }) => renderRow(client, results[id] ?? blank)).joi
       </article>`;
 }
 
-// Cases no tested client has run yet (today only K, sleep/wake). A card is "partial"
-// when it also has untested cases outside this shared set.
+// Cases no tested client has run yet, plus Case K (sleep/wake). K sleeps the host,
+// so only some clients have a result. A card is "partial" when it also has untested
+// cases outside this set. Clients that only skipped K still read like the other
+// full-coverage cards (for example Antigravity stays 6/11).
 export function sharedUntested(summary, cases) {
   const tested = summary.filter(({ total }) => total > 0);
-  return new Set(cases.filter(({ id }) =>
-    tested.every(({ results }) => !COUNTED.has(results[id]?.status))).map(({ id }) => id));
+  const nobodyRan = cases.filter(({ id }) =>
+    tested.every(({ results }) => !COUNTED.has(results[id]?.status))).map(({ id }) => id);
+  return new Set(['K', ...nobodyRan]);
 }
 
 export function isPartial({ results, total }, cases, shared) {

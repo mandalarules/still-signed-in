@@ -27,13 +27,13 @@ try {
     'The published checks differ from checks.json.');
   assert.equal([...items.matchAll(/<li\b/g)].length, checks.length, 'Unexpected extra check.');
 
-  assert.ok(html.includes('<p class="helper check-note">Sleep and wake is next. We can\'t test it yet.</p>'),
+  assert.ok(html.includes('<p class="helper check-note">Sleep and wake needs a real sleep, so only some tools have a result.</p>'),
     'Missing the sleep and wake note under the checks.');
   assert.ok(html.includes("<p class=\"helper\">More tools are on the scoreboard. Some haven't been tested yet.</p>"),
     'Missing the scoreboard helper line.');
   assert.doesNotMatch(html, /Other tools go on the board/, 'The old scoreboard helper line is still there.');
-  assert.deepEqual(checks.map(check => check.case), ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L'],
-    'checks.json must list cases A to J, then L (K is not one of the checks).');
+  assert.deepEqual(checks.map(check => check.case), ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'],
+    'checks.json must list cases A to L, including K.');
 
   const cards = [...html.matchAll(/<article class="score-card[^"]*">([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length, scores.length, 'Expected exactly two score cards.');

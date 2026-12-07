@@ -32,7 +32,7 @@
     <section class="page-head wrap" aria-labelledby="page-title">
       <h1 id="page-title">Client scoreboard</h1>
       <p class="lead">How clients handle expired sign-ins and recover access. Results are from the project's own test server only.</p>
-      <p class="coverage"><strong>11 of 12</strong> cases had runs · <strong>11</strong> client rows</p>
+      <p class="coverage"><strong>12 of 12</strong> cases had runs · <strong>11</strong> client rows</p>
     </section>
 
     <section class="section" aria-labelledby="sum-h">
@@ -42,15 +42,15 @@
         <div class="client-grid">
         <article class="client-card" data-client="Claude Code">
           <h3>Claude Code</h3>
-          <p class="client-score">9/11</p>
-          <p class="client-caption">passed 9 of 11 cases</p>
-          <p class="client-pills"><span class="status status-pass">9 PASS</span> <span class="status status-fail">2 FAIL</span> <span class="status status-untested">1 UNTESTED</span></p>
+          <p class="client-score">10/12</p>
+          <p class="client-caption">passed 10 of 12 cases</p>
+          <p class="client-pills"><span class="status status-pass">10 PASS</span> <span class="status status-fail">2 FAIL</span></p>
         </article>
         <article class="client-card" data-client="Codex">
           <h3>Codex</h3>
-          <p class="client-score">5/11</p>
-          <p class="client-caption">passed 5 of 11 cases</p>
-          <p class="client-pills"><span class="status status-pass">5 PASS</span> <span class="status status-fail">6 FAIL</span> <span class="status status-untested">1 UNTESTED</span></p>
+          <p class="client-score">5/12</p>
+          <p class="client-caption">passed 5 of 12 cases</p>
+          <p class="client-pills"><span class="status status-pass">5 PASS</span> <span class="status status-fail">6 FAIL</span> <span class="status status-incomplete">1 INCOMPLETE</span></p>
         </article>
         <article class="client-card" data-client="Grok Build terminal">
           <h3>Grok Build terminal</h3>
@@ -141,7 +141,7 @@
           <a href="#case-H" aria-label="Case H: The login server is slow.">H</a>
           <a href="#case-I" aria-label="Case I: The server reuses the same refresh token.">I</a>
           <a href="#case-J" aria-label="Case J: Expiry shows up as a 403, not a 401.">J</a>
-          <a href="#case-K" aria-label="Case K: Sleep / wake mid-refresh">K</a>
+          <a href="#case-K" aria-label="Case K: The computer sleeps mid-renew, then wakes.">K</a>
           <a href="#case-L" aria-label="Case L: Short login, no refresh. Does the agent tell you to sign back in?">L</a>
         </nav>
         <div class="cases">
@@ -937,7 +937,7 @@
       </article>
       <article class="case" id="case-K">
         <div class="case-intro">
-          <h3 id="title-K"><span class="case-letter">K</span><span>Sleep / wake mid-refresh</span></h3>
+          <h3 id="title-K"><span class="case-letter">K</span><span>The computer sleeps mid-renew, then wakes.</span></h3>
           <p>After the computer wakes, the client should finish or retry the refresh, or clearly ask the user to sign in again.</p>
         </div>
         <table aria-labelledby="title-K">
@@ -947,15 +947,15 @@
           <tbody>
           <tr>
             <th scope="row">Claude Code</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
+            <td><span class="status status-pass">PASS</span>
+              <span class="count">3/3</span></td>
+            <td class="run"><span>2.1.337 (Claude Code)</span><time datetime="2026-12-07T01:17:36-05:00">2026-12-07</time></td>
           </tr>
           <tr>
             <th scope="row">Codex</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
+            <td><span class="status status-incomplete">INCOMPLETE</span>
+              <span class="count">0/1</span></td>
+            <td class="run"><span>codex-cli 0.174.0</span><time datetime="2026-12-07T01:23:15-05:00">2026-12-07</time></td>
           </tr>
           <tr>
             <th scope="row">Grok Build terminal</th>
@@ -1095,7 +1095,7 @@
       </article>
         </div>
         <p class="data-source">Data from <code>results/scoreboard.json</code><br>
-          Generated <time datetime="2026-12-07T08:59:42-05:00">2026-12-07T08:59:42-05:00</time>. <a href="#top">Back to top</a></p>
+          Generated <time datetime="2026-12-07T09:00:59-05:00">2026-12-07T09:00:59-05:00</time>. <a href="#top">Back to top</a></p>
       </div>
     </section>
   </main>

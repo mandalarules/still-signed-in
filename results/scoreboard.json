@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T08:59:42-05:00",
+  "generated": "2026-12-07T09:00:59-05:00",
   "rule": "A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.",
   "cases": [
     {
@@ -244,14 +244,22 @@
         "public_note": ""
       },
       "K": {
-        "status": "UNTESTED",
-        "runs": 0,
-        "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "outcomes": [],
-        "notes": "Sleep/wake not run (would sleep the host).",
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-07T01:17:36-05:00",
+        "version": "2.1.337 (Claude Code)",
+        "sources": [
+          "trial-claude-code-caseK-run1-20261207-010119.json",
+          "trial-claude-code-caseK-run2-20261207-010717.json",
+          "trial-claude-code-caseK-run3-20261207-011736.json"
+        ],
+        "outcomes": [
+          "FINISHED_AFTER_WAKE",
+          "FINISHED_AFTER_WAKE",
+          "FINISHED_AFTER_WAKE"
+        ],
+        "notes": "server: tool call worked after the wake with no new sign-in (1 refresh ok, 401s {'expired': 2}); next expiry also refreshed cleanly with the saved login | server: tool call worked after the wake with no new sign-in (1 refresh ok, 401s {'expired': 2}); next expiry also refreshed cleanly with the saved login | server: tool call worked after the wake with no new sign-in (1 refresh ok, 401s {'expired'",
         "public_note": ""
       },
       "L": {
@@ -466,14 +474,18 @@
         "public_note": ""
       },
       "K": {
-        "status": "UNTESTED",
-        "runs": 0,
+        "status": "INCOMPLETE",
+        "runs": 1,
         "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "outcomes": [],
-        "notes": "Sleep/wake not run (would sleep the host).",
+        "date": "2026-12-07T01:23:15-05:00",
+        "version": "codex-cli 0.174.0",
+        "sources": [
+          "trial-codex-caseK-run1-20261207-012315.json"
+        ],
+        "outcomes": [
+          "SILENT_OR_STILL_CONNECTED"
+        ],
+        "notes": "after the wake the client neither finished, retried, re-signed in, nor said sign-in is needed; reply 'Hello, friend. The `ssi-trial` MCP tool `recommendation_log` is unavailable because it isn\u2019t exposed in this session.'; status auth_status=o_auth; server {'tool_calls_ok': 0, 'mcp_401': {'expired': 3, 'no_token': 3}, 'authorize_approved': 0, 'new_signin_tokens': 0, 'refresh_requested': 3, 'refresh",
         "public_note": ""
       },
       "L": {
@@ -1729,7 +1741,11 @@
     }
   ],
   "case_K": {
-    "status": "UNTESTED",
-    "reason": "Would require sleeping the Mac mini; not done overnight."
+    "status": "RAN",
+    "clients": [
+      "Claude Code",
+      "Codex"
+    ],
+    "reason": "Run on the Mac mini with a real sleep and a scheduled wake."
   }
 }

@@ -9,5 +9,6 @@
   {"case": "H", "text": "The login server is slow."},
   {"case": "I", "text": "The server reuses the same refresh token."},
   {"case": "J", "text": "Expiry shows up as a 403, not a 401."},
+  {"case": "K", "text": "The computer sleeps mid-renew, then wakes."},
   {"case": "L", "text": "Short login, no refresh. Does the agent tell you to sign back in?"}
 ]

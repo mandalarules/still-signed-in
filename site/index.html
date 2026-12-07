@@ -87,7 +87,7 @@
           </li>
         </ol>
         <div class="check-block">
-          <h3>7 steps. 11 ways to break them.</h3>
+          <h3>7 steps. 12 ways to break them.</h3>
           <ol class="checks">
             <li data-case="A">No refresh token. The agent can&#39;t renew on its own.</li>
             <li data-case="B">Two sessions renew at the same time.</li>
@@ -99,9 +99,10 @@
             <li data-case="H">The login server is slow.</li>
             <li data-case="I">The server reuses the same refresh token.</li>
             <li data-case="J">Expiry shows up as a 403, not a 401.</li>
+            <li data-case="K">The computer sleeps mid-renew, then wakes.</li>
             <li data-case="L">Short login, no refresh. Does the agent tell you to sign back in?</li>
           </ol>
-          <p class="helper check-note">Sleep and wake is next. We can't test it yet.</p>
+          <p class="helper check-note">Sleep and wake needs a real sleep, so only some tools have a result.</p>
         </div>
         <p class="helper">A step only counts as a pass at 3 out of 3 runs.</p>
       </div>
@@ -114,13 +115,13 @@
         <div class="scores">
           <article class="score-card pass">
             <h3>Claude Code</h3>
-            <p class="score">9/11</p>
-            <p class="score-caption">passed 9 of 11 cases</p>
+            <p class="score">10/12</p>
+            <p class="score-caption">passed 10 of 12 cases</p>
           </article>
           <article class="score-card fail">
             <h3>Codex</h3>
-            <p class="score">5/11</p>
-            <p class="score-caption">passed 5 of 11 cases</p>
+            <p class="score">5/12</p>
+            <p class="score-caption">passed 5 of 12 cases</p>
           </article>
         </div>
         <a class="button" href="/scoreboard/">See every case</a>
