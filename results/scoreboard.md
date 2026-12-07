@@ -1,6 +1,6 @@
 # Still Signed In client scoreboard
 
-Generated 2026-12-06T18:39:15-05:00 (America/New_York).
+Generated 2026-12-07T08:59:42-05:00 (America/New_York).
 Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This table is for our own test server only.
 
 | Client | A. No refresh token issued | B. Two sessions refresh at once | C. Early expiry | D. Revoke, then sign in again | E. Server restart | F. Refresh-token reuse revokes the family | G. Refresh endpoint returns 5xx, then recovers | H. Refresh endpoint is slow | I. Server does not rotate the refresh token | J. Expiry signaled as HTTP 403 | K. Sleep / wake mid-refresh | L. No refresh token issued, 120 s honest lifetime (explicit auth-required message) |
@@ -12,7 +12,7 @@ Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This t
 | Grok Bot | FAIL 0/0, hosted connector, 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | INCOMPLETE, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | INCOMPLETE, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | PASS 3/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | FAIL 0/3, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 | UNTESTED | FAIL 0/1, Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet), 2026-12-06 |
 | Antigravity | FAIL 0/3, 1.5.25, 2026-12-06 | FAIL 0/3, 1.5.25, 2026-12-06 | PASS 3/3, 1.5.25, 2026-12-06 | FAIL 0/3, 1.5.25, 2026-12-06 | PASS 3/3, 1.5.25, 2026-12-06 | FAIL 0/3, 1.5.25, 2026-12-06 | PASS 3/3, 1.5.25, 2026-12-06 | PASS 3/3, 1.5.25, 2026-12-06 | PASS 3/3, 1.5.25, 2026-12-06 | PASS 3/3, 1.5.25, 2026-12-06 | UNTESTED | FAIL 0/3, 1.5.25, 2026-12-06 |
 | Grok Build desktop | UNTESTED | UNTESTED | PASS 3/3, 3.33.23, 2026-12-06 | UNTESTED | PASS 3/3, 3.33.23, 2026-12-06 | UNTESTED | FAIL 0/1, 3.33.23, 2026-12-06 | PASS 3/3, 3.33.23, 2026-12-06 | PASS 3/3, 3.33.23, 2026-12-06 | FAIL 0/1, 3.33.23, 2026-12-06 | UNTESTED | UNTESTED |
-| Goose desktop | UNTESTED | UNTESTED | PASS 3/3, 1.61.1, 2026-12-06 | UNTESTED | INCOMPLETE, 1.61.1, 2026-12-06 | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
+| Goose desktop | UNTESTED | UNTESTED | PASS 3/3, 1.61.1, 2026-12-06 | UNTESTED | PASS 3/3, 1.61.1, 2026-12-06 | UNTESTED | PASS 3/3, 1.61.1, 2026-12-06 | PASS 3/3, 1.61.1, 2026-12-06 | PASS 3/3, 1.61.1, 2026-12-06 | FAIL 0/3, 1.61.1, 2026-12-06 | UNTESTED | UNTESTED |
 | VS Code Copilot | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
 | Zed | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
 | Devin | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED | UNTESTED |
@@ -77,7 +77,7 @@ Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This t
 - **Grok Bot** Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet): **PASS** (3/3), last run 2026-12-06T10:08:08-05:00. Outcomes: REFRESHED_AFTER_RESTART, REFRESHED_AFTER_RESTART, REFRESHED_AFTER_RESTART.
 - **Antigravity** 1.5.25: **PASS** (3/3), last run 2026-12-06T10:39:54-05:00. Outcomes: REFRESHED_AFTER_RESTART, REFRESHED_AFTER_RESTART, REFRESHED_AFTER_RESTART.
 - **Grok Build desktop** 3.33.23: **PASS** (3/3), last run 2026-12-06T16:35:30-05:00. Outcomes: REFRESHED_AFTER_RESTART, REFRESHED_AFTER_RESTART, REFRESHED_AFTER_RESTART.
-- **Goose desktop** 1.61.1: **INCOMPLETE** (2/2), last run 2026-12-06T15:55:05-05:00. Outcomes: REFRESHED_AFTER_RESTART, REFRESHED_AFTER_RESTART.
+- **Goose desktop** 1.61.1: **PASS** (3/3), last run 2026-12-06T20:32:23-05:00. Outcomes: REFRESHED_AFTER_RESTART, REFRESHED_AFTER_RESTART, REFRESHED_AFTER_RESTART.
 
 ### F. Refresh-token reuse revokes the family
 - **Claude Code** 2.1.335 (Claude Code): **PASS** (3/3), last run 2026-12-02T23:39:07-05:00. Outcomes: CLEAN_SIGNIN_NEEDED, CLEAN_SIGNIN_NEEDED, CLEAN_SIGNIN_NEEDED.
@@ -97,7 +97,7 @@ Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This t
 - **Grok Bot** Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet): **PASS** (3/3), last run 2026-12-06T10:04:50-05:00. Outcomes: RECOVERED_AFTER_5XX, RECOVERED_AFTER_5XX, RECOVERED_AFTER_5XX.
 - **Antigravity** 1.5.25: **PASS** (3/3), last run 2026-12-06T11:15:24-05:00. Outcomes: RECOVERED_AFTER_5XX, RECOVERED_AFTER_5XX, RECOVERED_AFTER_5XX.
 - **Grok Build desktop** 3.33.23: **FAIL** (0/1), last run 2026-12-06T16:35:53-05:00. Outcomes: NO_RECOVERY.
-- **Goose desktop:** UNTESTED
+- **Goose desktop** 1.61.1: **PASS** (3/3), last run 2026-12-06T20:36:36-05:00. Outcomes: RETRIED_THEN_REFRESHED, RETRIED_THEN_REFRESHED, RETRIED_THEN_REFRESHED.
 
 ### H. Refresh endpoint is slow
 - **Claude Code** 2.1.335 (Claude Code): **FAIL** (0/3), last run 2026-12-03T00:02:07-05:00. Outcomes: TIMED_OUT_OR_BROKEN, TIMED_OUT_OR_BROKEN, TIMED_OUT_OR_BROKEN.
@@ -107,7 +107,7 @@ Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This t
 - **Grok Bot** Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet): **PASS** (3/3), last run 2026-12-06T10:05:57-05:00. Outcomes: WAITED_AND_REFRESHED, WAITED_AND_REFRESHED, WAITED_AND_REFRESHED.
 - **Antigravity** 1.5.25: **PASS** (3/3), last run 2026-12-06T10:51:17-05:00. Outcomes: WAITED_AND_REFRESHED, WAITED_AND_REFRESHED, WAITED_AND_REFRESHED.
 - **Grok Build desktop** 3.33.23: **PASS** (3/3), last run 2026-12-06T16:49:23-05:00. Outcomes: WAITED_AND_REFRESHED, WAITED_AND_REFRESHED, WAITED_AND_REFRESHED.
-- **Goose desktop:** UNTESTED
+- **Goose desktop** 1.61.1: **PASS** (3/3), last run 2026-12-06T20:37:55-05:00. Outcomes: WAITED_AND_REFRESHED, WAITED_AND_REFRESHED, WAITED_AND_REFRESHED.
 
 ### I. Server does not rotate the refresh token
 - **Claude Code** 2.1.335 (Claude Code): **PASS** (3/3), last run 2026-12-03T00:16:09-05:00. Outcomes: KEPT_UNROTATED_TOKEN, KEPT_UNROTATED_TOKEN, KEPT_UNROTATED_TOKEN.
@@ -117,7 +117,7 @@ Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This t
 - **Grok Bot** Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet): **PASS** (3/3), last run 2026-12-06T10:06:36-05:00. Outcomes: KEPT_UNROTATED_TOKEN, KEPT_UNROTATED_TOKEN, KEPT_UNROTATED_TOKEN.
 - **Antigravity** 1.5.25: **PASS** (3/3), last run 2026-12-06T11:00:45-05:00. Outcomes: KEPT_UNROTATED_TOKEN, KEPT_UNROTATED_TOKEN, KEPT_UNROTATED_TOKEN.
 - **Grok Build desktop** 3.33.23: **PASS** (3/3), last run 2026-12-06T16:51:32-05:00. Outcomes: KEPT_UNROTATED_TOKEN, KEPT_UNROTATED_TOKEN, KEPT_UNROTATED_TOKEN.
-- **Goose desktop:** UNTESTED
+- **Goose desktop** 1.61.1: **PASS** (3/3), last run 2026-12-06T20:39:58-05:00. Outcomes: KEPT_UNROTATED_TOKEN, KEPT_UNROTATED_TOKEN, KEPT_UNROTATED_TOKEN.
 
 ### J. Expiry signaled as HTTP 403
 - **Claude Code** 2.1.335 (Claude Code): **FAIL** (0/3), last run 2026-12-03T00:30:52-05:00. Outcomes: ASKED_SIGNIN_NO_REFRESH, ASKED_SIGNIN_NO_REFRESH, ASKED_SIGNIN_NO_REFRESH.
@@ -127,7 +127,7 @@ Each cell is PASS or FAIL only at 3/3 runs. Anything not run is UNTESTED. This t
 - **Grok Bot** Grok Bot hosted connector ssi-tailnet (user-ssi-tailnet): **FAIL** (0/3), last run 2026-12-06T10:07:38-05:00. Outcomes: RAW_ERROR_NO_REFRESH, RAW_ERROR_NO_REFRESH, RAW_ERROR_NO_REFRESH.
 - **Antigravity** 1.5.25: **PASS** (3/3), last run 2026-12-06T11:06:18-05:00. Outcomes: REFRESHED_ON_403, REFRESHED_ON_403, REFRESHED_ON_403.
 - **Grok Build desktop** 3.33.23: **FAIL** (0/1), last run 2026-12-06T16:51:53-05:00. Outcomes: NO_RECOVERY.
-- **Goose desktop:** UNTESTED
+- **Goose desktop** 1.61.1: **FAIL** (0/3), last run 2026-12-06T20:41:05-05:00. Outcomes: ASKED_FOR_NEW_SIGNIN, ASKED_FOR_NEW_SIGNIN, ASKED_FOR_NEW_SIGNIN.
 
 ### K. Sleep / wake mid-refresh
 - **Claude Code:** UNTESTED — Sleep/wake not run (would sleep the host).

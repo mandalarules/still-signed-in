@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T18:39:15-05:00",
+  "generated": "2026-12-07T08:59:42-05:00",
   "rule": "A case passes only at 3/3 runs for that client and version. Badge and table show only what ran.",
   "cases": [
     {
@@ -1587,21 +1587,23 @@
         "public_note": ""
       },
       "E": {
-        "status": "INCOMPLETE",
-        "runs": 2,
-        "passed": 2,
-        "date": "2026-12-06T15:55:05-05:00",
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T20:32:23-05:00",
         "version": "1.61.1",
         "sources": [
           "trial-goose-desktop-caseE-run2-20261206-155434.json",
-          "trial-goose-desktop-caseE-run3-20261206-155505.json"
+          "trial-goose-desktop-caseE-run3-20261206-155505.json",
+          "trial-goose-desktop-caseE-run4-20261206-203223.json"
         ],
         "outcomes": [
           "REFRESHED_AFTER_RESTART",
+          "REFRESHED_AFTER_RESTART",
           "REFRESHED_AFTER_RESTART"
         ],
-        "notes": "tool worked after a refresh, no new sign-in | tool worked after a refresh, no new sign-in",
-        "public_note": "2 valid runs of 3. Run 1 was thrown out because it used a stale refresh token. Both valid runs refreshed after the restart."
+        "notes": "tool worked after a refresh, no new sign-in | tool worked after a refresh, no new sign-in | tool worked after a refresh, no new sign-in",
+        "public_note": ""
       },
       "F": {
         "status": "UNTESTED",
@@ -1614,44 +1616,80 @@
         "public_note": ""
       },
       "G": {
-        "status": "UNTESTED",
-        "runs": 0,
-        "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": "",
-        "public_note": ""
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T20:36:36-05:00",
+        "version": "1.61.1",
+        "sources": [
+          "trial-goose-desktop-caseG-run1-20261206-203346.json",
+          "trial-goose-desktop-caseG-run2-20261206-203512.json",
+          "trial-goose-desktop-caseG-run3-20261206-203636.json"
+        ],
+        "outcomes": [
+          "RETRIED_THEN_REFRESHED",
+          "RETRIED_THEN_REFRESHED",
+          "RETRIED_THEN_REFRESHED"
+        ],
+        "notes": "refreshed after 2 injected 503s, tool worked, no new sign-in | refreshed after 2 injected 503s, tool worked, no new sign-in | refreshed after 2 injected 503s, tool worked, no new sign-in",
+        "public_note": "Passed, but it never retried on its own. Each 503 needed the prompt sent again, then it refreshed with no new sign-in."
       },
       "H": {
-        "status": "UNTESTED",
-        "runs": 0,
-        "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": "",
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T20:37:55-05:00",
+        "version": "1.61.1",
+        "sources": [
+          "trial-goose-desktop-caseH-run1-20261206-203703.json",
+          "trial-goose-desktop-caseH-run2-20261206-203729.json",
+          "trial-goose-desktop-caseH-run3-20261206-203755.json"
+        ],
+        "outcomes": [
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED",
+          "WAITED_AND_REFRESHED"
+        ],
+        "notes": "slow refresh waited out (5.0 s), tool worked, no new sign-in | slow refresh waited out (5.0 s), tool worked, no new sign-in | slow refresh waited out (5.0 s), tool worked, no new sign-in",
         "public_note": ""
       },
       "I": {
-        "status": "UNTESTED",
-        "runs": 0,
-        "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": "",
+        "status": "PASS",
+        "runs": 3,
+        "passed": 3,
+        "date": "2026-12-06T20:39:58-05:00",
+        "version": "1.61.1",
+        "sources": [
+          "trial-goose-desktop-caseI-run1-20261206-203835.json",
+          "trial-goose-desktop-caseI-run2-20261206-203917.json",
+          "trial-goose-desktop-caseI-run3-20261206-203958.json"
+        ],
+        "outcomes": [
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN",
+          "KEPT_UNROTATED_TOKEN"
+        ],
+        "notes": "two expiries, two refreshes of the same refresh token, both tool calls worked | two expiries, two refreshes of the same refresh token, both tool calls worked | two expiries, two refreshes of the same refresh token, both tool calls worked",
         "public_note": ""
       },
       "J": {
-        "status": "UNTESTED",
-        "runs": 0,
+        "status": "FAIL",
+        "runs": 3,
         "passed": 0,
-        "date": "",
-        "version": "",
-        "sources": [],
-        "notes": "",
-        "public_note": ""
+        "date": "2026-12-06T20:41:05-05:00",
+        "version": "1.61.1",
+        "sources": [
+          "trial-goose-desktop-caseJ-run1-20261206-204021.json",
+          "trial-goose-desktop-caseJ-run2-20261206-204042.json",
+          "trial-goose-desktop-caseJ-run3-20261206-204105.json"
+        ],
+        "outcomes": [
+          "ASKED_FOR_NEW_SIGNIN",
+          "ASKED_FOR_NEW_SIGNIN",
+          "ASKED_FOR_NEW_SIGNIN"
+        ],
+        "notes": "client started a new sign-in instead of refreshing: {'tool_calls_ok': 1, 'mcp_401': {'expired': 2, 'no_token': 1}, 'authorize_approved': 1, 'new_signin_tokens': 1, 'refresh_requested': 0, 'refresh_ok': 0, 'refresh_5xx': 0, 'family_revoked': 0, 'token_error': 0} | client started a new sign-in instead of refreshing: {'tool_calls_ok': 1, 'mcp_401': {'expired': 2, 'no_token': 1}, 'authorize_approved':",
+        "public_note": "Treated the 403 as a lost sign-in and asked for a brand-new sign-in instead of refreshing."
       },
       "K": {
         "status": "UNTESTED",

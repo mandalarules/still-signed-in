@@ -84,9 +84,9 @@
         </article>
         <article class="client-card" data-client="Goose desktop">
           <h3>Goose desktop</h3>
-          <p class="client-score">1/12</p>
-          <p class="client-caption">passed 1 of 12 cases</p>
-          <p class="client-pills"><span class="status status-pass">1 PASS</span> <span class="status status-incomplete">1 INCOMPLETE</span> <span class="status status-untested">10 UNTESTED</span></p>
+          <p class="client-score">5/12</p>
+          <p class="client-caption">passed 5 of 12 cases</p>
+          <p class="client-pills"><span class="status status-pass">5 PASS</span> <span class="status status-fail">1 FAIL</span> <span class="status status-untested">6 UNTESTED</span></p>
         </article>
         <article class="client-card untested-client" data-client="VS Code Copilot">
           <h3>VS Code Copilot</h3>
@@ -515,9 +515,9 @@
           </tr>
           <tr>
             <th scope="row">Goose desktop</th>
-            <td><span class="status status-incomplete">INCOMPLETE</span>
-              <span class="count">2/2</span></td>
-            <td class="run"><span>1.61.1</span><time datetime="2026-12-06T15:55:05-05:00">2026-12-06</time><small class="note">2 valid runs of 3. Run 1 was thrown out because it used a stale refresh token. Both valid runs refreshed after the restart.</small></td>
+            <td><span class="status status-pass">PASS</span>
+              <span class="count">3/3</span></td>
+            <td class="run"><span>1.61.1</span><time datetime="2026-12-06T20:32:23-05:00">2026-12-06</time></td>
           </tr>
           <tr>
             <th scope="row">VS Code Copilot</th>
@@ -673,9 +673,9 @@
           </tr>
           <tr>
             <th scope="row">Goose desktop</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
+            <td><span class="status status-pass">PASS</span>
+              <span class="count">3/3</span></td>
+            <td class="run"><span>1.61.1</span><time datetime="2026-12-06T20:36:36-05:00">2026-12-06</time><small class="note">Passed, but it never retried on its own. Each 503 needed the prompt sent again, then it refreshed with no new sign-in.</small></td>
           </tr>
           <tr>
             <th scope="row">VS Code Copilot</th>
@@ -752,9 +752,9 @@
           </tr>
           <tr>
             <th scope="row">Goose desktop</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
+            <td><span class="status status-pass">PASS</span>
+              <span class="count">3/3</span></td>
+            <td class="run"><span>1.61.1</span><time datetime="2026-12-06T20:37:55-05:00">2026-12-06</time></td>
           </tr>
           <tr>
             <th scope="row">VS Code Copilot</th>
@@ -831,9 +831,9 @@
           </tr>
           <tr>
             <th scope="row">Goose desktop</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
+            <td><span class="status status-pass">PASS</span>
+              <span class="count">3/3</span></td>
+            <td class="run"><span>1.61.1</span><time datetime="2026-12-06T20:39:58-05:00">2026-12-06</time></td>
           </tr>
           <tr>
             <th scope="row">VS Code Copilot</th>
@@ -910,9 +910,9 @@
           </tr>
           <tr>
             <th scope="row">Goose desktop</th>
-            <td><span class="status status-untested">UNTESTED</span>
-              <span class="count">0/0</span></td>
-            <td class="run"></td>
+            <td><span class="status status-fail">FAIL</span>
+              <span class="count">0/3</span></td>
+            <td class="run"><span>1.61.1</span><time datetime="2026-12-06T20:41:05-05:00">2026-12-06</time><small class="note">Treated the 403 as a lost sign-in and asked for a brand-new sign-in instead of refreshing.</small></td>
           </tr>
           <tr>
             <th scope="row">VS Code Copilot</th>
@@ -1095,7 +1095,7 @@
       </article>
         </div>
         <p class="data-source">Data from <code>results/scoreboard.json</code><br>
-          Generated <time datetime="2026-12-06T18:39:15-05:00">2026-12-06T18:39:15-05:00</time>. <a href="#top">Back to top</a></p>
+          Generated <time datetime="2026-12-07T08:59:42-05:00">2026-12-07T08:59:42-05:00</time>. <a href="#top">Back to top</a></p>
       </div>
     </section>
   </main>

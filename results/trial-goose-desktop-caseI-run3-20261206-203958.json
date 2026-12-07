@@ -1,0 +1,35 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "I",
+  "case_name": "server does not rotate the refresh token",
+  "client": "Goose desktop",
+  "client_slug": "goose-desktop",
+  "run": 3,
+  "started": "2026-12-06T20:39:24-05:00",
+  "finished": "2026-12-06T20:39:58-05:00",
+  "server": "our reference test server on 127.0.0.1:8791; live /_test/mode and /_test/expire controls; person only resent the same prompt",
+  "variant": "live-gui",
+  "after_expiry": [
+    {
+      "reply": "(read from the server log; the person saw the chat answer)",
+      "server": {
+        "tool_calls_ok": 2,
+        "mcp_401": {
+          "expired": 2
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 2,
+        "refresh_ok": 2,
+        "refresh_5xx": 0,
+        "family_revoked": 0,
+        "token_error": 0
+      }
+    }
+  ],
+  "outcome": "KEPT_UNROTATED_TOKEN",
+  "passed": true,
+  "evidence": "two expiries, two refreshes of the same refresh token, both tool calls worked",
+  "client_version": "1.61.1"
+}

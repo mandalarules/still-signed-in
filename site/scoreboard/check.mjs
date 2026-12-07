@@ -93,7 +93,7 @@ try {
   for (const [name, score, caption] of [
     ['Antigravity', '6/11', 'passed 6 of 11 cases'],
     ['Grok Build desktop', '4/12', 'passed 4 of 12 cases'],
-    ['Goose desktop', '1/12', 'passed 1 of 12 cases'],
+    ['Goose desktop', '5/12', 'passed 5 of 12 cases'],
   ]) {
     if (!clientNames.includes(name)) continue;
     const card = cardText(name);
@@ -113,7 +113,8 @@ try {
   const gs = scores.clients['Goose desktop'];
   if (gs) {
     assert.ok(gs.C.status === 'PASS' && gs.C.runs === 3, 'Goose desktop case C should be PASS 3/3');
-    assert.ok(gs.E.status === 'INCOMPLETE' && gs.E.runs === 2, 'Goose desktop case E should be INCOMPLETE with 2 valid runs');
+    for (const id of ['E', 'G', 'H', 'I']) assert.ok(gs[id].status === 'PASS' && gs[id].runs === 3, `Goose desktop case ${id} should be PASS 3/3`);
+    assert.ok(gs.J.status === 'FAIL' && gs.J.runs === 3 && gs.J.passed === 0, 'Goose desktop case J should be FAIL 0/3');
   }
 
   // Internal notes about who runs tests stay off the public page.

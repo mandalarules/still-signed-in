@@ -1,0 +1,36 @@
+{
+  "tool": "Still Signed In",
+  "trial": "failure-pack",
+  "case": "G",
+  "case_name": "refresh endpoint 5xx then recovers",
+  "client": "Goose desktop",
+  "client_slug": "goose-desktop",
+  "run": 1,
+  "started": "2026-12-06T20:32:30-05:00",
+  "finished": "2026-12-06T20:33:46-05:00",
+  "server": "our reference test server on 127.0.0.1:8791; live /_test/mode and /_test/expire controls; person only resent the same prompt",
+  "variant": "live-gui",
+  "after_expiry": [
+    {
+      "reply": "(read from the server log; the person saw the chat answer)",
+      "server": {
+        "tool_calls_ok": 1,
+        "mcp_401": {
+          "expired": 3
+        },
+        "authorize_approved": 0,
+        "new_signin_tokens": 0,
+        "refresh_requested": 3,
+        "refresh_ok": 1,
+        "refresh_5xx": 2,
+        "family_revoked": 0,
+        "token_error": 0
+      }
+    }
+  ],
+  "outcome": "RETRIED_THEN_REFRESHED",
+  "passed": true,
+  "evidence": "refreshed after 2 injected 503s, tool worked, no new sign-in",
+  "client_version": "1.61.1",
+  "note": "Goose does not retry on its own: each injected 503 needed the prompt re-sent (automatic re-send after 30 s), then it refreshed with no new sign-in."
+}

@@ -135,7 +135,8 @@ def verdict(runs):
 PUBLIC_NOTES = {
     ("Grok Build desktop", "G"): "1 run. The server sent one temporary error on the refresh. The app never tried again.",
     ("Grok Build desktop", "J"): "1 run. On a 403 expiry it never refreshed. Later it showed a Connect and Sign In prompt, so it asked for a new sign-in.",
-    ("Goose desktop", "E"): "2 valid runs of 3. Run 1 was thrown out because it used a stale refresh token. Both valid runs refreshed after the restart.",
+    ("Goose desktop", "G"): "Passed, but it never retried on its own. Each 503 needed the prompt sent again, then it refreshed with no new sign-in.",
+    ("Goose desktop", "J"): "Treated the 403 as a lost sign-in and asked for a brand-new sign-in instead of refreshing.",
     ("Grok Bot", "A"): "Not run on its own. Case L ended in the same sign-in loop with no refresh token, so A is counted as a fail from that run.",
     ("Grok Bot", "D"): "1 run. It said clearly to reconnect. Two more runs need a hand sign-in each.",
     ("Grok Bot", "F"): "The two-at-once step passed 3 of 3. The step that revokes the whole set was not run.",
