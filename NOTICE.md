@@ -10,11 +10,10 @@ The OAuth authorization server, revoke switch, early-expiry controls, in-memory 
 
 At that commit, `music-discovery/package.json` declares `"license": "ISC"` and `"private": true`. There is no `LICENSE` file in that repository at that commit, and the `author` field is empty. The copied `src/` files have no third-party license headers.
 
-ISC is a permissive license, compatible with the draft MIT license for this kit. Before a public release, Anthony should:
+ISC is a permissive license, compatible with the MIT license for this kit. Anthony confirmed the MIT license for Still Signed In on December 2, 2026. Before a public release, he should:
 
 1. Confirm he is the sole copyright holder of the copied `src/` files (they appear to be original Horizons code, not a vendored SDK).
 2. Either add an ISC license file covering `horizons-test/src/`, or relicense that copy to match this repository.
-3. Confirm the draft MIT license for the rest of Still Signed In.
 
 The copied code talks to the Spotify Web API through a small client written for Horizons. It is not a copy of Spotify's own SDK. The test server never calls Spotify; it uses a fake in-memory backend.
 

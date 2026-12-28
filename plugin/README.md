@@ -6,4 +6,4 @@ Results cover our own reference sign-in server only. This plugin does not test a
 
 The skill tells an agent how to run the kit. The kit itself lives in the full repository: [https://github.com/mandalarules/still-signed-in](https://github.com/mandalarules/still-signed-in). Clone that repo before running the tests. Site: [https://stillsignedin.com](https://stillsignedin.com).
 
-License: draft MIT. See `LICENSE`.
+License: MIT. See `LICENSE`.

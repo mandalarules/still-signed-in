@@ -120,7 +120,7 @@ The original passing runs were on macOS, with Claude Code, Codex, and `tmux` alr
 
 ## License
 
-Draft MIT. See [`LICENSE`](LICENSE). Anthony still needs to confirm this choice.
+MIT. See [`LICENSE`](LICENSE).
 
 The tool implementation under `horizons-test/src/` comes from another of Anthony's repositories. Details, including license questions, are in [`NOTICE.md`](NOTICE.md).
 

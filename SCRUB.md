@@ -36,7 +36,7 @@ Time spent preparing this public-ready draft, the static site, the registry note
 
 Still left, and not done here:
 
-- Anthony's choices: license (draft MIT), GitHub user or org, whether to buy stillsignedin.com, npm scope if a package is published.
+- The license is MIT. Other choices still listed here at the time of this note: GitHub user or org, whether to buy stillsignedin.com, npm scope if a package is published.
 - Packaging the reference server as a published npm (or other) package, which the official MCP Registry needs unless a public remote URL is used.
 - A command that points the harness at someone else's server (later).
 - Every gated step: buy the domain, create or push a GitHub remote, make the repo public, deploy the site, submit any listing, post, or spend money.
